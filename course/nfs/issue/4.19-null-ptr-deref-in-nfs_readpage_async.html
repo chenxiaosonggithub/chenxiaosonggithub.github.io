@@ -129,14 +129,10 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#vmcore解析" id="toc-vmcore解析"><span
-class="toc-section-number">2</span> vmcore解析</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">3</span> 代码分析</a></li>
-<li><a href="#构造" id="toc-构造"><span
-class="toc-section-number">4</span> 构造</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#vmcore解析" id="toc-vmcore解析">vmcore解析</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#构造" id="toc-构造">构造</a></li>
 </ul>
 </nav>
 <p><a
@@ -158,8 +154,7 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>环境信息:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># uname -a</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Linux</span> server-v10-sp2-x86 4.19.90-25.30.v2101.ky10.x86_64 <span class="co">#1 SMP Thu Aug 17 18:12:26 CST 2023 x86_64 x86_64 x86_64 GNU/Linux</span></span>
@@ -188,8 +183,7 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="ex">已内连入</span><span class="kw">)</span><span class="ex">nfs_page_length</span> 于 /usr/src/debug/kernel-4.19.90/linux-4.19.90-24.4.v2101.ky10.x86_64/fs/nfs/internal.h:681</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="ex">已内连入</span><span class="kw">)</span><span class="ex">nfs_readpage_async</span> 于 /usr/src/debug/kernel-4.19.90/linux-4.19.90-24.4.v2101.ky10.x86_64/fs/nfs/read.c:118</span></code></pre></div>
 <p>空指针解引用发生在<code>nfs_readpage_async -&gt; nfs_page_length -&gt; page_file_mapping</code>的语句<code>return page-&gt;mapping</code>，因为<code>page_file_mapping</code>是内联函数，所以空指针解引用是发生在<code>nfs_page_length</code>函数中的<code>i_size_read(page_file_mapping(page)-&gt;host)</code>，<code>host</code>成员在<code>struct address_space</code>中的偏移量为0。</p>
-<h1 data-number="2" id="vmcore解析"><span
-class="header-section-number">2</span> vmcore解析</h1>
+<h1 id="vmcore解析">vmcore解析</h1>
 <p>加载nfs相关ko文件:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfs fs/nfs/nfs.ko.debug </span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfsv3 fs/nfs/nfsv3.ko.debug</span>
@@ -299,8 +293,7 @@ RDI，RSI，RDX，RCX，R8，R9，从栈帧数据中可以看出函数<code>int 
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="ex">...</span></span>
 <span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div>
 <p>地址<code>0xffff97a5b452aab0</code>存在于栈中，具体为什么，有待分析。</p>
-<h1 data-number="3" id="代码分析"><span
-class="header-section-number">3</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p>读文件时，如果有数据需要写到server端，而这时又刚好有个致命错误发生，<code>page-&gt;mapping</code>被置为<code>NULL</code>，接着执行到<code>nfs_readpage_async</code>就发生了空指针解引用。具体根因和解决方案请查看《<a
 href="https://chenxiaosong.com/course/nfs/issue/4.19-null-ptr-deref-in-nfs_updatepage.html">4.19
 nfs_updatepage()空指针解引用问题</a>》。</p>
@@ -338,8 +331,7 @@ nfs_updatepage()空指针解引用问题</a>》。</p>
 <span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    nfs_page_length</span>
 <span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>      page_file_mapping<span class="op">(</span>page<span class="op">)-&gt;</span>host <span class="co">// 发生空指针解引用</span></span>
 <span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>        page<span class="op">-&gt;</span>mapping <span class="op">==</span> <span class="dv">0</span></span></code></pre></div>
-<h1 data-number="4" id="构造"><span
-class="header-section-number">4</span> 构造</h1>
+<h1 id="构造">构造</h1>
 <p>以下修改使得执行buffer读可以调用到函数<code>nfs_readpage</code>:</p>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Author:</span> ChenXiaoSong <span class="op">&lt;</span>chenxiaosongemail@foxmail.com<span class="op">&gt;</span></span>

@@ -129,12 +129,9 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">2</span> 代码分析</a></li>
-<li><a href="#解决方案" id="toc-解决方案"><span
-class="toc-section-number">3</span> 解决方案</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#解决方案" id="toc-解决方案">解决方案</a></li>
 </ul>
 </nav>
 <p><a
@@ -156,8 +153,7 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>按以下步骤操作，报错<code>nfs: server 192.168.53.210 not responding, timed out</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> vers=3,localaddrs=192.168.53.209~192.168.53.46,remoteaddrs=192.168.53.210~192.168.53.47 192.168.53.210:/tmp/s_test /mnt/</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">modprobe</span> <span class="at">-r</span> enfs</span>
@@ -204,8 +200,7 @@ class="header-section-number">1</span> 问题描述</h1>
     }
 ```
 -->
-<h1 data-number="2" id="代码分析"><span
-class="header-section-number">2</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p>client端的null包的发送流程如下:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>enfs_multipath_init</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  pm_ping_init</span>
@@ -296,8 +291,7 @@ server中打印xid，发现没有执行到<code>svc_process()</code>中。</p>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>          nfssvc_encode_voidres <span class="co">// proc-&gt;pc_encode</span></span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>      svc_send</span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        svc_tcp_sendto <span class="co">// xprt-&gt;xpt_ops-&gt;xpo_sendto</span></span></code></pre></div>
-<h1 data-number="3" id="解决方案"><span
-class="header-section-number">3</span> 解决方案</h1>
+<h1 id="解决方案">解决方案</h1>
 <p><a
 href="https://gitee.com/openeuler/kernel/pulls/17973/commits">请查看pr</a>。</p>
 <script type="module">

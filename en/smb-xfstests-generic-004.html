@@ -119,46 +119,34 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#issue-description" id="toc-issue-description"><span
-class="toc-section-number">1</span> Issue description</a></li>
-<li><a href="#environment" id="toc-environment"><span
-class="toc-section-number">2</span> Environment</a></li>
-<li><a href="#c-reproducer" id="toc-c-reproducer"><span
-class="toc-section-number">3</span> C reproducer</a>
+<li><a href="#issue-description" id="toc-issue-description">Issue
+description</a></li>
+<li><a href="#environment" id="toc-environment">Environment</a></li>
+<li><a href="#c-reproducer" id="toc-c-reproducer">C reproducer</a>
 <ul>
-<li><a href="#test.c" id="toc-test.c"><span
-class="toc-section-number">3.1</span> <code>test.c</code></a></li>
-<li><a href="#test-steps" id="toc-test-steps"><span
-class="toc-section-number">3.2</span> Test Steps</a></li>
+<li><a href="#test.c" id="toc-test.c"><code>test.c</code></a></li>
+<li><a href="#test-steps" id="toc-test-steps">Test Steps</a></li>
 </ul></li>
-<li><a href="#shell-reproducer" id="toc-shell-reproducer"><span
-class="toc-section-number">4</span> shell reproducer</a></li>
-<li><a href="#solution" id="toc-solution"><span
-class="toc-section-number">5</span> Solution</a>
+<li><a href="#shell-reproducer" id="toc-shell-reproducer">shell
+reproducer</a></li>
+<li><a href="#solution" id="toc-solution">Solution</a>
 <ul>
 <li><a href="#test-results-of-xfstests"
-id="toc-test-results-of-xfstests"><span
-class="toc-section-number">5.1</span> Test Results of xfstests</a></li>
+id="toc-test-results-of-xfstests">Test Results of xfstests</a></li>
 <li><a href="#test-results-of-smbtorture"
-id="toc-test-results-of-smbtorture"><span
-class="toc-section-number">5.2</span> Test Results of
-smbtorture</a></li>
+id="toc-test-results-of-smbtorture">Test Results of smbtorture</a></li>
 </ul></li>
 </ul>
 </nav>
-<h1 data-number="1" id="issue-description"><span
-class="header-section-number">1</span> Issue description</h1>
+<h1 id="issue-description">Issue description</h1>
 <p><a
 href="https://lore.kernel.org/linux-cifs/CAH2r5mvP9s_KMc2G-_AsP__G0S5JCmrigOT-7U_ZNu1pLf+Q2g@mail.gmail.com/">When
 using ksmbd as the server, xfstests generic/004 test case fails</a>.</p>
-<h1 data-number="2" id="environment"><span
-class="header-section-number">2</span> Environment</h1>
+<h1 id="environment">Environment</h1>
 <p><a href="https://chenxiaosong.com/en/smb-test.html">Please refer to
 “How to Test SMB”</a>.</p>
-<h1 data-number="3" id="c-reproducer"><span
-class="header-section-number">3</span> C reproducer</h1>
-<h2 data-number="3.1" id="test.c"><span
-class="header-section-number">3.1</span> <code>test.c</code></h2>
+<h1 id="c-reproducer">C reproducer</h1>
+<h2 id="test.c"><code>test.c</code></h2>
 <p><code>test.c</code> is as follows:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define </span><span class="ot">_GNU_SOURCE</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -181,8 +169,7 @@ class="header-section-number">3.1</span> <code>test.c</code></h2>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        close<span class="op">(</span>fd<span class="op">);</span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<h2 data-number="3.2" id="test-steps"><span
-class="header-section-number">3.2</span> Test Steps</h2>
+<h2 id="test-steps">Test Steps</h2>
 <p>The test fails when KSMBD is used as the server:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># server 192.168.53.210</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /tmp/s_test</span>
@@ -209,8 +196,7 @@ class="header-section-number">3.2</span> Test Steps</h2>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">gcc</span> test.c</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 3 <span class="op">&gt;</span> /proc/sys/vm/drop_caches</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="ex">./a.out</span> <span class="co"># File opened successfully with O_TMPFILE, fd=3</span></span></code></pre></div>
-<h1 data-number="4" id="shell-reproducer"><span
-class="header-section-number">4</span> shell reproducer</h1>
+<h1 id="shell-reproducer">shell reproducer</h1>
 <p>The test fails when KSMBD is used as the server:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># server 192.168.53.210</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /tmp/s_test</span>
@@ -243,12 +229,10 @@ class="header-section-number">4</span> shell reproducer</h1>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co"># or run xfstests test case on the client</span></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="ex">./check</span> generic/004 <span class="co"># successful</span></span></code></pre></div>
-<h1 data-number="5" id="solution"><span
-class="header-section-number">5</span> Solution</h1>
+<h1 id="solution">Solution</h1>
 <p><a
 href="https://lore.kernel.org/linux-cifs/20260518152322.265844-1-chenxiaosong@chenxiaosong.com/"><code>[PATCH] smb/server: promote S_DEL_ON_CLS to S_DEL_PENDING when close</code></a></p>
-<h2 data-number="5.1" id="test-results-of-xfstests"><span
-class="header-section-number">5.1</span> Test Results of xfstests</h2>
+<h2 id="test-results-of-xfstests">Test Results of xfstests</h2>
 <p>Run <code>generic/004</code> test case:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./check</span> generic/004</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -260,8 +244,7 @@ class="header-section-number">5.1</span> Test Results of xfstests</h2>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="ex">generic/004</span>  0s ...  1s</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="ex">Ran:</span> generic/004</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="ex">Passed</span> all 1 tests</span></code></pre></div>
-<h2 data-number="5.2" id="test-results-of-smbtorture"><span
-class="header-section-number">5.2</span> Test Results of smbtorture</h2>
+<h2 id="test-results-of-smbtorture">Test Results of smbtorture</h2>
 <p>Run <code>smb2.oplock.doc</code> test case:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">smbtorture</span> //192.168.53.209/test3/ <span class="at">-Uroot%1</span> smb2.oplock.doc</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>

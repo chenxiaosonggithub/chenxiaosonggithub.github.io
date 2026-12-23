@@ -129,16 +129,13 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#源码安装-strace" id="toc-源码安装-strace"><span
-class="toc-section-number">1</span> 源码安装 strace</a></li>
-<li><a href="#内核修改" id="toc-内核修改"><span
-class="toc-section-number">2</span> 内核修改</a></li>
-<li><a href="#测试" id="toc-测试"><span
-class="toc-section-number">3</span> 测试</a></li>
+<li><a href="#源码安装-strace" id="toc-源码安装-strace">源码安装
+strace</a></li>
+<li><a href="#内核修改" id="toc-内核修改">内核修改</a></li>
+<li><a href="#测试" id="toc-测试">测试</a></li>
 </ul>
 </nav>
-<h1 data-number="1" id="源码安装-strace"><span
-class="header-section-number">1</span> 源码安装 strace</h1>
+<h1 id="源码安装-strace">源码安装 strace</h1>
 <p>下载<a
 href="https://github.com/strace/strace">strace/strace</a>代码，然后打上补丁<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/src/strace-fault-inject/0001-fault-inject-inject-memory-allocate-failed-error.patch"><code>fault-inject: inject memory allocate failed error</code></a>。</p>
@@ -147,13 +144,11 @@ href="https://gitee.com/chenxiaosonggitee/blog/blob/master/src/strace-fault-inje
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> build <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> build</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">../configure</span> <span class="at">--enable-mpers</span><span class="op">=</span>no</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span></span></code></pre></div>
-<h1 data-number="2" id="内核修改"><span
-class="header-section-number">2</span> 内核修改</h1>
+<h1 id="内核修改">内核修改</h1>
 <p>内核代码打上补丁<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/src/strace-fault-inject/0001-fault-inject-always-print-the-stack.patch">src/strace-fault-inject/0001-fault-inject-always-print-the-stack.patch</a>，内核配置选项增加文件<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/src/strace-fault-inject/fault-inject-config.txt">src/strace-fault-inject/fault-inject-config.txt</a>中的内容。</p>
-<h1 data-number="3" id="测试"><span
-class="header-section-number">3</span> 测试</h1>
+<h1 id="测试">测试</h1>
 <p>这里说一个我个人通过strace内存分配失败故障注入发现的一个bug，使用的脚本是:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="kw">`</span><span class="fu">seq</span> 1 100000<span class="kw">`</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">do</span></span>

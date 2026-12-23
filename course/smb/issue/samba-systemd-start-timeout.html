@@ -129,14 +129,10 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#二分" id="toc-二分"><span
-class="toc-section-number">2</span> 二分</a></li>
-<li><a href="#调试" id="toc-调试"><span
-class="toc-section-number">3</span> 调试</a></li>
-<li><a href="#解决方案" id="toc-解决方案"><span
-class="toc-section-number">4</span> 解决方案</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#二分" id="toc-二分">二分</a></li>
+<li><a href="#调试" id="toc-调试">调试</a></li>
+<li><a href="#解决方案" id="toc-解决方案">解决方案</a></li>
 </ul>
 </nav>
 <p><a
@@ -158,12 +154,10 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p><a
 href="https://chenxiaosong.com/course/smb/environment.html#build-samba-from-source">通过源码安装的samba</a>通过systemd启动失败，2025.05.22测试时提交记录是<code>57a57a189bd  lib/torture: assert that a test doesn't create new talloc children of context-&gt;ev</code>。</p>
-<h1 data-number="2" id="二分"><span
-class="header-section-number">2</span> 二分</h1>
+<h1 id="二分">二分</h1>
 <p>二分定位到以下几个记录:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">有问题</span> 0b8be756eb3 wafsamba: Adjust <span class="st">&#39;match&#39;</span> logic to override paths in config.check<span class="er">(</span><span class="kw">)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">编译有问题</span> 6e504e022d0 dynconfig/wscript: Adjust default cleanup for waf 2.1.5</span>
@@ -171,16 +165,14 @@ class="header-section-number">2</span> 二分</h1>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">编译有问题</span> e8bf7f501cd wafsamba: Adjust for waf 2.1.5 wafsamba_options_parse_cmd_args return</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">编译有问题</span> 307121c0f1a third_party: Update waf to version 2.1.5</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">没问题</span> f8428b56488 wafsamba: Set env variables before calling command</span></code></pre></div>
-<h1 data-number="3" id="调试"><span
-class="header-section-number">3</span> 调试</h1>
+<h1 id="调试">调试</h1>
 <p>打开调试开关，修改<code>/etc/samba/smb.conf</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[global]</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">log</span> level = 4</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 日志文件路径（默认通常是/var/log/samba/）</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">log</span> file = /var/log/samba/log.%m</span></code></pre></div>
 <p>日志看着没问题。而且不用systemd，直接运行<code>/usr/local/samba/sbin/smbd --foreground --no-process-group $SMBDOPTIONS</code>服务启动正常，所以应该是systemd的问题。</p>
-<h1 data-number="4" id="解决方案"><span
-class="header-section-number">4</span> 解决方案</h1>
+<h1 id="解决方案">解决方案</h1>
 <p>有以下两种方案:</p>
 <ul>
 <li>将<code>/usr/lib/systemd/system/smb.service</code>中的<code>Type=notify</code>改为<code>Type=simple</code>。这种方案调试尝试一下，不建议用这种方案。</li>

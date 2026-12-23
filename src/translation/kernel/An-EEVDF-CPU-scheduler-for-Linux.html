@@ -65,12 +65,10 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#cfs-和调度约束" id="toc-cfs-和调度约束"><span
-class="toc-section-number">1</span> CFS 和调度约束</a></li>
-<li><a href="#引入-eevdf" id="toc-引入-eevdf"><span
-class="toc-section-number">2</span> 引入 EEVDF</a></li>
-<li><a href="#解决延迟问题" id="toc-解决延迟问题"><span
-class="toc-section-number">3</span> 解决延迟问题</a></li>
+<li><a href="#cfs-和调度约束" id="toc-cfs-和调度约束">CFS
+和调度约束</a></li>
+<li><a href="#引入-eevdf" id="toc-引入-eevdf">引入 EEVDF</a></li>
+<li><a href="#解决延迟问题" id="toc-解决延迟问题">解决延迟问题</a></li>
 </ul>
 </nav>
 <p>翻译自<a href="https://lwn.net/Articles/925371/">An EEVDF CPU
@@ -79,8 +77,7 @@ Linux</a>，大部分借助于ChatGPT翻译，仅作为我个人的参考，如�
 <p>作者：Jonathan Corbet 日期：2023年3月9日</p>
 <p>内核的完全公平调度器（CFS）负责管理大多数Linux系统上运行的进程的CPU时间分配。CFS在2007年2.6.23版本中合并，自那时起，经过不断调整，它一直表现得相当不错。然而，CFS并不完美，有一些情况它处理得不如预期。Peter
 Zijlstra发布的EEVDF调度器提供了改进CFS的可能性，同时减少对那些常常脆弱的启发式方法的依赖。</p>
-<h1 data-number="1" id="cfs-和调度约束"><span
-class="header-section-number">1</span> CFS 和调度约束</h1>
+<h1 id="cfs-和调度约束">CFS 和调度约束</h1>
 <p>CFS 的一个关键设计目标是公平性——确保系统中的每个进程都能获得公平的
 CPU 时间。这个目标通过跟踪每个进程获得的时间来实现，将那些获得 CPU
 时间较少的进程优先运行，每个进程的运行时间会根据其“nice”优先级进行调整。换句话说，CFS
@@ -102,8 +99,7 @@ CPU，而不必让这些进程获得超过公平份额的 CPU 时间的方式。
 补丁已经流传了一段时间，作为解决这个问题的尝试；它们允许具有严格延迟要求的
 CFS 进程在需要运行时跳过 CPU 队列。这些补丁似乎有效，但 Zijlstra
 认为可能有更好的方法来解决这个问题。</p>
-<h1 data-number="2" id="引入-eevdf"><span
-class="header-section-number">2</span> 引入 EEVDF</h1>
+<h1 id="引入-eevdf">引入 EEVDF</h1>
 <p>“最早合格虚拟截止时间优先”（EEVDF）调度算法并不新鲜；它在 Ion Stoica
 和 Hussein Abdel-Wahab 1995
 年的论文中已有描述。其名称暗示了类似于内核截止时间调度器使用的最早截止时间优先算法，但与该调度器不同，EEVDF
@@ -127,8 +123,7 @@ nice 值的进程。到此为止，没有什么新意。</p>
 10 毫秒、合格时间为 20 毫秒的进程，其虚拟截止时间将是 30 毫秒。</p>
 <p>正如其名称所示，EEVDF
 的核心在于，它会优先运行虚拟截止时间最早的进程。因此，调度选择是由公平性（用于计算合格时间的滞后值）和每个进程当前应得的时间量的组合驱动的。</p>
-<h1 data-number="3" id="解决延迟问题"><span
-class="header-section-number">3</span> 解决延迟问题</h1>
+<h1 id="解决延迟问题">解决延迟问题</h1>
 <p>在这个框架下，为延迟敏感进程提供更快访问自然会实现。当调度器计算每个进程的时间片时，会考虑该进程的延迟优先级设置；延迟优先级设置较低（即延迟要求较紧）的进程将获得更短的时间片。对延迟相对不敏感的进程将获得较长的时间片。需要注意的是，任何两个具有相同
 nice 值的进程（即优先级相同）的 CPU
 时间量是相同的，但低延迟进程会在更多的较短时间片中获得这些时间。</p>

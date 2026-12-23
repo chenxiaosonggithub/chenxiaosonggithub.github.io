@@ -65,23 +65,19 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#简介" id="toc-简介"><span
-class="toc-section-number">1</span> 简介</a></li>
-<li><a href="#nfs-面临的挑战" id="toc-nfs-面临的挑战"><span
-class="toc-section-number">2</span> NFS 面临的挑战</a></li>
-<li><a href="#nfs-性能" id="toc-nfs-性能"><span
-class="toc-section-number">3</span> NFS 性能</a></li>
-<li><a href="#为什么-pnfs-重要" id="toc-为什么-pnfs-重要"><span
-class="toc-section-number">4</span> 为什么 pNFS 重要？</a></li>
-<li><a href="#pnfs-规范" id="toc-pnfs-规范"><span
-class="toc-section-number">5</span> pNFS 规范</a>
+<li><a href="#简介" id="toc-简介">简介</a></li>
+<li><a href="#nfs-面临的挑战" id="toc-nfs-面临的挑战">NFS
+面临的挑战</a></li>
+<li><a href="#nfs-性能" id="toc-nfs-性能">NFS 性能</a></li>
+<li><a href="#为什么-pnfs-重要" id="toc-为什么-pnfs-重要">为什么 pNFS
+重要？</a></li>
+<li><a href="#pnfs-规范" id="toc-pnfs-规范">pNFS 规范</a>
 <ul>
 <li><a href="#nfsv4-工作组的-pnfs-rfc-文档"
-id="toc-nfsv4-工作组的-pnfs-rfc-文档"><span
-class="toc-section-number">5.1</span> NFSv4 工作组的 pNFS RFC
+id="toc-nfsv4-工作组的-pnfs-rfc-文档">NFSv4 工作组的 pNFS RFC
 文档</a></li>
-<li><a href="#下载pnfs的源代码" id="toc-下载pnfs的源代码"><span
-class="toc-section-number">5.2</span> 下载pNFS的源代码</a></li>
+<li><a href="#下载pnfs的源代码"
+id="toc-下载pnfs的源代码">下载pNFS的源代码</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -97,8 +93,7 @@ href="http://www.pnfs.com/">pnfs.com</a>查看图片。</p>
 存储的下一个演进阶段，也是行业解决存储和 I/O 性能瓶颈的最佳方式。Panasas
 是第一个识别到生产级、标准并行文件系统需求的公司，并在部署商业并行存储解决方案方面拥有前所未有的经验。”
 - Robin Harris，数据流动集团(Data Mobility Group)</p>
-<h1 data-number="1" id="简介"><span
-class="header-section-number">1</span> 简介</h1>
+<h1 id="简介">简介</h1>
 <p>高性能数据中心已经积极向并行技术（如集群计算和多核处理器）迈进。虽然这种对并行性的增加克服了绝大多数计算瓶颈，但它将性能瓶颈转移到了存储
 I/O
 系统上。为了确保计算集群提供最大性能，存储系统必须针对并行性进行优化。基于
@@ -107,8 +102,7 @@ NFS v4.0
 <p>一些存储行业技术领导者联合创建了并行 NFS（pNFS）协议，作为 NFS v4.1
 标准的可选扩展。pNFS
 采用了一种不同的方法，允许计算客户端直接读写存储，消除了存储控制器的性能瓶颈，并使单个文件系统的容量和性能线性扩展。</p>
-<h1 data-number="2" id="nfs-面临的挑战"><span
-class="header-section-number">2</span> NFS 面临的挑战</h1>
+<h1 id="nfs-面临的挑战">NFS 面临的挑战</h1>
 <p>要理解 pNFS 如何工作，首先需要了解在典型的 NFS
 架构中，当客户端尝试访问文件时会发生什么。传统的 NFS
 架构包括一个放置在磁盘驱动器前面并通过 NFS
@@ -116,8 +110,7 @@ class="header-section-number">2</span> NFS 面临的挑战</h1>
 服务器很快就会成为瓶颈，并且显著影响系统性能，因为 NFS
 服务器位于客户端计算机和物理存储设备之间的数据路径上。</p>
 <p>在<a href="http://www.pnfs.com/">pnfs.com</a>查看图片。</p>
-<h1 data-number="3" id="nfs-性能"><span
-class="header-section-number">3</span> NFS 性能</h1>
+<h1 id="nfs-性能">NFS 性能</h1>
 <p>pNFS
 通过允许计算客户端直接并行读写数据，与物理存储设备之间的数据读写，消除了传统
 NAS 系统中的性能瓶颈。NFS
@@ -126,8 +119,7 @@ NAS 系统中的性能瓶颈。NFS
 NFS 中的每一位数据都经过 NFS 服务器 —— 而在 pNFS 中，NFS
 服务器被移出了主要的数据路径，从而实现了对数据的自由快速访问。NFS
 的所有优势都得以保留，但瓶颈被消除，并且数据可以并行访问，从而实现非常快速的吞吐率；系统容量可以轻松扩展，而不影响总体性能。</p>
-<h1 data-number="4" id="为什么-pnfs-重要"><span
-class="header-section-number">4</span> 为什么 pNFS 重要？</h1>
+<h1 id="为什么-pnfs-重要">为什么 pNFS 重要？</h1>
 <p>pNFS 的重要性在于它将并行 I/O 的优势与网络文件系统 (NFS)
 的普遍标准的优势结合在一起。这将允许用户在存储基础设施中体验到增加的性能和可扩展性，同时保证他们的投资安全，并确保他们选择最佳解决方案的能力仍然完整。</p>
 <p>在网络文件系统方面，NFS 是通信协议标准。它在当前的高性能计算 (HPC)
@@ -144,11 +136,8 @@ pNFS 作为标准 NAS 协议来标准化他们的 IT 环境。</p>
 <li>使用多个客户端将流增加到并行存储</li>
 <li>能够进行更大规模的计算，以扩展集群</li>
 </ul>
-<h1 data-number="5" id="pnfs-规范"><span
-class="header-section-number">5</span> pNFS 规范</h1>
-<h2 data-number="5.1" id="nfsv4-工作组的-pnfs-rfc-文档"><span
-class="header-section-number">5.1</span> NFSv4 工作组的 pNFS RFC
-文档</h2>
+<h1 id="pnfs-规范">pNFS 规范</h1>
+<h2 id="nfsv4-工作组的-pnfs-rfc-文档">NFSv4 工作组的 pNFS RFC 文档</h2>
 <p>NFS4.1 标准文档很大，因为它包括了对 NFSv4 的完整描述以及新的 4.1
 特性。还有两个伴随文档，描述了 pNFS 存储的对象布局和块布局。</p>
 <ul>
@@ -164,8 +153,7 @@ class="header-section-number">5.1</span> NFSv4 工作组的 pNFS RFC
 - 提供了一个基于对象的布局类型定义的规范，用于与 NFSv4.1
 协议一起使用。因此，这是 NFS 版本 4 的小版本 1 的伴随规范。</li>
 </ul>
-<h2 data-number="5.2" id="下载pnfs的源代码"><span
-class="header-section-number">5.2</span> 下载pNFS的源代码</h2>
+<h2 id="下载pnfs的源代码">下载pNFS的源代码</h2>
 <p>从<a
 href="http://wiki.linux-nfs.org/wiki/index.php/PNFS_Development_Git_tree">linux-nfs.org</a>（根据GNU通用公共许可证第2版提供）和opensolaris.org（根据OpenSolaris二进制许可证提供）下载pNFS启用的Linux内核的最新开发源代码。</p>
 <ul>

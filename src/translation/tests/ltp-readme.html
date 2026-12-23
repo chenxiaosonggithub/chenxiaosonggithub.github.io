@@ -129,43 +129,37 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#linux-test-project" id="toc-linux-test-project"><span
-class="toc-section-number">1</span> Linux Test Project</a></li>
-<li><a href="#warning" id="toc-warning"><span
-class="toc-section-number">2</span> Warning!</a></li>
+<li><a href="#linux-test-project" id="toc-linux-test-project">Linux Test
+Project</a></li>
+<li><a href="#warning" id="toc-warning">Warning!</a></li>
 <li><a href="#quick-guide-to-running-the-tests"
-id="toc-quick-guide-to-running-the-tests"><span
-class="toc-section-number">3</span> Quick guide to running the tests</a>
+id="toc-quick-guide-to-running-the-tests">Quick guide to running the
+tests</a>
 <ul>
 <li><a href="#shortcut-to-running-a-single-test"
-id="toc-shortcut-to-running-a-single-test"><span
-class="toc-section-number">3.1</span> Shortcut to running a single
+id="toc-shortcut-to-running-a-single-test">Shortcut to running a single
 test</a></li>
 <li><a href="#compiling-and-installing-all-testcases"
-id="toc-compiling-and-installing-all-testcases"><span
-class="toc-section-number">3.2</span> Compiling and installing all
-testcases</a></li>
-<li><a href="#running-tests" id="toc-running-tests"><span
-class="toc-section-number">3.3</span> Running tests</a></li>
-<li><a href="#network-tests" id="toc-network-tests"><span
-class="toc-section-number">3.4</span> Network tests</a></li>
-<li><a href="#containers" id="toc-containers"><span
-class="toc-section-number">3.5</span> Containers</a></li>
+id="toc-compiling-and-installing-all-testcases">Compiling and installing
+all testcases</a></li>
+<li><a href="#running-tests" id="toc-running-tests">Running
+tests</a></li>
+<li><a href="#network-tests" id="toc-network-tests">Network
+tests</a></li>
+<li><a href="#containers" id="toc-containers">Containers</a></li>
 </ul></li>
 <li><a href="#debugging-with-gdb-and-strace"
-id="toc-debugging-with-gdb-and-strace"><span
-class="toc-section-number">4</span> Debugging with gdb and
+id="toc-debugging-with-gdb-and-strace">Debugging with gdb and
 strace</a></li>
-<li><a href="#developers-corner" id="toc-developers-corner"><span
-class="toc-section-number">5</span> Developers corner</a></li>
+<li><a href="#developers-corner" id="toc-developers-corner">Developers
+corner</a></li>
 </ul>
 </nav>
 <p>本文档翻译自<a
 href="https://github.com/linux-test-project/ltp/blob/master/README.md">linux-test-project/ltp
 的 README
 文件</a>，翻译时文件的最新提交是<code>2a50d18cc README: Mention -f param for strace</code>，大部分借助于ChatGPT。仅作为我个人的参考，如果你想查阅，建议看英文文档，因为我不确定我记录的中文翻译是否完整和正确。</p>
-<h1 data-number="1" id="linux-test-project"><span
-class="header-section-number">1</span> Linux Test Project</h1>
+<h1 id="linux-test-project">Linux Test Project</h1>
 <p>Linux测试项目（Linux Test
 Project，简称LTP）是由SGI、OSDL和Bull共同发起的联合项目，由IBM、思科、富士通、SUSE、红帽、Oracle等公司共同开发和维护。该项目旨在向开源社区提供测试套件，验证Linux系统的可靠性、健壮性和稳定性。</p>
 <p>LTP测试套件包含一系列用于测试Linux内核和相关功能的工具集。我们的目标是通过引入测试自动化技术，改进Linux内核和系统库的质量测试工作。欢迎有兴趣的开源贡献者加入我们。</p>
@@ -178,12 +172,10 @@ http://lists.linux.it/listinfo/ltp</p>
 <p>IRC频道 #ltp: irc.libera.chat</p>
 <p>Git仓库位于GitHub: https://github.com/linux-test-project/ltp</p>
 <p>Patchwork实例位于: https://patchwork.ozlabs.org/project/ltp/list/</p>
-<h1 data-number="2" id="warning"><span
-class="header-section-number">2</span> Warning!</h1>
+<h1 id="warning">Warning!</h1>
 <p>请谨慎使用这些测试！</p>
 <p>不要在生产系统上运行它们。特别是Growfiles、doio和iogen这些测试会对系统的I/O能力造成压力，虽然它们不应该在正常运行的系统上造成问题，但它们旨在发现（或引起）问题。</p>
-<h1 data-number="3" id="quick-guide-to-running-the-tests"><span
-class="header-section-number">3</span> Quick guide to running the
+<h1 id="quick-guide-to-running-the-tests">Quick guide to running the
 tests</h1>
 <p>如果你已经安装了git、autoconf、automake、m4、pkgconf/pkg-config、libc头文件、Linux内核头文件以及其他常见的开发包（请参阅INSTALL和ci/*.sh），那么以下步骤很可能会成功:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git clone https://github.com/linux-test-project/ltp.git</span>
@@ -192,8 +184,7 @@ tests</h1>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./configure</span></code></pre></div>
 <p>现在，你可以选择继续编译和运行单个测试，或者编译和安装整个测试套件。</p>
 <p>对于可选的库依赖关系，请查看ci/目录中适用于主要发行版的脚本。你还可以使用<code>./build.sh</code>脚本来构建整个LTP。</p>
-<h2 data-number="3.1" id="shortcut-to-running-a-single-test"><span
-class="header-section-number">3.1</span> Shortcut to running a single
+<h2 id="shortcut-to-running-a-single-test">Shortcut to running a single
 test</h2>
 <p>如果你只需要执行单个测试，实际上无需编译整个LTP。如果你想运行一个系统调用的测试用例，以下步骤应该可以正常工作:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd testcases/kernel/syscalls/foo</span>
@@ -212,9 +203,8 @@ Testsuite有自己的构建系统，需要先生成Makefile，然后在子目录
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> make</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./foo_1-1.run-test</span></code></pre></div>
 <p>请注意，在运行测试之前，确保已经安装了所需的依赖项，并且环境变量已经设置正确以便找到所需的文件和库。</p>
-<h2 data-number="3.2" id="compiling-and-installing-all-testcases"><span
-class="header-section-number">3.2</span> Compiling and installing all
-testcases</h2>
+<h2 id="compiling-and-installing-all-testcases">Compiling and installing
+all testcases</h2>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> make</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> make install</span></code></pre></div>
 <p>这将把LTP安装到/opt/ltp目录下。</p>
@@ -227,8 +217,7 @@ testcases</h2>
 <li>如果一个测试由于缺少组件而返回TCONF，请检查<code>./configure</code>的输出。</li>
 <li>如果一个测试由于缺少用户或组而失败，请参阅INSTALL的快速入门部分。</li>
 </ul>
-<h2 data-number="3.3" id="running-tests"><span
-class="header-section-number">3.3</span> Running tests</h2>
+<h2 id="running-tests">Running tests</h2>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd /opt/ltp</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./runltp</span></code></pre></div>
 <p>请注意，许多测试用例需要以root用户身份执行。</p>
@@ -255,12 +244,10 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#
 <p>请注意，所有shell脚本都需要设置PATH变量。然而，并不限于shell脚本，许多基于C语言的测试也需要设置环境变量。</p>
 <p>更多信息请参阅doc/User-Guidelines.asciidoc文件或在线查看
 https://github.com/linux-test-project/ltp/wiki/User-Guidelines。</p>
-<h2 data-number="3.4" id="network-tests"><span
-class="header-section-number">3.4</span> Network tests</h2>
+<h2 id="network-tests">Network tests</h2>
 <p>网络测试需要特定的设置，详见testcases/network/README.md（在线查看地址:
 https://github.com/linux-test-project/ltp/tree/master/testcases/network）。</p>
-<h2 data-number="3.5" id="containers"><span
-class="header-section-number">3.5</span> Containers</h2>
+<h2 id="containers">Containers</h2>
 <p>当前在容器内运行LTP并不是一个捷径。这将使事情变得更加困难。</p>
 <p>有一个可以与Docker或Podman一起使用的Containerfile。目前它可以构建Alpine和OpenSUSE镜像。</p>
 <p>可以使用类似以下命令构建容器:</p>
@@ -277,14 +264,12 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> podman run <span class="at">-it</span> <span class="at">--rm</span> tumbleweed/ltp:latest</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cd /opt/kirk <span class="kw">&amp;&amp;</span> <span class="ex">./kirk</span> <span class="at">-f</span> ltp <span class="at">-r</span> syscalls</span></code></pre></div>
 <p>SUSE还发布了一个较小的LTP容器，不基于Containerfile。</p>
-<h1 data-number="4" id="debugging-with-gdb-and-strace"><span
-class="header-section-number">4</span> Debugging with gdb and
+<h1 id="debugging-with-gdb-and-strace">Debugging with gdb and
 strace</h1>
 <p>新的测试库在一个分支进程中运行实际的测试，即test()函数。要在gdb中获取崩溃测试的堆栈跟踪，需要设置
 follow-fork-mode child。要使用strace跟踪测试，使用带有 -f
 选项的strace来启用对分叉进程的跟踪。</p>
-<h1 data-number="5" id="developers-corner"><span
-class="header-section-number">5</span> Developers corner</h1>
+<h1 id="developers-corner">Developers corner</h1>
 <p>在开始之前，你应该阅读以下文档:</p>
 <ul>
 <li>doc/Test-Writing-Guidelines.asciidoc</li>

@@ -131,35 +131,24 @@ workqueue jobs</h1>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#e8ffc5c4-nfsd-prevent-callback-tasks-running-concurrently"
-id="toc-e8ffc5c4-nfsd-prevent-callback-tasks-running-concurrently"><span
-class="toc-section-number">1</span>
-<code>1054e8ffc5c4 nfsd: prevent callback tasks running concurrently</code></a>
+id="toc-e8ffc5c4-nfsd-prevent-callback-tasks-running-concurrently"><code>1054e8ffc5c4 nfsd: prevent callback tasks running concurrently</code></a>
 <ul>
-<li><a href="#合补丁" id="toc-合补丁"><span
-class="toc-section-number">1.1</span> 4.19合补丁</a></li>
+<li><a href="#合补丁" id="toc-合补丁">4.19合补丁</a></li>
 </ul></li>
 <li><a
 href="#dd3df1f99-nfsd-eliminate-cl_ra_cblist-and-nfsd4_client_cb_recall_any"
-id="toc-dd3df1f99-nfsd-eliminate-cl_ra_cblist-and-nfsd4_client_cb_recall_any"><span
-class="toc-section-number">2</span>
-<code>424dd3df1f99 nfsd: eliminate cl_ra_cblist and NFSD4_CLIENT_CB_RECALL_ANY</code></a></li>
+id="toc-dd3df1f99-nfsd-eliminate-cl_ra_cblist-and-nfsd4_client_cb_recall_any"><code>424dd3df1f99 nfsd: eliminate cl_ra_cblist and NFSD4_CLIENT_CB_RECALL_ANY</code></a></li>
 <li><a
 href="#bdbdb11f70-nfsd-replace-cb_getattr_busy-with-nfsd4_callback_running"
-id="toc-bdbdb11f70-nfsd-replace-cb_getattr_busy-with-nfsd4_callback_running"><span
-class="toc-section-number">3</span>
-<code>49bdbdb11f70 nfsd: replace CB_GETATTR_BUSY with NFSD4_CALLBACK_RUNNING</code></a></li>
+id="toc-bdbdb11f70-nfsd-replace-cb_getattr_busy-with-nfsd4_callback_running"><code>49bdbdb11f70 nfsd: replace CB_GETATTR_BUSY with NFSD4_CALLBACK_RUNNING</code></a></li>
 <li><a href="#ce62c0f09c-nfsd-move-cb_need_restart-flag-into-cb_flags"
-id="toc-ce62c0f09c-nfsd-move-cb_need_restart-flag-into-cb_flags"><span
-class="toc-section-number">4</span>
-<code>32ce62c0f09c nfsd: move cb_need_restart flag into cb_flags</code></a></li>
+id="toc-ce62c0f09c-nfsd-move-cb_need_restart-flag-into-cb_flags"><code>32ce62c0f09c nfsd: move cb_need_restart flag into cb_flags</code></a></li>
 <li><a href="#ff383e8f9440-nfsd-handle-errors-from-rpc_call_async"
-id="toc-ff383e8f9440-nfsd-handle-errors-from-rpc_call_async"><span
-class="toc-section-number">5</span>
-<code>ff383e8f9440 nfsd: handle errors from rpc_call_async()</code></a></li>
+id="toc-ff383e8f9440-nfsd-handle-errors-from-rpc_call_async"><code>ff383e8f9440 nfsd: handle errors from rpc_call_async()</code></a></li>
 <li><a
 href="#li-lingfeng-lilingfeng3huawei.com-未合入的补丁nfsd-decrease-cl_cb_inflight-if-fail-to-queue-cb_work"
-id="toc-li-lingfeng-lilingfeng3huawei.com-未合入的补丁nfsd-decrease-cl_cb_inflight-if-fail-to-queue-cb_work"><span
-class="toc-section-number">6</span> Li Lingfeng lilingfeng3@huawei.com
+id="toc-li-lingfeng-lilingfeng3huawei.com-未合入的补丁nfsd-decrease-cl_cb_inflight-if-fail-to-queue-cb_work">Li
+Lingfeng lilingfeng3@huawei.com
 未合入的补丁<code>nfsd: decrease cl_cb_inflight if fail to queue cb_work</code></a></li>
 </ul>
 </nav>
@@ -190,9 +179,7 @@ v2 0/5] nfsd: don’t allow concurrent queueing of workqueue jobs</a>:</p>
 该补丁集增加了一种新的机制，确保同一个 nfsd4_callback 在任何执行阶段都不会与自身并发运行。同时，它也为那些在回调运行期间需要获取并保持对象引用的场合提供了更可靠的处理手段。
 
 这应当也能修复 Li Lingfeng 报告的问题，因为从 nfsd4_cb_release() 排队的工作将不再会失败。注意，在清洁地应用本补丁前，应当先从 nfsd-testing 中移除他们之前的补丁 (fdf5c9413ea)。</code></pre>
-<h1 data-number="1"
-id="e8ffc5c4-nfsd-prevent-callback-tasks-running-concurrently"><span
-class="header-section-number">1</span> <a
+<h1 id="e8ffc5c4-nfsd-prevent-callback-tasks-running-concurrently"><a
 href="https://lore.kernel.org/all/20250220-nfsd-callback-v2-1-6a57f46e1c3a@kernel.org/"><code>1054e8ffc5c4 nfsd: prevent callback tasks running concurrently</code></a></h1>
 <pre><code>nfsd4_callback 工作队列任务的作用是将背道通道（backchannel）的 RPC 排队给 rpciod。由于这些任务运行在不同的工作队列上下文中，一旦 rpc_task 被重新排入队列，就可能与工作队列任务本身并发执行。由于访问 nfsd4_callback 结构体中的字段时没有加锁，这种并发是有问题的。
 
@@ -203,8 +190,7 @@ href="https://lore.kernel.org/all/20250220-nfsd-callback-v2-1-6a57f46e1c3a@kerne
 大多数 nfsd4_run_cb() 的调用方已改用该新标志或封装函数 nfsd4_try_run_cb()。唯一的主要例外是回调通道探测（callback channel probe），它使用自己的同步机制。</code></pre>
 <p>有些地方不是很理解，<a
 href="https://lore.kernel.org/all/23651194C61FBB9C+e2ddd3f5-f51f-44c0-8800-d2abb08a2447@chenxiaosong.com/">已经发邮件咨询maintainer</a>。</p>
-<h2 data-number="1.1" id="合补丁"><span
-class="header-section-number">1.1</span> 4.19合补丁</h2>
+<h2 id="合补丁">4.19合补丁</h2>
 <p>前置补丁:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">12357f1b2c8e</span> nfsd: minor 4.1 callback cleanup</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">2bbfed98a4d8</span> nfsd: Fix races between nfsd4_cb_release<span class="er">(</span><span class="kw">)</span> <span class="ex">and</span> nfsd4_shutdown_callback<span class="er">(</span><span class="kw">)</span></span>
@@ -218,38 +204,31 @@ class="header-section-number">1.1</span> 4.19合补丁</h2>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ex">e72f9bc006c0</span> NFSD: Add nfsd4_send_cb_offload<span class="er">(</span><span class="kw">)</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 引入 nfsd4_do_async_copy （其中的部分代码独立成nfsd4_send_cb_offload）</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="ex">e0639dc5805a</span> NFSD introduce async copy feature</span></code></pre></div>
-<h1 data-number="2"
-id="dd3df1f99-nfsd-eliminate-cl_ra_cblist-and-nfsd4_client_cb_recall_any"><span
-class="header-section-number">2</span> <a
+<h1
+id="dd3df1f99-nfsd-eliminate-cl_ra_cblist-and-nfsd4_client_cb_recall_any"><a
 href="https://lore.kernel.org/all/20250220-nfsd-callback-v2-2-6a57f46e1c3a@kernel.org/"><code>424dd3df1f99 nfsd: eliminate cl_ra_cblist and NFSD4_CLIENT_CB_RECALL_ANY</code></a></h1>
 <pre><code>deleg_reaper() 会遍历 client_lru 列表，并使用 cl_ra_cblist 指针将任何合适的条目放入 “cblist”。然后它在自旋锁 (nn-&gt;client_lock) 之外对这些对象进行遍历，并为它们排队回调。
 
 实际上，deleg_reaper() 在释放 nn-&gt;client_lock 之后所做的任何操作都不是阻塞操作。只需在持有 nn-&gt;client_lock 时将它们的工作队列任务入队即可。
 
 此外，NFSD4_CLIENT_CB_RECALL_ANY 和 NFSD4_CALLBACK_RUNNING 这两个标志现在已完全等价。去掉 NFSD4_CLIENT_CB_RECALL_ANY，只保留回调结构体中的那个标志即可。</code></pre>
-<h1 data-number="3"
-id="bdbdb11f70-nfsd-replace-cb_getattr_busy-with-nfsd4_callback_running"><span
-class="header-section-number">3</span> <a
+<h1
+id="bdbdb11f70-nfsd-replace-cb_getattr_busy-with-nfsd4_callback_running"><a
 href="https://lore.kernel.org/all/20250220-nfsd-callback-v2-3-6a57f46e1c3a@kernel.org/"><code>49bdbdb11f70 nfsd: replace CB_GETATTR_BUSY with NFSD4_CALLBACK_RUNNING</code></a></h1>
 <pre><code>这些标志本质上具有相同的用途，而且在同一时刻被设置和清除。去掉 CB_GETATTR_BUSY，只使用 NFSD4_CALLBACK_RUNNING 即可。
 
 为了实现这一点，我们必须使用 clear_and_wake_up_bit()，但对其他类型的回调执行该操作则显得浪费。于是，在 cb_flags 中声明一个新的 NFSD4_CALLBACK_WAKE 标志，表示需要 wake_up，并且仅在处理 CB_GETATTR 时设置该标志。
 
 此外，将等待改为使用 TASK_UNINTERRUPTIBLE 睡眠。此处是在 nfsd 线程的上下文中进行的，且永远不需要处理信号。</code></pre>
-<h1 data-number="4"
-id="ce62c0f09c-nfsd-move-cb_need_restart-flag-into-cb_flags"><span
-class="header-section-number">4</span> <a
+<h1 id="ce62c0f09c-nfsd-move-cb_need_restart-flag-into-cb_flags"><a
 href="https://lore.kernel.org/all/20250220-nfsd-callback-v2-4-6a57f46e1c3a@kernel.org/"><code>32ce62c0f09c nfsd: move cb_need_restart flag into cb_flags</code></a></h1>
 <pre><code>由于现在已有一个 cb_flags 字段，改用其中的新标志 NFSD4_CALLBACK_REQUEUE，而不再使用单独的布尔变量。</code></pre>
-<h1 data-number="5"
-id="ff383e8f9440-nfsd-handle-errors-from-rpc_call_async"><span
-class="header-section-number">5</span> <a
+<h1 id="ff383e8f9440-nfsd-handle-errors-from-rpc_call_async"><a
 href="https://lore.kernel.org/all/20250220-nfsd-callback-v2-5-6a57f46e1c3a@kernel.org/"><code>ff383e8f9440 nfsd: handle errors from rpc_call_async()</code></a></h1>
 <pre><code>rpc_call_async() 可能会失败（主要是由于内存分配失败）。如果发生这种情况，除了将回调重新排队并稍后重试之外，几乎别无他法。</code></pre>
-<h1 data-number="6"
-id="li-lingfeng-lilingfeng3huawei.com-未合入的补丁nfsd-decrease-cl_cb_inflight-if-fail-to-queue-cb_work"><span
-class="header-section-number">6</span> Li Lingfeng <a
-href="mailto:lilingfeng3@huawei.com"
+<h1
+id="li-lingfeng-lilingfeng3huawei.com-未合入的补丁nfsd-decrease-cl_cb_inflight-if-fail-to-queue-cb_work">Li
+Lingfeng <a href="mailto:lilingfeng3@huawei.com"
 class="email">lilingfeng3@huawei.com</a> 未合入的补丁<a
 href="https://lore.kernel.org/linux-nfs/20250218135423.1487309-1-lilingfeng3@huawei.com/"><code>nfsd: decrease cl_cb_inflight if fail to queue cb_work</code></a></h1>
 <pre><code>在 nfsd4_run_cb 中，cl_cb_inflight 会在尝试将 cb_work 入队到 callback_wq 之前就被递增。这个计数可以在以下三种情况下递减：

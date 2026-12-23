@@ -130,14 +130,10 @@ free的问题</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#构造复现" id="toc-构造复现"><span
-class="toc-section-number">2</span> 构造复现</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">3</span> 代码分析</a></li>
-<li><a href="#解决方案" id="toc-解决方案"><span
-class="toc-section-number">4</span> 解决方案</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#构造复现" id="toc-构造复现">构造复现</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#解决方案" id="toc-解决方案">解决方案</a></li>
 </ul>
 </nav>
 <p><a
@@ -159,8 +155,7 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>挂载时报以下信息然后panic（后面panic的日志没啥卵用就省略了）:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">list_add</span> corruption. prev-<span class="op">&gt;</span>next should be next <span class="er">(</span><span class="ex">ffff88813bbf2ca8</span><span class="kw">)</span><span class="ex">,</span> but was ffff888102e348b0. <span class="er">(</span><span class="va">prev</span><span class="op">=</span>ffff888102e348b0<span class="kw">)</span><span class="bu">.</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">WARNING:</span> CPU: 7 PID: 419 at lib/list_debug.c:32 __list_add_valid_or_report+0x95/0xc0</span>
@@ -193,8 +188,7 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a> <span class="ex">x64_sys_call+0x108/0x2020</span></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a> <span class="ex">do_syscall_64+0x5b/0x110</span></span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a> <span class="ex">entry_SYSCALL_64_after_hwframe+0x78/0xe2</span></span></code></pre></div>
-<h1 data-number="2" id="构造复现"><span
-class="header-section-number">2</span> 构造复现</h1>
+<h1 id="构造复现">构造复现</h1>
 <p>内核修改如下:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">---</span> a/fs/nfs/enfs/enfs_multipath_client.c</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">+++</span> b/fs/nfs/enfs/enfs_multipath_client.c</span>
@@ -210,8 +204,7 @@ class="header-section-number">2</span> 构造复现</h1>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">return</span> <span class="ex">-ENOMEM</span><span class="kw">;</span></span></code></pre></div>
 <p>然后挂载，必现的哦:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> vers=3,localaddrs=192.168.53.57~192.168.53.214,remoteaddrs=192.168.53.68~192.168.53.225 192.168.53.225:/tmp/s_test /mnt/</span></code></pre></div>
-<h1 data-number="3" id="代码分析"><span
-class="header-section-number">3</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p>在<code>nfs_multipath_client_mount_info_init()</code>中构造内存分配失败，由于<code>-&gt;cl_multipath_data</code>释放后指针未置空，重复释放导致panic。</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>vfs_get_tree</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  nfs_get_tree</span>
@@ -241,8 +234,7 @@ class="header-section-number">3</span> 代码分析</h1>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>                        <span class="co">// 这里没被inline</span></span>
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>                        nfs_multipath_client_info_free<span class="op">(</span>clp<span class="op">-&gt;</span>cl_multipath_data<span class="op">)</span> <span class="co">// ops-&gt;client_info_free</span></span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>                          <span class="co">// clp-&gt;cl_multipath_data 不为 NULL，就发生double free了</span></span></code></pre></div>
-<h1 data-number="4" id="解决方案"><span
-class="header-section-number">4</span> 解决方案</h1>
+<h1 id="解决方案">解决方案</h1>
 <p><a
 href="https://gitee.com/openeuler/kernel/pulls/17205/commits">请查看pr</a>。</p>
 <script type="module">

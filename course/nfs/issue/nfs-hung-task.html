@@ -129,14 +129,10 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#构造复现" id="toc-构造复现"><span
-class="toc-section-number">2</span> 4.19构造复现</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">3</span> 4.19代码分析</a></li>
-<li><a href="#debug" id="toc-debug"><span
-class="toc-section-number">4</span> 调试</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#构造复现" id="toc-构造复现">4.19构造复现</a></li>
+<li><a href="#代码分析" id="toc-代码分析">4.19代码分析</a></li>
+<li><a href="#debug" id="toc-debug">调试</a></li>
 </ul>
 </nav>
 <p><a
@@ -158,13 +154,11 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>nfs client使用nfsv4.2挂载，<a
 href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/nfs/nfs-hung-task-log.txt">4.19内核
 hung task日志</a>。</p>
-<h1 data-number="2" id="构造复现"><span
-class="header-section-number">2</span> 4.19构造复现</h1>
+<h1 id="构造复现">4.19构造复现</h1>
 <p>在4.19内核上做修改。</p>
 <p>nfs server构造收到打开文件的请求后不回复的情况，代码修改如下:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">---</span> a/fs/nfsd/nfs4proc.c</span>
@@ -251,8 +245,7 @@ class="header-section-number">2</span> 4.19构造复现</h1>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] __x64_sys_openat+0x1f/0x30</span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] do_syscall_64+0x64/0x1e0</span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] entry_SYSCALL_64_after_hwframe+0x44/0xa9</span></code></pre></div>
-<h1 data-number="3" id="代码分析"><span
-class="header-section-number">3</span> 4.19代码分析</h1>
+<h1 id="代码分析">4.19代码分析</h1>
 <div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>do_last</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  lookup_open</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    inode_lock</span>
@@ -304,8 +297,7 @@ class="header-section-number">3</span> 4.19代码分析</h1>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    call_rwsem_down_read_failed</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>      rwsem_down_read_failed</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        schedule <span class="co">// 让出cpu，超过120秒后报hung_task</span></span></code></pre></div>
-<h1 data-number="4" id="debug"><span
-class="header-section-number">4</span> 调试</h1>
+<h1 id="debug">调试</h1>
 <p><a
 href="https://chenxiaosong.com/course/nfs/debug.html#client-script">参考《nfs
 client调试脚本》</a></p>

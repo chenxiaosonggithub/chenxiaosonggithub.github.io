@@ -129,42 +129,27 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#安装" id="toc-安装"><span
-class="toc-section-number">1</span> 安装</a></li>
-<li><a href="#配置" id="toc-配置"><span
-class="toc-section-number">2</span> 配置</a></li>
-<li><a href="#监听" id="toc-监听"><span
-class="toc-section-number">3</span> 监听</a></li>
-<li><a href="#内网穿透" id="toc-内网穿透"><span
-class="toc-section-number">4</span> 内网穿透</a></li>
-<li><a href="#commercial-sw" id="toc-commercial-sw"><span
-class="toc-section-number">5</span> 内网穿透商业软件</a>
+<li><a href="#安装" id="toc-安装">安装</a></li>
+<li><a href="#配置" id="toc-配置">配置</a></li>
+<li><a href="#监听" id="toc-监听">监听</a></li>
+<li><a href="#内网穿透" id="toc-内网穿透">内网穿透</a></li>
+<li><a href="#commercial-sw" id="toc-commercial-sw">内网穿透商业软件</a>
 <ul>
-<li><a href="#oray" id="toc-oray"><span
-class="toc-section-number">5.1</span> 花生壳</a></li>
-<li><a href="#cpolar" id="toc-cpolar"><span
-class="toc-section-number">5.2</span> cpolar</a></li>
-<li><a href="#other-commercial-sw" id="toc-other-commercial-sw"><span
-class="toc-section-number">5.3</span> 其他</a></li>
-<li><a href="#监控" id="toc-监控"><span
-class="toc-section-number">5.4</span> 监控</a></li>
+<li><a href="#oray" id="toc-oray">花生壳</a></li>
+<li><a href="#cpolar" id="toc-cpolar">cpolar</a></li>
+<li><a href="#other-commercial-sw"
+id="toc-other-commercial-sw">其他</a></li>
+<li><a href="#监控" id="toc-监控">监控</a></li>
 </ul></li>
-<li><a href="#remote-desktop" id="toc-remote-desktop"><span
-class="toc-section-number">6</span> 远程桌面</a>
+<li><a href="#remote-desktop" id="toc-remote-desktop">远程桌面</a>
 <ul>
-<li><a href="#向日葵" id="toc-向日葵"><span
-class="toc-section-number">6.1</span> 向日葵</a></li>
-<li><a href="#todesk" id="toc-todesk"><span
-class="toc-section-number">6.2</span> todesk</a></li>
-<li><a href="#网易uu远程" id="toc-网易uu远程"><span
-class="toc-section-number">6.3</span> 网易UU远程</a></li>
+<li><a href="#向日葵" id="toc-向日葵">向日葵</a></li>
+<li><a href="#todesk" id="toc-todesk">todesk</a></li>
+<li><a href="#网易uu远程" id="toc-网易uu远程">网易UU远程</a></li>
 </ul></li>
 <li><a href="#家里远程桌面到公司ubuntu24.04"
-id="toc-家里远程桌面到公司ubuntu24.04"><span
-class="toc-section-number">7</span>
-家里远程桌面到公司ubuntu24.04</a></li>
-<li><a href="#juicessh" id="toc-juicessh"><span
-class="toc-section-number">8</span> JuiceSSH</a></li>
+id="toc-家里远程桌面到公司ubuntu24.04">家里远程桌面到公司ubuntu24.04</a></li>
+<li><a href="#juicessh" id="toc-juicessh">JuiceSSH</a></li>
 </ul>
 </nav>
 <p><a
@@ -210,16 +195,14 @@ href="https://chenxiaosong.com/course/gnu-linux/gnu-linux.html">点击跳转到G
 <p>由于private-client和private-server处于局域网（Local Area
 Network），private-client 无法直接访问 private-server，要通过
 public-server（有公网ip） 做一个中转。</p>
-<h1 data-number="1" id="安装"><span
-class="header-section-number">1</span> 安装</h1>
+<h1 id="安装">安装</h1>
 <p>首先在private-server上安装autossh:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.harding.motd.ca/autossh/ # centos9源码安装, 没法通过包管理器安装</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install autossh <span class="at">-y</span> <span class="co"># ubuntu2204</span></span></code></pre></div>
 <p>private-server安装openssh-server:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install openssh-server <span class="at">-y</span></span></code></pre></div>
-<h1 data-number="2" id="配置"><span
-class="header-section-number">2</span> 配置</h1>
+<h1 id="配置">配置</h1>
 <p>public-server上做如下更改:</p>
 <pre class="shell"><code>vim /etc/ssh/sshd_config # GatewayPorts yes
 systemctl restart sshd # fedora
@@ -259,8 +242,7 @@ systemctl restart ssh # ubuntu</code></pre>
 <p>这时private-client就可以直接访问private-server了:</p>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-p</span> 55555 sonvhi@chenxiaosong.com</span></code></pre></div>
-<h1 data-number="3" id="监听"><span
-class="header-section-number">3</span> 监听</h1>
+<h1 id="监听">监听</h1>
 <p>有时会因为网络波动出现无法远程连接，可以在private-server上使用脚本监测，当监测到无法连接时，重启服务。</p>
 <p><code>monitor-ssh.sh</code>脚本:</p>
 <div class="sourceCode" id="cb11"><pre
@@ -288,8 +270,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-i</span> <span class="co"># 因为要重启service</span></span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /home/sonvhi/chenxiaosong/code/blog/src/ssh-reverse</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> monitor-ssh.sh <span class="kw">&amp;</span></span></code></pre></div>
-<h1 data-number="4" id="内网穿透"><span
-class="header-section-number">4</span> 内网穿透</h1>
+<h1 id="内网穿透">内网穿透</h1>
 <p>ssh反向隧道还可以用于内网穿透，比如把内网linux的mysql端口暴露到公网上:</p>
 <pre class="shell"><code># ssh -R &lt;公网服务器IP&gt;:&lt;公网端口&gt;:localhost:&lt;MySQL端口&gt; &lt;公网服务器用户名&gt;@&lt;公网服务器IP&gt;
 ssh -R chenxiaosong.com:22222:localhost:3306 root@chenxiaosong.com
@@ -297,11 +278,9 @@ ssh -N -R 22222:localhost:3306 root@chenxiaosong.com # -M: 启用控制台功能
 # ssh -N -R 远程端口1:目标主机1:目标端口1 -R 远程端口2:目标主机2:目标端口2 用户名@远程主机
 ssh -N -R 3306:localhost:3306 -R 6379:localhost:6379 -R 5001:localhost:5001 -R 5002:localhost:5002 root@chenxiaosong.com # 多个映射</code></pre>
 <p>通过访问<code>chenxiaosong.com</code>的<code>22222</code>端口就能访问到内网mysql的<code>3306</code>端口。</p>
-<h1 data-number="5" id="commercial-sw"><span
-class="header-section-number">5</span> 内网穿透商业软件</h1>
+<h1 id="commercial-sw">内网穿透商业软件</h1>
 <p>当然我使用的是能白嫖的免费版。</p>
-<h2 data-number="5.1" id="oray"><span
-class="header-section-number">5.1</span> <a
+<h2 id="oray"><a
 href="https://service.oray.com/question/15507.html">花生壳</a></h2>
 <p><a
 href="https://hsk.oray.com/price#personal">免费版限1GB/月</a>，域名和端口固定。</p>
@@ -323,8 +302,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb15-1"><a href="#
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> phddns status <span class="co"># 查看状态</span></span></code></pre></div>
 <p>在<a href="https://console.hsk.oray.com/zh/device">贝锐花生壳管理 -
 设备列表</a>添加设备。</p>
-<h2 data-number="5.2" id="cpolar"><span
-class="header-section-number">5.2</span> <a
+<h2 id="cpolar"><a
 href="https://www.cpolar.com/blog/cpolar-quick-start-tutorial-ubuntu-series">cpolar</a></h2>
 <p>曾经我遇到过花生壳免费版的出问题不能用，就临时用了cpolar，注意cpolar域名和端口不固定:</p>
 <div class="sourceCode" id="cb16"><pre
@@ -347,8 +325,7 @@ href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/gnu-linux/src/
 <li>获取ssh命令: <a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/gnu-linux/src/cpolar-get-ssh-cmd.sh"><code>cpolar-get-ssh-cmd.sh</code></a></li>
 </ul>
-<h2 data-number="5.3" id="other-commercial-sw"><span
-class="header-section-number">5.3</span> 其他</h2>
+<h2 id="other-commercial-sw">其他</h2>
 <p>以下几个不建议用:</p>
 <ul>
 <li><a href="https://natapp.cn/article/natapp_newbie">natapp</a>:
@@ -368,8 +345,7 @@ href="https://www.kuaijiexi.com/Instructions/46.html">内网穿透快解析保�
 href="https://www.kuaijiexi.com/technology/277.html">注册快解析网页添加映射填写说明？</a></li>
 </ul></li>
 </ul>
-<h2 data-number="5.4" id="监控"><span
-class="header-section-number">5.4</span> 监控</h2>
+<h2 id="监控">监控</h2>
 <p>注意因为网络故障或其他原因连接可能会断开，可以用以下脚本检查重启服务:</p>
 <div class="sourceCode" id="cb17"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 需要先执行 sudo -i</span></span>
@@ -384,10 +360,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb17-1"><a href="#
 <span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sleep</span> 300</span>
 <span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
-<h1 data-number="6" id="remote-desktop"><span
-class="header-section-number">6</span> 远程桌面</h1>
-<h2 data-number="6.1" id="向日葵"><span
-class="header-section-number">6.1</span> 向日葵</h2>
+<h1 id="remote-desktop">远程桌面</h1>
+<h2 id="向日葵">向日葵</h2>
 <ul>
 <li><a
 href="https://sunlogin.oray.com/download?categ=personal">向日葵个人版本</a>不能在ubuntu上安装</li>
@@ -404,20 +378,17 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 下载链接: http://archive.ubuntu.com/ubuntu/pool/universe/g/gconf/</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./gconf2-common_3.2.6-7ubuntu2_all.deb <span class="at">-y</span></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libgconf-2-4_3.2.6-7ubuntu2_amd64.deb <span class="at">-y</span></span></code></pre></div>
-<h2 data-number="6.2" id="todesk"><span
-class="header-section-number">6.2</span> todesk</h2>
+<h2 id="todesk">todesk</h2>
 <p><a
 href="https://www.todesk.com/download.html">ToDesk</a>在ubuntu24.04上会卡在100%进度，要做以下修改:</p>
 <div class="sourceCode" id="cb19"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> sed <span class="at">-i</span> <span class="st">&quot;s/#WaylandEnable=false/WaylandEnable=false/g&quot;</span> /etc/gdm3/custom.conf</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> reboot</span></code></pre></div>
-<h2 data-number="6.3" id="网易uu远程"><span
-class="header-section-number">6.3</span> 网易UU远程</h2>
+<h2 id="网易uu远程">网易UU远程</h2>
 <p><a
 href="https://uuyc.163.com/">网易UU远程</a>是2024年12月10日由“GameViewer远程”更名而来。</p>
-<h1 data-number="7" id="家里远程桌面到公司ubuntu24.04"><span
-class="header-section-number">7</span>
-家里远程桌面到公司ubuntu24.04</h1>
+<h1
+id="家里远程桌面到公司ubuntu24.04">家里远程桌面到公司ubuntu24.04</h1>
 <p>ubuntu24.04没有vnc协议，只有rdp协议，位置是<code>设置 -&gt; 系统 -&gt; 桌面共享</code>，注意物理机上需要连接显示器才能远程桌面控制。
 命令行控制rdp:</p>
 <div class="sourceCode" id="cb20"><pre
@@ -436,8 +407,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb21-1"><a href="#
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="ex">virsh</span> shutdown Win11_24H2_Chinese_Simplified_x64 <span class="co"># 正常关闭虚拟机</span></span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="ex">virsh</span> destroy Win11_24H2_Chinese_Simplified_x64 <span class="co"># 强制关闭虚拟机</span></span>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="ex">virsh</span> start Win11_24H2_Chinese_Simplified_x64 <span class="co"># 启动非活动虚拟机</span></span></code></pre></div>
-<h1 data-number="8" id="juicessh"><span
-class="header-section-number">8</span> JuiceSSH</h1>
+<h1 id="juicessh">JuiceSSH</h1>
 <p>安卓手机上远程登录可以使用<a
 href="https://juicessh.com/changelog">JuiceSSH</a>。</p>
 <ul>

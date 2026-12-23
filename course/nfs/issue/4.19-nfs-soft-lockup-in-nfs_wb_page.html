@@ -129,35 +129,22 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题现象" id="toc-问题现象"><span
-class="toc-section-number">1</span> 问题现象</a></li>
-<li><a href="#日志解析" id="toc-日志解析"><span
-class="toc-section-number">2</span> 日志解析</a></li>
-<li><a href="#vmcore解析" id="toc-vmcore解析"><span
-class="toc-section-number">3</span> vmcore解析</a>
+<li><a href="#问题现象" id="toc-问题现象">问题现象</a></li>
+<li><a href="#日志解析" id="toc-日志解析">日志解析</a></li>
+<li><a href="#vmcore解析" id="toc-vmcore解析">vmcore解析</a>
 <ul>
-<li><a href="#section" id="toc-section"><span
-class="toc-section-number">3.1</span> 20241217</a></li>
-<li><a href="#section-1" id="toc-section-1"><span
-class="toc-section-number">3.2</span> 20241223</a></li>
-<li><a href="#section-2" id="toc-section-2"><span
-class="toc-section-number">3.3</span> 172</a></li>
-<li><a href="#section-3" id="toc-section-3"><span
-class="toc-section-number">3.4</span> 173</a></li>
-<li><a href="#section-4" id="toc-section-4"><span
-class="toc-section-number">3.5</span> 174</a></li>
+<li><a href="#section" id="toc-section">20241217</a></li>
+<li><a href="#section-1" id="toc-section-1">20241223</a></li>
+<li><a href="#section-2" id="toc-section-2">172</a></li>
+<li><a href="#section-3" id="toc-section-3">173</a></li>
+<li><a href="#section-4" id="toc-section-4">174</a></li>
 </ul></li>
-<li><a href="#调试" id="toc-调试"><span
-class="toc-section-number">4</span> 调试</a></li>
-<li><a href="#代码分析和复现" id="toc-代码分析和复现"><span
-class="toc-section-number">5</span> 代码分析和复现</a>
+<li><a href="#调试" id="toc-调试">调试</a></li>
+<li><a href="#代码分析和复现" id="toc-代码分析和复现">代码分析和复现</a>
 <ul>
-<li><a href="#复现" id="toc-复现"><span
-class="toc-section-number">5.1</span> 复现</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">5.2</span> 代码分析</a></li>
-<li><a href="#vmcore解析-1" id="toc-vmcore解析-1"><span
-class="toc-section-number">5.3</span> vmcore解析</a></li>
+<li><a href="#复现" id="toc-复现">复现</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#vmcore解析-1" id="toc-vmcore解析-1">vmcore解析</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -180,8 +167,7 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题现象"><span
-class="header-section-number">1</span> 问题现象</h1>
+<h1 id="问题现象">问题现象</h1>
 <p>4.19报soft lockup，日志如下:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[44257027.415633]</span> watchdog: BUG: soft lockup <span class="at">-</span> CPU#73 stuck for 22s! <span class="pp">[</span><span class="ss">ICCCCEKF/ICCEqu:2649529</span><span class="pp">]</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">[44257027.505122]</span> CPU: 73 PID: 2649529 Comm: ICCCCEKF/ICCEqu Kdump: loaded Tainted: G        W  OEL    4.19.90-23.29.v2101.ky10.aarch64 <span class="co">#1</span></span>
@@ -217,8 +203,7 @@ class="header-section-number">1</span> 问题现象</h1>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="ex">[44257027.614903]</span>  vfs_write+0xac/0x1c0</span>
 <span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="ex">[44257027.626860]</span>  ksys_write+0x5c/0xc8</span>
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="ex">[44257027.626862]</span>  __arm64_sys_write+0x24/0x30</span></code></pre></div>
-<h1 data-number="2" id="日志解析"><span
-class="header-section-number">2</span> 日志解析</h1>
+<h1 id="日志解析">日志解析</h1>
 <p>soft
 lockup解析日志其实没啥卵用，但我还是习惯性的想解析一下，熟能生巧嘛，总有收获，这不发现了主线的脚本（2024.12.17）已经解析不了4.19的vmlinux了:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 要用4.19的faddr2line，不能用主线的脚本</span></span>
@@ -232,10 +217,8 @@ lockup解析日志其实没啥卵用，但我还是习惯性的想解析一下�
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">faddr2line</span> vmlinux clear_page_dirty_for_io+0x84/0x3f0</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ex">clear_page_dirty_for_io+0x84/0x3f0:</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">clear_page_dirty_for_io</span> 于 mm/page-writeback.c:2720 <span class="co"># if (page_mkclean(page))</span></span></code></pre></div>
-<h1 data-number="3" id="vmcore解析"><span
-class="header-section-number">3</span> vmcore解析</h1>
-<h2 data-number="3.1" id="section"><span
-class="header-section-number">3.1</span> 20241217</h2>
+<h1 id="vmcore解析">vmcore解析</h1>
+<h2 id="section">20241217</h2>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">md5sum</span> vmcore </span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">8931169f2c9a7e43ad917ecf73b24b25</span>  vmcore</span></code></pre></div>
 <p>查看进程<code>2649529</code>:</p>
@@ -308,8 +291,7 @@ crash> dis -lx nfs_commit_end
 
 aarch64函数的第一个参数使用寄存器`x0`，在发生soft lockup时经过`mov     x19, x0`指令把值赋给寄存器`x19`，值为`fffffaa3936354b8`。
 -->
-<h2 data-number="3.2" id="section-1"><span
-class="header-section-number">3.2</span> 20241223</h2>
+<h2 id="section-1">20241223</h2>
 <p>加上以下修改:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="op">---</span> a<span class="op">/</span>fs<span class="op">/</span>nfs<span class="op">/</span>write<span class="op">.</span>c</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="op">+++</span> b<span class="op">/</span>fs<span class="op">/</span>nfs<span class="op">/</span>write<span class="op">.</span>c</span>
@@ -328,8 +310,7 @@ lockup。</p>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfs usr/lib/debug/lib/modules/4.19.90-23.29v2.v2101.fortest.ky10.aarch64/kernel/fs/nfs/nfs.ko.debug</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfsv3 usr/lib/debug/lib/modules/4.19.90-23.29v2.v2101.fortest.ky10.aarch64/kernel/fs/nfs/nfsv3.ko.debug</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfsv4 usr/lib/debug/lib/modules/4.19.90-23.29v2.v2101.fortest.ky10.aarch64/kernel/fs/nfs/nfsv4.ko.debug</span></code></pre></div>
-<h2 data-number="3.3" id="section-2"><span
-class="header-section-number">3.3</span> 172</h2>
+<h2 id="section-2">172</h2>
 <div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9364.083891] watchdog: BUG: <span class="er">soft</span> <span class="ex">lockup</span> <span class="at">-</span> CPU#37 stuck for 22s! <span class="pp">[</span><span class="ss">sftp:1081640</span><span class="pp">]</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9364.083908] watchdog: BUG: <span class="er">soft</span> <span class="ex">lockup</span> <span class="at">-</span> CPU#38 stuck for 22s! <span class="pp">[</span><span class="ss">sftp:1153283</span><span class="pp">]</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -344,8 +325,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nfs_do_writepage+0x32c/0x340:</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nfs_page_async_flush</span> 于 /usr/src/debug/kernel-4.19.90/linux-4.19.90-23.29v2.v2101.fortest.ky10.aarch64/fs/nfs/write.c:665</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="ex">已内连入</span><span class="kw">)</span><span class="ex">nfs_do_writepage</span> 于 /usr/src/debug/kernel-4.19.90/linux-4.19.90-23.29v2.v2101.fortest.ky10.aarch64/fs/nfs/write.c:674</span></code></pre></div>
-<h2 data-number="3.4" id="section-3"><span
-class="header-section-number">3.4</span> 173</h2>
+<h2 id="section-3">173</h2>
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9416.164235] watchdog: BUG: <span class="er">soft</span> <span class="ex">lockup</span> <span class="at">-</span> CPU#32 stuck for 22s! <span class="pp">[</span><span class="ss">sftp:862820</span><span class="pp">]</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9420.165200] watchdog: BUG: <span class="er">soft</span> <span class="ex">lockup</span> <span class="at">-</span> CPU#51 stuck for 23s! <span class="pp">[</span><span class="ss">sftp:862672</span><span class="pp">]</span></span>
@@ -370,8 +350,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#
 <span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9427.322468] CPU: 32 <span class="er">PID:</span> <span class="ex">862820</span> Comm: sftp Kdump: loaded Tainted: G             L    4.19.90-23.29v2.v2101.fortest.ky10.aarch64 <span class="co">#1</span></span>
 <span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9428.557618] WARNING: CPU: <span class="er">32</span> <span class="ex">PID:</span> 862820 at arch/arm64/kernel/machine_kexec.c:160 machine_kexec+0x44/0x3d8</span>
 <span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9428.672716] CPU: 32 <span class="er">PID:</span> <span class="ex">862820</span> Comm: sftp Kdump: loaded Tainted: G             L    4.19.90-23.29v2.v2101.fortest.ky10.aarch64 <span class="co">#1</span></span></code></pre></div>
-<h2 data-number="3.5" id="section-4"><span
-class="header-section-number">3.5</span> 174</h2>
+<h2 id="section-4">174</h2>
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9204.132054] watchdog: BUG: <span class="er">soft</span> <span class="ex">lockup</span> <span class="at">-</span> CPU#89 stuck for 23s! <span class="pp">[</span><span class="ss">sftp:552169</span><span class="pp">]</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9204.132337] watchdog: BUG: <span class="er">soft</span> <span class="ex">lockup</span> <span class="at">-</span> CPU#95 stuck for 23s! <span class="pp">[</span><span class="ss">sftp:655671</span><span class="pp">]</span></span>
@@ -383,8 +362,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9209.461601] CPU: 89 <span class="er">PID:</span> <span class="ex">552169</span> Comm: sftp Kdump: loaded Tainted: G             L    4.19.90-23.29v2.v2101.fortest.ky10.aarch64 <span class="co">#1</span></span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9210.705954] WARNING: CPU: <span class="er">89</span> <span class="ex">PID:</span> 552169 at arch/arm64/kernel/machine_kexec.c:160 machine_kexec+0x44/0x3d8</span>
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 9210.820002] CPU: 89 <span class="er">PID:</span> <span class="ex">552169</span> Comm: sftp Kdump: loaded Tainted: G             L    4.19.90-23.29v2.v2101.fortest.ky10.aarch64 <span class="co">#1</span></span></code></pre></div>
-<h1 data-number="4" id="调试"><span
-class="header-section-number">4</span> 调试</h1>
+<h1 id="调试">调试</h1>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">kprobe_func_name</span><span class="op">=</span>nfs_wb_page</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="va">kprobe_func_name</span><span class="op">=</span>nfs_writepage_locked</span>
@@ -407,13 +385,11 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#
 <span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="op">&gt;</span> trace <span class="co"># 清除trace信息</span></span>
 <span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> trace_pipe</span></code></pre></div>
 <p>虽然<code>nfs_error_is_fatal_on_server()</code>函数能在<code>/sys/kernel/debug/tracing/available_filter_functions</code>文件中找到（表示可被kprobe跟踪），但在<code>nfs_page_async_flush() -&gt; nfs_error_is_fatal_on_server()</code>调用路径中，kprobe探测不到<code>nfs_error_is_fatal_on_server()</code>。</p>
-<h1 data-number="5" id="代码分析和复现"><span
-class="header-section-number">5</span> 代码分析和复现</h1>
+<h1 id="代码分析和复现">代码分析和复现</h1>
 <p>请参考<a
 href="https://chenxiaosong.com/course/nfs/issue/4.19-null-ptr-deref-in-nfs_updatepage.html">《4.19
 nfs_updatepage()空指针解引用问题》</a>。</p>
-<h2 data-number="5.1" id="复现"><span
-class="header-section-number">5.1</span> 复现</h2>
+<h2 id="复现">复现</h2>
 <p>打上补丁 <a
 href="https://lore.kernel.org/all/20190407175912.23528-21-trond.myklebust@hammerspace.com/"><code>22876f540bdf ("NFS: Don't call generic_error_remove_page() while holding locks")</code></a>、<code>89047634f5ce NFS: Don't interrupt file writeout due to fatal errors</code>、构造补丁<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/nfs/src/0001-reproduce-4.19-null-ptr-deref-in-nfs_updatepage.patch">0001-reproduce-4.19-null-ptr-deref-in-nfs_updatepage.patch</a>，复现步骤:</p>
@@ -466,8 +442,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#
 <span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] do_syscall_64+0x16d/0x4bb</span>
 <span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] entry_SYSCALL_64_after_hwframe+0x5c/0xc1</span>
 <span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] 0xffffffffffffffff</span></code></pre></div>
-<h2 data-number="5.2" id="代码分析"><span
-class="header-section-number">5.2</span> 代码分析</h2>
+<h2 id="代码分析">代码分析</h2>
 <p>合入补丁<a
 href="https://lore.kernel.org/all/20190407175912.23528-21-trond.myklebust@hammerspace.com/"><code>22876f540bdf ("NFS: Don't call generic_error_remove_page() while holding locks")</code></a>后，<code>generic_error_remove_page</code>不执行，<code>page</code>的private标记不会被清除，所以在<code>nfs_wb_page</code>函数陷入死循环。</p>
 <div class="sourceCode" id="cb19"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 其中一个先执行的cat进程，就是那个stack栈只有0xffffffffffffffff的进程</span></span>
@@ -532,8 +507,7 @@ href="https://lore.kernel.org/all/20190407175912.23528-21-trond.myklebust@hammer
 <span id="cb19-60"><a href="#cb19-60" aria-hidden="true" tabindex="-1"></a>            nfs_start_io_write</span>
 <span id="cb19-61"><a href="#cb19-61" aria-hidden="true" tabindex="-1"></a>              down_write<span class="op">(&amp;</span>inode<span class="op">-&gt;</span>i_rwsem<span class="op">);</span></span>
 <span id="cb19-62"><a href="#cb19-62" aria-hidden="true" tabindex="-1"></a>                call_rwsem_down_write_failed <span class="co">// 获取锁失败</span></span></code></pre></div>
-<h2 data-number="5.3" id="vmcore解析-1"><span
-class="header-section-number">5.3</span> vmcore解析</h2>
+<h2 id="vmcore解析-1">vmcore解析</h2>
 <p>按上述文章中的步骤复现，虽然进入了死循环，但并没有出现软锁的情况，导出vmcore分析一下。</p>
 <div class="sourceCode" id="cb20"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> ps cat</span>

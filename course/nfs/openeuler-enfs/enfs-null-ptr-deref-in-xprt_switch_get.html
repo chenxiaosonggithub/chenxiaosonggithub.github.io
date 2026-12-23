@@ -129,18 +129,12 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#复现步骤" id="toc-复现步骤"><span
-class="toc-section-number">2</span> 复现步骤</a></li>
-<li><a href="#vmcore解析" id="toc-vmcore解析"><span
-class="toc-section-number">3</span> vmcore解析</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">4</span> 代码分析</a></li>
-<li><a href="#代码修改" id="toc-代码修改"><span
-class="toc-section-number">5</span> 代码修改</a></li>
-<li><a href="#解决方案" id="toc-解决方案"><span
-class="toc-section-number">6</span> 解决方案</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#复现步骤" id="toc-复现步骤">复现步骤</a></li>
+<li><a href="#vmcore解析" id="toc-vmcore解析">vmcore解析</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#代码修改" id="toc-代码修改">代码修改</a></li>
+<li><a href="#解决方案" id="toc-解决方案">解决方案</a></li>
 </ul>
 </nav>
 <p><a
@@ -162,8 +156,7 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>测试复现时所用的代码版本是<code>4467208a8b55 !17003  net_sched: red: fix a race in __red_change()</code>。</p>
 <p>环境信息:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> sys</span>
@@ -194,8 +187,7 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>[  226.653997]  <span class="er">ret_from_fork_asm+0x1b/0x30</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>  226.680809] ---[ end <span class="er">Kernel</span> <span class="ex">panic</span> <span class="at">-</span> not syncing: Fatal exception ]---</span></code></pre></div>
-<h1 data-number="2" id="复现步骤"><span
-class="header-section-number">2</span> 复现步骤</h1>
+<h1 id="复现步骤">复现步骤</h1>
 <p>nfs+的使用请查看<a
 href="https://chenxiaosong.com/course/nfs/openeuler-enfs.html">《openEuler的nfs+》</a>。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> vers=3,localaddrs=192.168.53.57~192.168.53.214,remoteaddrs=192.168.53.68~192.168.53.225 192.168.53.225:/tmp/s_test /mnt/</span>
@@ -203,8 +195,7 @@ href="https://chenxiaosong.com/course/nfs/openeuler-enfs.html">《openEuler的nf
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">umount</span> /mnt</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> vers=3,localaddrs=192.168.53.57~192.168.53.214,remoteaddrs=192.168.53.68~192.168.53.225 192.168.53.225:/tmp/s_test /mnt/</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 再过60秒就会panic，必现的哦</span></span></code></pre></div>
-<h1 data-number="3" id="vmcore解析"><span
-class="header-section-number">3</span> vmcore解析</h1>
+<h1 id="vmcore解析">vmcore解析</h1>
 <p><a
 href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/nfs/openeuler-enfs-null-ptr-deref-in-xprt_switch_get-vmcore.md">更详细的输出请点击这里查看</a>。</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> dis <span class="at">-l</span> xprt_switch_get</span>
@@ -233,8 +224,7 @@ RDI，RSI，RDX，RCX，R8，R9，所以<code>xprt_switch_get()</code>的第一�
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div>
 <p>所以空指针解引用发生在<code>xps-&gt;xps_kref</code>。</p>
-<h1 data-number="4" id="代码分析"><span
-class="header-section-number">4</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p>第一次挂载后，创建的<code>clnt_uuid_info</code>放到链表中，这时如果把<code>enfs</code>模块给移除了，再进行卸载nfs时就不会执行到<code>enfs_release_rpc_clnt()</code>，
 <code>clnt_uuid_info</code>就不会从链表中删除。</p>
 <p>第二次挂载后，内核线程<code>shard_update_loop()</code>就会遍历到第一次挂载时创建的<code>clnt_uuid_info</code>，就会发生use-after-free了。</p>
@@ -304,8 +294,7 @@ class="header-section-number">4</span> 代码分析</h1>
 <span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>            atomic_read</span>
 <span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>              raw_atomic_read</span>
 <span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>                arch_atomic_read <span class="co">// panic的栈跑到这里</span></span></code></pre></div>
-<h1 data-number="5" id="代码修改"><span
-class="header-section-number">5</span> 代码修改</h1>
+<h1 id="代码修改">代码修改</h1>
 <p><code>fs/nfs/enfs/shard_route.c</code>只有以下函数在其他文件中有调用:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> enfs_shard_init<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> enfs_shard_exit<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
@@ -315,8 +304,7 @@ class="header-section-number">5</span> 代码修改</h1>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> enfs_debug_match_cmd<span class="op">(</span><span class="dt">char</span> <span class="op">*</span>str<span class="op">,</span> <span class="dt">size_t</span> len<span class="op">)</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> enfs_query_xprt_shard<span class="op">(</span><span class="kw">struct</span> rpc_clnt <span class="op">*</span>clnt<span class="op">,</span> <span class="kw">struct</span> rpc_xprt <span class="op">*</span>xprt<span class="op">)</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> shard_view_ctrl <span class="op">*</span>enfs_shard_ctrl_init<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span></code></pre></div>
-<h1 data-number="6" id="解决方案"><span
-class="header-section-number">6</span> 解决方案</h1>
+<h1 id="解决方案">解决方案</h1>
 <p><a
 href="https://gitee.com/openeuler/kernel/pulls/17205/commits">请查看pr</a>。</p>
 <script type="module">

@@ -129,34 +129,25 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#nfsiostat命令" id="toc-nfsiostat命令"><span
-class="toc-section-number">2</span> <code>nfsiostat</code>命令</a>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#nfsiostat命令"
+id="toc-nfsiostat命令"><code>nfsiostat</code>命令</a>
 <ul>
-<li><a href="#man手册" id="toc-man手册"><span
-class="toc-section-number">2.1</span> man手册</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">2.2</span> 代码分析</a></li>
+<li><a href="#man手册" id="toc-man手册">man手册</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
 </ul></li>
-<li><a href="#procstat文件" id="toc-procstat文件"><span
-class="toc-section-number">3</span> <code>/proc/stat</code>文件</a></li>
-<li><a href="#调试" id="toc-调试"><span
-class="toc-section-number">4</span> 调试</a></li>
-<li><a href="#代码分析-1" id="toc-代码分析-1"><span
-class="toc-section-number">5</span> 代码分析</a>
+<li><a href="#procstat文件"
+id="toc-procstat文件"><code>/proc/stat</code>文件</a></li>
+<li><a href="#调试" id="toc-调试">调试</a></li>
+<li><a href="#代码分析-1" id="toc-代码分析-1">代码分析</a>
 <ul>
-<li><a href="#最新主线" id="toc-最新主线"><span
-class="toc-section-number">5.1</span> 最新主线</a></li>
-<li><a href="#内核" id="toc-内核"><span
-class="toc-section-number">5.2</span> 4.19内核</a></li>
+<li><a href="#最新主线" id="toc-最新主线">最新主线</a></li>
+<li><a href="#内核" id="toc-内核">4.19内核</a></li>
 </ul></li>
-<li><a href="#nfs-server分析" id="toc-nfs-server分析"><span
-class="toc-section-number">6</span> nfs server分析</a></li>
-<li><a href="#vmcore分析" id="toc-vmcore分析"><span
-class="toc-section-number">7</span> vmcore分析</a></li>
-<li><a href="#抓包数据分析" id="toc-抓包数据分析"><span
-class="toc-section-number">8</span> 抓包数据分析</a></li>
+<li><a href="#nfs-server分析" id="toc-nfs-server分析">nfs
+server分析</a></li>
+<li><a href="#vmcore分析" id="toc-vmcore分析">vmcore分析</a></li>
+<li><a href="#抓包数据分析" id="toc-抓包数据分析">抓包数据分析</a></li>
 </ul>
 </nav>
 <p><a
@@ -178,8 +169,7 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>挂载信息:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="kw">|</span> <span class="fu">grep</span> nfs</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">xx.xx.xx.xx:/server/export</span> on /mnt type nfs <span class="er">(</span><span class="ex">rw,relatime,vers=3,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=xx.xx.xx.xx,mountvers=3,mountport=20048,mountproto=udp,local_lock=none,addr=xx.xx.xx.xx,_netdev</span><span class="kw">)</span></span></code></pre></div>
@@ -192,10 +182,8 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">write:</span>             ops/s            kB/s           kB/op         retrans    avg RTT <span class="er">(</span><span class="ex">ms</span><span class="kw">)</span>    <span class="ex">avg</span> exe <span class="er">(</span><span class="ex">ms</span><span class="kw">)</span>  <span class="ex">avg</span> queue <span class="er">(</span><span class="ex">ms</span><span class="kw">)</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                   <span class="ex">6.549</span>          24.308           3.711        0 <span class="er">(</span><span class="ex">0.0%</span><span class="kw">)</span>           <span class="ex">0.987</span>        4621.857        4620.851</span></code></pre></div>
 <p><code>mpstat</code>和<code>iostat -xm</code>命令输出中的<code>%iowait</code>过高，需要确认是否和nfs有关。</p>
-<h1 data-number="2" id="nfsiostat命令"><span
-class="header-section-number">2</span> <code>nfsiostat</code>命令</h1>
-<h2 data-number="2.1" id="man手册"><span
-class="header-section-number">2.1</span> man手册</h2>
+<h1 id="nfsiostat命令"><code>nfsiostat</code>命令</h1>
+<h2 id="man手册">man手册</h2>
 <p>顺便把<code>man nfsiostat</code>做个翻译，方便查阅:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">NAME</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>       <span class="ex">nfsiostat</span> <span class="at">-</span> 使用 /proc/self/mountstats 模拟 NFS 挂载点的 iostat</span>
@@ -270,8 +258,7 @@ class="header-section-number">2.1</span> man手册</h2>
 <span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="ex">AUTHOR</span></span>
 <span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>       <span class="ex">Chuck</span> Lever <span class="op">&lt;</span>chuck.lever@oracle.com<span class="op">&gt;</span></span></code></pre></div>
-<h2 data-number="2.2" id="代码分析"><span
-class="header-section-number">2.2</span> 代码分析</h2>
+<h2 id="代码分析">代码分析</h2>
 <p><code>/proc/self/mountstats</code>文件内容:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">device</span> localhost:/tmp/s_test mounted on /mnt with fstype nfs statvers=1.1</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>        <span class="ex">opts:</span>   rw,vers=3,rsize=1048576,wsize=1048576,namlen=255,acregmin=3,acregmax=60,acdirmin=30,acdirmax=60,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=127.0.0.1,mountvers=3,mountport=20048,mountproto=udp,local_lock=none</span>
@@ -323,8 +310,7 @@ class="header-section-number">2.2</span> 代码分析</h2>
 <span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>rpc_count_iostats_metrics</span>
 <span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  backlog <span class="op">=</span> ktime_sub<span class="op">(</span>req<span class="op">-&gt;</span>rq_xtime<span class="op">,</span> task<span class="op">-&gt;</span>tk_start<span class="op">)</span> <span class="co">// rpc任务开始到tcp请求的间隔时间，也就是排队的时间</span></span>
 <span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>  execute <span class="op">=</span> ktime_sub<span class="op">(</span>now<span class="op">,</span> task<span class="op">-&gt;</span>tk_start<span class="op">)</span> <span class="co">// 总的时间</span></span></code></pre></div>
-<h1 data-number="3" id="procstat文件"><span
-class="header-section-number">3</span> <code>/proc/stat</code>文件</h1>
+<h1 id="procstat文件"><code>/proc/stat</code>文件</h1>
 <p>通过<code>strace -o strace.out -f -v -s 4096 xxxx</code>抓取系统调用可以看出<code>iostat -xm</code>
 和<code>mpstat</code>都是解析<code>/proc/stat</code>中的内容。</p>
 <p>代码分析如下:</p>
@@ -337,8 +323,7 @@ class="header-section-number">3</span> <code>/proc/stat</code>文件</h1>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  get_iowait_time</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    get_cpu_iowait_time_us</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>      get_cpu_sleep_time_us<span class="op">(</span>ts<span class="op">,</span> <span class="op">&amp;</span>ts<span class="op">-&gt;</span>iowait_sleeptime<span class="op">,</span> <span class="co">// 进程设置current-&gt;in_iowait期间统计的时间</span></span></code></pre></div>
-<h1 data-number="4" id="调试"><span
-class="header-section-number">4</span> 调试</h1>
+<h1 id="调试">调试</h1>
 <p>挂载:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> rw,relatime,vers=3,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountvers=3,mountport=20048,mountproto=udp,local_lock=none,_netdev localhost:/tmp/s_test /mnt</span></code></pre></div>
 <p>测试读写一个字节所需时间:</p>
@@ -359,10 +344,8 @@ class="header-section-number">4</span> 调试</h1>
 <p>抓包:</p>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tcpdump</span> <span class="at">--interface</span><span class="op">=</span>any <span class="at">--buffer-size</span><span class="op">=</span>20480 <span class="at">-w</span> out.cap</span></code></pre></div>
-<h1 data-number="5" id="代码分析-1"><span
-class="header-section-number">5</span> 代码分析</h1>
-<h2 data-number="5.1" id="最新主线"><span
-class="header-section-number">5.1</span> 最新主线</h2>
+<h1 id="代码分析-1">代码分析</h1>
+<h2 id="最新主线">最新主线</h2>
 <p>调用<code>io_schedule_prepare()</code>的地方:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>io_schedule</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>io_schedule_timeout</span>
@@ -375,8 +358,7 @@ class="header-section-number">5.1</span> 最新主线</h2>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    folio_wait_bit</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>      folio_wait_bit_common</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>        io_schedule</span></code></pre></div>
-<h2 data-number="5.2" id="内核"><span
-class="header-section-number">5.2</span> 4.19内核</h2>
+<h2 id="内核">4.19内核</h2>
 <p>调用<code>io_schedule()</code>地方:</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>write</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  vfs_write</span>
@@ -440,8 +422,7 @@ class="header-section-number">5.2</span> 4.19内核</h2>
 <span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>task<span class="op">-&gt;</span>tk_status <span class="op">==</span> <span class="op">-</span>EJUKEBOX<span class="op">)</span></span>
 <span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a>        rpc_restart_call <span class="co">// 继续尝试rpc请示</span></span>
 <span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a>        rpc_delay<span class="op">(</span>task<span class="op">,</span> NFS_JUKEBOX_RETRY_TIME<span class="op">)</span></span></code></pre></div>
-<h1 data-number="6" id="nfs-server分析"><span
-class="header-section-number">6</span> nfs server分析</h1>
+<h1 id="nfs-server分析">nfs server分析</h1>
 <p>此问题的场景nfs
 server是个黑盒子，但我们还是分析一下Linux内核中的错误情况。</p>
 <p>以下错误nfs server都会返回<code>nfserr_jukebox</code>给nfs
@@ -452,8 +433,7 @@ client:</p>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">{</span> nfserr_jukebox<span class="op">,</span> <span class="op">-</span>EAGAIN <span class="op">},</span></span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">{</span> nfserr_jukebox<span class="op">,</span> <span class="op">-</span>EWOULDBLOCK <span class="op">},</span></span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">{</span> nfserr_jukebox<span class="op">,</span> <span class="op">-</span>ENOMEM <span class="op">},</span></span></code></pre></div>
-<h1 data-number="7" id="vmcore分析"><span
-class="header-section-number">7</span> vmcore分析</h1>
+<h1 id="vmcore分析">vmcore分析</h1>
 <p>从以下vmcore的解析结果看，处于<code>D</code>状态（uninterruptible
 sleep，usually
 IO）的进程所操作的文件是日志文件，对这个日志文件手动进行读写都正常。</p>
@@ -518,8 +498,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb17-1"><a href="#
 <span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="ex">[ffff800b4589ad18]</span> struct qstr d_name<span class="kw">;</span></span>
 <span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> struct qstr ffff800b4589ad18</span>
 <span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="ex">name</span> = ... <span class="st">&quot;stat.log&quot;</span> <span class="co"># 还是日志文件</span></span></code></pre></div>
-<h1 data-number="8" id="抓包数据分析"><span
-class="header-section-number">8</span> 抓包数据分析</h1>
+<h1 id="抓包数据分析">抓包数据分析</h1>
 <p>从抓包数据中看到有很多nfsv3
 write回复<code>NFS3ERR_JUKEBOX</code>错误，从<a
 href="https://www.rfc-editor.org/rfc/rfc1813">nfsv3的rfc1813协议</a>查阅到此错误的解释:</p>

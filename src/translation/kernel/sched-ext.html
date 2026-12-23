@@ -130,21 +130,15 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#切换到和切换自-sched_ext"
-id="toc-切换到和切换自-sched_ext"><span
-class="toc-section-number">1</span> 切换到和切换自 sched_ext</a></li>
-<li><a href="#基础" id="toc-基础"><span
-class="toc-section-number">2</span> 基础</a>
+id="toc-切换到和切换自-sched_ext">切换到和切换自 sched_ext</a></li>
+<li><a href="#基础" id="toc-基础">基础</a>
 <ul>
-<li><a href="#调度队列" id="toc-调度队列"><span
-class="toc-section-number">2.1</span> 调度队列</a></li>
-<li><a href="#调度周期" id="toc-调度周期"><span
-class="toc-section-number">2.2</span> 调度周期</a></li>
+<li><a href="#调度队列" id="toc-调度队列">调度队列</a></li>
+<li><a href="#调度周期" id="toc-调度周期">调度周期</a></li>
 </ul></li>
 <li><a href="#查看位置where-to-look"
-id="toc-查看位置where-to-look"><span class="toc-section-number">3</span>
-查看位置（Where to Look）</a></li>
-<li><a href="#abi-不稳定性" id="toc-abi-不稳定性"><span
-class="toc-section-number">4</span> ABI 不稳定性</a></li>
+id="toc-查看位置where-to-look">查看位置（Where to Look）</a></li>
+<li><a href="#abi-不稳定性" id="toc-abi-不稳定性">ABI 不稳定性</a></li>
 </ul>
 </nav>
 <p>本文档翻译自<a
@@ -166,8 +160,7 @@ SysRq 键序列 <code class="interpreted-text" role="kbd">SysRq-S</code>
 <code class="interpreted-text" role="kbd">SysRq-D</code>
 会触发调试转储。这不会终止 BPF 调度器，只能通过跟踪点读取。</li>
 </ul>
-<h1 data-number="1" id="切换到和切换自-sched_ext"><span
-class="header-section-number">1</span> 切换到和切换自 sched_ext</h1>
+<h1 id="切换到和切换自-sched_ext">切换到和切换自 sched_ext</h1>
 <p><code>CONFIG_SCHED_CLASS_EXT</code> 是启用 sched_ext 的配置选项，而
 <code>tools/sched_ext</code> 包含示例调度器。使用 sched_ext
 应启用以下配置选项:</p>
@@ -224,8 +217,7 @@ nr_rejected   : 0</code></pre>
 sched_ext 上:</p>
 <pre class="none"><code># grep ext /proc/self/sched
 ext.enabled                                  :                    1</code></pre>
-<h1 data-number="2" id="基础"><span
-class="header-section-number">2</span> 基础</h1>
+<h1 id="基础">基础</h1>
 <p>用户空间可以通过加载一组实现了 <code>struct sched_ext_ops</code> 的
 BPF 程序来实现任意的 BPF 调度器。唯一强制性的字段是
 <code>ops.name</code>，它必须是一个有效的 BPF
@@ -286,8 +278,7 @@ BPF 程序来实现任意的 BPF 调度器。唯一强制性的字段是
 <span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>exit                   <span class="op">=</span> <span class="op">(</span><span class="dt">void</span> <span class="op">*)</span>simple_exit<span class="op">,</span></span>
 <span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>name                   <span class="op">=</span> <span class="st">&quot;simple&quot;</span><span class="op">,</span></span>
 <span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div>
-<h2 data-number="2.1" id="调度队列"><span
-class="header-section-number">2.1</span> 调度队列</h2>
+<h2 id="调度队列">调度队列</h2>
 <p>为了匹配调度器核心和 BPF 调度器之间的阻抗，sched_ext 使用
 DSQ（调度队列），它可以同时作为 FIFO
 和优先级队列运行。默认情况下，有一个全局
@@ -301,8 +292,7 @@ DSQ。一个非本地 DSQ 被“消费”以将任务转移到消费 CPU 的本�
 不为空，则选择第一个任务。否则，CPU 尝试消费全局
 DSQ。如果这也没有产生可运行的任务，则调用
 <code>ops.dispatch()</code>。</p>
-<h2 data-number="2.2" id="调度周期"><span
-class="header-section-number">2.2</span> 调度周期</h2>
+<h2 id="调度周期">调度周期</h2>
 <p>以下简要展示了一个唤醒任务如何被调度和执行。</p>
 <ol type="1">
 <li><p>当任务唤醒时，<code>ops.select_cpu()</code>
@@ -368,8 +358,7 @@ DSQ 会自动被消费。</p>
 不支持优先级队列调度，必须使用 <code>scx_bpf_dispatch()</code>
 进行调度。有关更多信息，请参见
 <code>tools/sched_ext/scx_simple.bpf.c</code> 中的函数文档和用法。</p>
-<h1 data-number="3" id="查看位置where-to-look"><span
-class="header-section-number">3</span> 查看位置（Where to Look）</h1>
+<h1 id="查看位置where-to-look">查看位置（Where to Look）</h1>
 <ul>
 <li><code>include/linux/sched/ext.h</code>
 定义了核心数据结构、操作表和常量。</li>
@@ -384,8 +373,7 @@ class="header-section-number">3</span> 查看位置（Where to Look）</h1>
 调度器，通过 <code>BPF_MAP_TYPE_QUEUE</code> 实现。</li>
 </ul></li>
 </ul>
-<h1 data-number="4" id="abi-不稳定性"><span
-class="header-section-number">4</span> ABI 不稳定性</h1>
+<h1 id="abi-不稳定性">ABI 不稳定性</h1>
 <p>sched_ext 提供给 BPF 调度器程序的 API 没有稳定性保证。这包括
 <code>include/linux/sched/ext.h</code> 中定义的操作表回调和常量，以及
 <code>kernel/sched/ext.c</code> 中定义的 <code>scx_bpf_</code>

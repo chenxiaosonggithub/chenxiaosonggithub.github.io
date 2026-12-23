@@ -129,20 +129,17 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#strace调试" id="toc-strace调试"><span
-class="toc-section-number">2</span> <code>strace</code>调试</a></li>
-<li><a href="#kprobe调试" id="toc-kprobe调试"><span
-class="toc-section-number">3</span> <code>kprobe</code>调试</a></li>
-<li><a href="#复现" id="toc-复现"><span
-class="toc-section-number">4</span> 复现</a>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#strace调试"
+id="toc-strace调试"><code>strace</code>调试</a></li>
+<li><a href="#kprobe调试"
+id="toc-kprobe调试"><code>kprobe</code>调试</a></li>
+<li><a href="#复现" id="toc-复现">复现</a>
 <ul>
-<li><a href="#host-is-down" id="toc-host-is-down"><span
-class="toc-section-number">4.1</span> <code>Host is down</code></a></li>
+<li><a href="#host-is-down"
+id="toc-host-is-down"><code>Host is down</code></a></li>
 </ul></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">5</span> 代码分析</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
 </ul>
 </nav>
 <p><a
@@ -165,8 +162,7 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
   });
 </script>
 <!-- https://desk.ctyun.cn/html/download/ -->
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>5.4内核。</p>
 <p>挂载参数:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># &#39;LAPTOP-OBA5M86D F&#39; 是包含空格的目录名</span></span>
@@ -179,8 +175,7 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">[23080.736515]</span> CIFS VFS: <span class="dt">\\</span>127.0.0.1 has not responded in 6 seconds. Reconnecting...</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">[23080.900680]</span> CIFS VFS: <span class="dt">\\</span>127.0.0.1 disabling echoes and oplocks</span></code></pre></div>
-<h1 data-number="2" id="strace调试"><span
-class="header-section-number">2</span> <code>strace</code>调试</h1>
+<h1 id="strace调试"><code>strace</code>调试</h1>
 <p>使用<code>strace -o strace.out -f -v -s 4096 ls /media/media-root-365C-B654</code>得到以下日志:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 偶尔会报错 (Host is down)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a> <span class="ex">79</span> 241573 newfstatat<span class="er">(</span><span class="ex">AT_FDCWD,</span> <span class="st">&quot;/media/media-root-365C-B654&quot;</span>, 0x5587298b58, 0<span class="kw">)</span> <span class="ex">=</span> <span class="at">-1</span> ENOTSUPP <span class="er">(</span><span class="ex">Unknown</span> error 524<span class="kw">)</span></span>
@@ -188,8 +183,7 @@ class="header-section-number">2</span> <code>strace</code>调试</h1>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a> <span class="ex">98</span> 241573 write<span class="er">(</span><span class="ex">2,</span> <span class="st">&quot;cannot access &#39;/media/media-root-365C-B654&#39;&quot;</span>, 43<span class="kw">)</span> <span class="ex">=</span> 43</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">111</span> 241573 write<span class="er">(</span><span class="ex">2,</span> <span class="st">&quot;: Unknown error 524&quot;</span>, 19<span class="kw">)</span> <span class="ex">=</span> 19</span></code></pre></div>
 <p><code>newfstatat</code>系统调用大部分时候返回<code>ENOTSUPP(524)</code>错误。</p>
-<h1 data-number="3" id="kprobe调试"><span
-class="header-section-number">3</span> <code>kprobe</code>调试</h1>
+<h1 id="kprobe调试"><code>kprobe</code>调试</h1>
 <p>麒麟arm64系统下无法用<code>kprobe trace</code>，内核配置<code>CONFIG_TRACING</code>没打开。也没法用<code>systemtap</code>。</p>
 <p>使用<code>kretprobe</code>模块代码，<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/src/smb/kretprobe_smb.c"><code>kretprobe_smb.c</code></a>和<a
@@ -225,17 +219,14 @@ href="https://gitee.com/chenxiaosonggitee/blog/blob/master/src/smb/Makefile"><co
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>...</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>[ 7296.825445] <span class="er">compound_send_recv</span> <span class="ex">returned</span> 4294967261 and took 325120 ns to execute</span></code></pre></div>
-<h1 data-number="4" id="复现"><span
-class="header-section-number">4</span> 复现</h1>
+<h1 id="复现">复现</h1>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># -o iocharset=utf8 可能报错 CIFS VFS: CIFS mount error: iocharset utf8 not found</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> cifs <span class="at">-o</span> rw,relatime,vers=2.1,cache=strict,uid=0,noforceuid,gid=0,noforcegid,addr=127.0.0.1,file_mode=0777,dir_mode=0777,soft,nounix,mapposix,noperm,rsize=1048576,wsize=1048576,bsize=1048576,echo_interval=2,actimeo=2 //localhost/TEST /mnt</span></code></pre></div>
-<h2 data-number="4.1" id="host-is-down"><span
-class="header-section-number">4.1</span> <code>Host is down</code></h2>
+<h2 id="host-is-down"><code>Host is down</code></h2>
 <p>报错<code>Host is down</code>的情况很好构造。</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ifconfig</span> lo down</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">strace</span> <span class="at">-o</span> strace.out <span class="at">-f</span> <span class="at">-v</span> <span class="at">-s</span> 4096 ls /mnt</span></code></pre></div>
-<h1 data-number="5" id="代码分析"><span
-class="header-section-number">5</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p><a
 href="https://chenxiaosong.com/course/smb/patch/cifs-Fix-in-error-types-returned-for-out-of-credit-s.html">相关补丁</a>。</p>
 <p>执行<code>ls /mnt</code>时，返回<code>-ENOTSUPP</code>错误的一个流程:</p>

@@ -129,17 +129,13 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#简介" id="toc-简介"><span
-class="toc-section-number">1</span> 简介</a></li>
-<li><a href="#系统调用处理程序" id="toc-系统调用处理程序"><span
-class="toc-section-number">2</span> 系统调用处理程序</a></li>
-<li><a href="#系统调用的实现" id="toc-系统调用的实现"><span
-class="toc-section-number">3</span> 系统调用的实现</a>
+<li><a href="#简介" id="toc-简介">简介</a></li>
+<li><a href="#系统调用处理程序"
+id="toc-系统调用处理程序">系统调用处理程序</a></li>
+<li><a href="#系统调用的实现" id="toc-系统调用的实现">系统调用的实现</a>
 <ul>
-<li><a href="#接口" id="toc-接口"><span
-class="toc-section-number">3.1</span> 接口</a></li>
-<li><a href="#实现" id="toc-实现"><span
-class="toc-section-number">3.2</span> 实现</a></li>
+<li><a href="#接口" id="toc-接口">接口</a></li>
+<li><a href="#实现" id="toc-实现">实现</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -162,8 +158,7 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="简介"><span
-class="header-section-number">1</span> 简介</h1>
+<h1 id="简介">简介</h1>
 <p>系统调用是用户进程和内核交互的接口，在用户空间进程和硬件设备之间添加一个中间层，系统调用为用户空间提供硬件的抽象接口，以及保证系统的稳定和安全，实现多任务和虚拟内存。</p>
 <p>unix接口设计有一句格言“提供机制而不是策略”，系统调用就是提供机制，抽象出了用于完成某种确定目的的函数，至于怎么用这些函数（也就是策略）就不是内核该考虑的了。c库就是负责策略，提供了posix的绝大部分api。</p>
 <p>一般情况下，系统调用返回<code>0</code>表示成功，负的返回值表示错误，c库会把错误码写入<code>errno</code>全局变量，<code>perror()</code>会打印出<code>error</code>错误的字符串，如以下程序会打印出<code>Error: No such file or directory</code>:</p>
@@ -190,8 +185,7 @@ class="header-section-number">1</span> 简介</h1>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span>ENOSYS<span class="op">;</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<h1 data-number="2" id="系统调用处理程序"><span
-class="header-section-number">2</span> 系统调用处理程序</h1>
+<h1 id="系统调用处理程序">系统调用处理程序</h1>
 <p>出于系统安全性和稳定性的考虑，用户空间进程无法在内核地址空间上读写。应用程序需要以某种机制通知内核，让内核代表自己执行一个系统调用，这种机制是通过软件中断（又叫编程异常）来实现，
 触发异常让系统切换到内核态执行异常处理程序，也就是系统调用处理程序。x86体系结构触发系统调用的软件中断的中断号是<code>0x80</code>（10进制<code>128</code>），指令是<code>int $0x80</code>（或<code>sysenter</code>指令）。
 x86体系结构下，<code>arch/x86/kernel/idt.c</code>文件中的<code>def_idts[]</code>数组定义了
@@ -210,11 +204,9 @@ Table（中断描述符表），系统调用的中断号是<code>IA32_SYSCALL_VE
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">i386</span>          ebx   ecx   edx   esi   edi   ebp   <span class="at">-</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">riscv</span>         a0    a1    a2    a3    a4    a5    <span class="at">-</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ex">x86-64</span>        rdi   rsi   rdx   r10   r8    r9    <span class="at">-</span></span></code></pre></div>
-<h1 data-number="3" id="系统调用的实现"><span
-class="header-section-number">3</span> 系统调用的实现</h1>
+<h1 id="系统调用的实现">系统调用的实现</h1>
 <p>我们通过增加一个新的系统调用的方式来看一下系统调用的代码细节。</p>
-<h2 data-number="3.1" id="接口"><span
-class="header-section-number">3.1</span> 接口</h2>
+<h2 id="接口">接口</h2>
 <p>内核打上补丁 <a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/kernel/src/0001-add-new-syscall-openat_test.patch"><code>src/0001-add-new-syscall-openat_test.patch</code></a>
 ，用户态程序如下:</p>
@@ -234,8 +226,7 @@ href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/kernel/src/000
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<h2 data-number="3.2" id="实现"><span
-class="header-section-number">3.2</span> 实现</h2>
+<h2 id="实现">实现</h2>
 <p>用户空间与内核空间数据copy用以下函数:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 从用户空间读取数据，成功返回0，失败返回未完成copy的数据的字节数</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> copy_from_user<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>to<span class="op">,</span> <span class="dt">const</span> <span class="dt">void</span> __user <span class="op">*</span>from<span class="op">,</span> <span class="dt">unsigned</span> <span class="dt">long</span> n<span class="op">)</span></span>

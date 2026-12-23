@@ -129,12 +129,9 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#构造" id="toc-构造"><span
-class="toc-section-number">2</span> 构造</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">3</span> 代码分析</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#构造" id="toc-构造">构造</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
 </ul>
 </nav>
 <p><a
@@ -158,8 +155,7 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
 </script>
 <p><a
 href="https://patchwork.ozlabs.org/project/linux-ext4/patch/20220516122634.1690462-1-yebin10@huawei.com/"><code>ef09ed5d37b8 ext4: fix bug_on in ext4_writepages</code></a></p>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">EXT4-fs</span> error <span class="er">(</span><span class="ex">device</span> loop0<span class="kw">)</span><span class="bu">:</span> ext4_mb_generate_buddy:1141: group 0, block bitmap and bg descriptor inconsistent: 25 vs 31513 free cls</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">------------[</span> cut here ]------------</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">kernel</span> BUG at fs/ext4/inode.c:2708!</span>
@@ -186,8 +182,7 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a> <span class="ex">__ext4_ioctl+0x1534/0x3210</span></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a> <span class="ex">__x64_sys_ioctl+0x12c/0x170</span></span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a> <span class="ex">do_syscall_64+0x3b/0x90</span></span></code></pre></div>
-<h1 data-number="2" id="构造"><span
-class="header-section-number">2</span> 构造</h1>
+<h1 id="构造">构造</h1>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mkfs.ext4</span> <span class="at">-O</span> inline_data <span class="at">-b</span> 4096 <span class="at">-F</span> /dev/sda</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> /dev/sda /mnt</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 1 <span class="op">&gt;</span> /mnt/file <span class="co"># 小文件</span></span>
@@ -195,8 +190,7 @@ class="header-section-number">2</span> 构造</h1>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890 <span class="op">&gt;&gt;</span> /mnt/file</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">fallocate</span> <span class="at">-l</span> 10M /mnt/file</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sync</span></span></code></pre></div>
-<h1 data-number="3" id="代码分析"><span
-class="header-section-number">3</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p>修复补丁: <a
 href="https://patchwork.ozlabs.org/project/linux-ext4/patch/20220516122634.1690462-1-yebin10@huawei.com/"><code>ef09ed5d37b8 ext4: fix bug_on in ext4_writepages</code></a></p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 创建小文件，再追加大量数据</span></span>

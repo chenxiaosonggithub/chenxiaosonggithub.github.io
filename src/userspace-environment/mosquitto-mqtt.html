@@ -129,20 +129,15 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#安装" id="toc-安装"><span
-class="toc-section-number">1</span> 安装</a></li>
-<li><a href="#订阅消息" id="toc-订阅消息"><span
-class="toc-section-number">2</span> 订阅消息</a></li>
-<li><a href="#发布消息" id="toc-发布消息"><span
-class="toc-section-number">3</span> 发布消息</a></li>
-<li><a href="#mqtt账号密码" id="toc-mqtt账号密码"><span
-class="toc-section-number">4</span> MQTT账号密码</a></li>
+<li><a href="#安装" id="toc-安装">安装</a></li>
+<li><a href="#订阅消息" id="toc-订阅消息">订阅消息</a></li>
+<li><a href="#发布消息" id="toc-发布消息">发布消息</a></li>
+<li><a href="#mqtt账号密码" id="toc-mqtt账号密码">MQTT账号密码</a></li>
 </ul>
 </nav>
 <p>从事LoRaWAN开发时，调试需要用到MQTT服务器，使用mosquitto软件搭建MQTT服务器。</p>
 <p>本文以Fedora33为例，说明mosquitto软件的安装和使用。</p>
-<h1 data-number="1" id="安装"><span
-class="header-section-number">1</span> 安装</h1>
+<h1 id="安装">安装</h1>
 <p>安装mosquitto: <code>sudo dnf install mosquitto -y</code></p>
 <p>开启mosquitto服务: <code>sudo systemctl start mosquitto</code></p>
 <p>关闭mosquitto服务: <code>sudo systemctl stop mosquitto</code></p>
@@ -152,19 +147,16 @@ class="header-section-number">1</span> 安装</h1>
 <p>注意:
 有些系统上mosquitto-clients还需要另外安装（如ubuntu，<code>sudo apt install mosquitto-clients -y</code>）。</p>
 </blockquote>
-<h1 data-number="2" id="订阅消息"><span
-class="header-section-number">2</span> 订阅消息</h1>
+<h1 id="订阅消息">订阅消息</h1>
 <p>使用以下命令订阅消息:</p>
 <p><code>sudo mosquitto_sub -t "#" -h localhost</code></p>
 <p>其中<code>-t "#"</code>表示订阅所有的MQTT
 topic，<code>-h localhost</code>表示MQTT服务器的ip为localhost</p>
-<h1 data-number="3" id="发布消息"><span
-class="header-section-number">3</span> 发布消息</h1>
+<h1 id="发布消息">发布消息</h1>
 <p>使用以下命令发布消息:</p>
 <p><code>sudo mosquitto_pub -t "topic" -m "message" -h localhost</code></p>
 <p>其中<code>-t "topic"</code>表示MQTT的topic，<code>-m "message"</code>表示发布的消息，<code>-h localhost</code>表示MQTT服务器的ip为localhost</p>
-<h1 data-number="4" id="mqtt账号密码"><span
-class="header-section-number">4</span> MQTT账号密码</h1>
+<h1 id="mqtt账号密码">MQTT账号密码</h1>
 <p>编辑配置文件
 <code>sudo vim /etc/mosquitto/mosquitto.conf</code>，在文件末尾添加以下内容:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">allow_anonymous</span> false <span class="co"># 不能匿名访问</span></span>

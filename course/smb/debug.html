@@ -129,27 +129,21 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#打印" id="toc-打印"><span
-class="toc-section-number">1</span> 打印</a>
+<li><a href="#打印" id="toc-打印">打印</a>
 <ul>
-<li><a href="#内核态server打印" id="toc-内核态server打印"><span
-class="toc-section-number">1.1</span> 内核态server打印</a></li>
-<li><a href="#samba-print" id="toc-samba-print"><span
-class="toc-section-number">1.2</span> 用户态server打印</a></li>
-<li><a href="#client打印" id="toc-client打印"><span
-class="toc-section-number">1.3</span> client打印</a>
+<li><a href="#内核态server打印"
+id="toc-内核态server打印">内核态server打印</a></li>
+<li><a href="#samba-print"
+id="toc-samba-print">用户态server打印</a></li>
+<li><a href="#client打印" id="toc-client打印">client打印</a>
 <ul>
-<li><a href="#mydebug模块打印" id="toc-mydebug模块打印"><span
-class="toc-section-number">1.3.1</span>
-<code>mydebug</code>模块打印</a></li>
+<li><a href="#mydebug模块打印"
+id="toc-mydebug模块打印"><code>mydebug</code>模块打印</a></li>
 </ul></li>
 </ul></li>
-<li><a href="#tracepoint" id="toc-tracepoint"><span
-class="toc-section-number">2</span> tracepoint</a></li>
-<li><a href="#tcpdump抓包" id="toc-tcpdump抓包"><span
-class="toc-section-number">3</span> tcpdump抓包</a></li>
-<li><a href="#client端重连" id="toc-client端重连"><span
-class="toc-section-number">4</span> client端重连</a></li>
+<li><a href="#tracepoint" id="toc-tracepoint">tracepoint</a></li>
+<li><a href="#tcpdump抓包" id="toc-tcpdump抓包">tcpdump抓包</a></li>
+<li><a href="#client端重连" id="toc-client端重连">client端重连</a></li>
 </ul>
 </nav>
 <p><a
@@ -171,10 +165,8 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="打印"><span
-class="header-section-number">1</span> 打印</h1>
-<h2 data-number="1.1" id="内核态server打印"><span
-class="header-section-number">1.1</span> 内核态server打印</h2>
+<h1 id="打印">打印</h1>
+<h2 id="内核态server打印">内核态server打印</h2>
 <p>smb server打印函数是<code>ksmbd_debug()</code>，相关代码如下:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ksmbd_debug</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 拼接成 KSMBD_DEBUG_ALL 等宏定义</span></span>
@@ -218,8 +210,7 @@ class="header-section-number">1.1</span> 内核态server打印</h2>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="ex">+int</span> ksmbd_debug_types = KSMBD_DEBUG_ALL<span class="kw">;</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a> <span class="ex">struct</span> ksmbd_server_config server_conf<span class="kw">;</span></span></code></pre></div>
-<h2 data-number="1.2" id="samba-print"><span
-class="header-section-number">1.2</span> 用户态server打印</h2>
+<h2 id="samba-print">用户态server打印</h2>
 <p><a
 href="https://gitlab.com/samba-team/samba">用户态server仓库</a>。</p>
 <p>修改配置文件<code>/etc/samba/smb.conf</code>:</p>
@@ -251,8 +242,7 @@ href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/smb/src/0001-d
 <p>另外<code>log_stack_trace()</code>中的<code>backtrace_symbols()</code>没有和<code>free()</code>配套使用，注释中说是<code>free()</code>可能产生问题。</p>
 <p>用<code>NT_STATUS_V()</code>得到错误码的值，但好像打印出来是个很大的负数，可以用<code>get_nt_error_c_code()</code>转换成数字地字符串。
 用<code>nt_errstr(status)</code>得到常量名字符串。</p>
-<h2 data-number="1.3" id="client打印"><span
-class="header-section-number">1.3</span> client打印</h2>
+<h2 id="client打印">client打印</h2>
 <p>smb
 client打印函数有<code>cifs_dbg()</code>、<code>cifs_server_dbg()</code>、<code>cifs_tcon_dbg()</code>、<code>cifs_info()</code>，要打开配置<code>CONFIG_CIFS_DEBUG</code>才有效，打开<code>CONFIG_CIFS_DEBUG2</code>和<code>CONFIG_CIFS_DEBUG_DUMP_KEYS</code>能打印更多信息，以<code>cifs_dbg()</code>为例代码如下:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cifs_dbg</span>
@@ -275,9 +265,7 @@ href="https://chenxiaosong.com/course/kernel/debug.html#dynamic_print">《内核
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;func cifs_copy_file_range +p&#39;</span> <span class="op">&gt;</span> control <span class="co"># 打开某个函数的打印</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="at">-n</span> <span class="st">&#39;*cifs_smb3* -p&#39;</span> <span class="op">&gt;</span> control <span class="co"># 关闭文件路径中包含cifs_smb3的打印</span></span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="at">-n</span> <span class="st">&#39;+p&#39;</span> <span class="op">&gt;</span> control <span class="co"># 所有打印</span></span></code></pre></div>
-<h3 data-number="1.3.1" id="mydebug模块打印"><span
-class="header-section-number">1.3.1</span>
-<code>mydebug</code>模块打印</h3>
+<h3 id="mydebug模块打印"><code>mydebug</code>模块打印</h3>
 <p>但在熟悉代码阶段，一个调试打印这么折腾还限制打印次数，对熟悉代码肯定不友好，所以我在熟悉代码阶段用的是<a
 href="https://chenxiaosong.com/course/kernel/debug.html#mydebug"><code>mydebug</code>模块</a>，
 打上<a
@@ -289,8 +277,7 @@ href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/smb/src/0001-s
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /sys/kernel/debug/dynamic_debug/</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;module cifs +p&#39;</span> <span class="op">&gt;</span> control <span class="co"># 打开cifs模块所有动态打印</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> control <span class="kw">|</span> <span class="fu">grep</span> cifs</span></code></pre></div>
-<h1 data-number="2" id="tracepoint"><span
-class="header-section-number">2</span> tracepoint</h1>
+<h1 id="tracepoint">tracepoint</h1>
 <p>除了日志，还可以打开tracepoint。tracepoint的使用请查看<a
 href="https://chenxiaosong.com/course/kernel/debug.html#tracepoint">《内核调试方法》</a>。</p>
 <div class="sourceCode" id="cb11"><pre
@@ -309,12 +296,10 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#
 <span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> trace_pipe</span></code></pre></div>
 <p>注意目前（2025.05.21）smb
 server的代码还没有使用任何的tracepoint，但以后可能会用，你可以使用命令<code>grep -r trace_ fs/smb/server/</code>在内核仓库下确认。</p>
-<h1 data-number="3" id="tcpdump抓包"><span
-class="header-section-number">3</span> tcpdump抓包</h1>
+<h1 id="tcpdump抓包">tcpdump抓包</h1>
 <p>请查看<a
 href="https://chenxiaosong.com/course/nfs/debug.html#tcpdump">《nfs调试方法》</a>。</p>
-<h1 data-number="4" id="client端重连"><span
-class="header-section-number">4</span> client端重连</h1>
+<h1 id="client端重连">client端重连</h1>
 <p>在测试和复现bug时，我们需要构造client端重连的场景。</p>
 <p>client挂载指定<code>-o echo_interval=1</code>（默认是<code>60</code>秒）:</p>
 <div class="sourceCode" id="cb12"><pre

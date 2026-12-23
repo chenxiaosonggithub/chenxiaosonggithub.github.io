@@ -119,48 +119,37 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#environment" id="toc-environment"><span
-class="toc-section-number">1</span> Environment</a>
+<li><a href="#environment" id="toc-environment">Environment</a>
 <ul>
 <li><a href="#windows11-environment"
-id="toc-windows11-environment"><span
-class="toc-section-number">1.1</span> Windows11 Environment</a></li>
-<li><a href="#samba-environment" id="toc-samba-environment"><span
-class="toc-section-number">1.2</span> Samba Environment</a></li>
-<li><a href="#xfstests-environment" id="toc-xfstests-environment"><span
-class="toc-section-number">1.3</span> Xfstests Environment</a></li>
+id="toc-windows11-environment">Windows11 Environment</a></li>
+<li><a href="#samba-environment" id="toc-samba-environment">Samba
+Environment</a></li>
+<li><a href="#xfstests-environment"
+id="toc-xfstests-environment">Xfstests Environment</a></li>
 </ul></li>
-<li><a href="#cifs-103" id="toc-cifs-103"><span
-class="toc-section-number">2</span> cifs/103</a>
+<li><a href="#cifs-103" id="toc-cifs-103">cifs/103</a>
 <ul>
-<li><a href="#test-result" id="toc-test-result"><span
-class="toc-section-number">2.1</span> Test Result</a></li>
-<li><a href="#debug" id="toc-debug"><span
-class="toc-section-number">2.2</span> Debug</a>
+<li><a href="#test-result" id="toc-test-result">Test Result</a></li>
+<li><a href="#debug" id="toc-debug">Debug</a>
 <ul>
-<li><a href="#smb2" id="toc-smb2"><span
-class="toc-section-number">2.2.1</span> SMB2</a></li>
-<li><a href="#smb1" id="toc-smb1"><span
-class="toc-section-number">2.2.2</span> SMB1</a></li>
+<li><a href="#smb2" id="toc-smb2">SMB2</a></li>
+<li><a href="#smb1" id="toc-smb1">SMB1</a></li>
 </ul></li>
-<li><a href="#cifs-103-bisect" id="toc-cifs-103-bisect"><span
-class="toc-section-number">2.3</span> bisect</a>
+<li><a href="#cifs-103-bisect" id="toc-cifs-103-bisect">bisect</a>
 <ul>
-<li><a href="#cifs-103-bisect-smb2" id="toc-cifs-103-bisect-smb2"><span
-class="toc-section-number">2.3.1</span> SMB2</a></li>
-<li><a href="#cifs-103-bisect-smb1" id="toc-cifs-103-bisect-smb1"><span
-class="toc-section-number">2.3.2</span> SMB1</a></li>
+<li><a href="#cifs-103-bisect-smb2"
+id="toc-cifs-103-bisect-smb2">SMB2</a></li>
+<li><a href="#cifs-103-bisect-smb1"
+id="toc-cifs-103-bisect-smb1">SMB1</a></li>
 </ul></li>
 </ul></li>
 <li><a href="#test-result-for-git0003"
-id="toc-test-result-for-git0003"><span
-class="toc-section-number">3</span> Test Result for git/0003</a></li>
+id="toc-test-result-for-git0003">Test Result for git/0003</a></li>
 <li><a href="#test-result-for-generic533"
-id="toc-test-result-for-generic533"><span
-class="toc-section-number">4</span> Test Result for generic/533</a></li>
+id="toc-test-result-for-generic533">Test Result for generic/533</a></li>
 <li><a href="#test-result-for-generic565"
-id="toc-test-result-for-generic565"><span
-class="toc-section-number">5</span> Test Result for generic/565</a></li>
+id="toc-test-result-for-generic565">Test Result for generic/565</a></li>
 </ul>
 </nav>
 <p><a href="https://chenxiaosong.com/en/smb-test.html">Please refer to
@@ -168,10 +157,8 @@ class="toc-section-number">5</span> Test Result for generic/565</a></li>
 <p>This article describes some test cases on <a
 href="http://smb311-linux-testing.southcentralus.cloudapp.azure.com/#/">buildbot</a>
 (buildbot might be shut down).</p>
-<h1 data-number="1" id="environment"><span
-class="header-section-number">1</span> Environment</h1>
-<h2 data-number="1.1" id="windows11-environment"><span
-class="header-section-number">1.1</span> Windows11 Environment</h2>
+<h1 id="environment">Environment</h1>
+<h2 id="windows11-environment">Windows11 Environment</h2>
 <p>Enable File Sharing:</p>
 <ul>
 <li>Go to Settings &gt; Network &amp; Internet &gt; Advanced network
@@ -191,8 +178,7 @@ test2)</li>
 <li>Go to “Permissions”, check “Allow Full Control”. By default, “Allow
 Change” is not checked</li>
 </ul>
-<h2 data-number="1.2" id="samba-environment"><span
-class="header-section-number">1.2</span> Samba Environment</h2>
+<h2 id="samba-environment">Samba Environment</h2>
 <p><code>smb.conf</code> is configured as follows:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[test]</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">comment</span> = content server share1</span>
@@ -206,8 +192,7 @@ class="header-section-number">1.2</span> Samba Environment</h2>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="ex">public</span> = yes</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">read</span> <span class="va">only</span> <span class="op">=</span> <span class="va">no</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="ex">writeable</span> = yes</span></code></pre></div>
-<h2 data-number="1.3" id="xfstests-environment"><span
-class="header-section-number">1.3</span> Xfstests Environment</h2>
+<h2 id="xfstests-environment">Xfstests Environment</h2>
 <p><code>local.config</code> is configured as follows:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">smb_server_ip</span><span class="op">=&lt;</span>Windows <span class="ex">Ip</span><span class="op">&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">smb_username</span><span class="op">=&lt;</span>Windows <span class="ex">Account</span> Name, it is an Email<span class="op">&gt;</span></span>
@@ -220,8 +205,7 @@ class="header-section-number">1.3</span> Xfstests Environment</h2>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">MOUNT_OPTIONS</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${smb_mount_options}</span><span class="st">&quot;</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">SCRATCH_DEV</span><span class="op">=</span>//<span class="va">${smb_server_ip}</span>/test2</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">SCRATCH_MNT</span><span class="op">=</span>/tmp/test2</span></code></pre></div>
-<h1 data-number="2" id="cifs-103"><span
-class="header-section-number">2</span> cifs/103</h1>
+<h1 id="cifs-103">cifs/103</h1>
 <!--
 git send-email --to=\
 smfrench@gmail.com,\
@@ -232,8 +216,7 @@ dhowells@redhat.com,nspmangalore@gmail.com,henrique.carvalho@suse.com,meetakshis
 linux-cifs@vger.kernel.org \
 00*
 -->
-<h2 data-number="2.1" id="test-result"><span
-class="header-section-number">2.1</span> Test Result</h2>
+<h2 id="test-result">Test Result</h2>
 <ul>
 <li><a
 href="https://github.com/chenxiaosonggithub/tmp/blob/master/gnu-linux/smb/buildbot-log/xfstest-smb3mc-cifs-103.txt">xfstest-smb3mc-cifs-103.txt</a></li>
@@ -308,10 +291,8 @@ here to view more detailed logs</a>) after executing
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="ex">Ran:</span> cifs/103</span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ex">Failures:</span> cifs/103</span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="ex">Failed</span> 1 of 1 tests</span></code></pre></div>
-<h2 data-number="2.2" id="debug"><span
-class="header-section-number">2.2</span> Debug</h2>
-<h3 data-number="2.2.1" id="smb2"><span
-class="header-section-number">2.2.1</span> SMB2</h3>
+<h2 id="debug">Debug</h2>
+<h3 id="smb2">SMB2</h3>
 <p>When sharing a folder on Windows, do not check “Allow Change”, set
 the permissions of the shared directory to read-only.</p>
 <p>Alternatively, <code>smb.conf</code> of Samba is configured as
@@ -332,8 +313,7 @@ follows:</p>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">umount</span> <span class="va">$mnt_point</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 1</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="ex">modprobe</span> <span class="at">-r</span> cifs</span></code></pre></div>
-<h3 data-number="2.2.2" id="smb1"><span
-class="header-section-number">2.2.2</span> SMB1</h3>
+<h3 id="smb1">SMB1</h3>
 <p>When sharing a folder on Windows, do not check “Allow Change”, set
 the permissions of the shared directory to read-only.</p>
 <p>Alternatively, <code>smb.conf</code> of Samba is configured as
@@ -357,10 +337,8 @@ follows:</p>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">umount</span> <span class="va">$mnt_point</span></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 1</span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="ex">modprobe</span> <span class="at">-r</span> cifs</span></code></pre></div>
-<h2 data-number="2.3" id="cifs-103-bisect"><span
-class="header-section-number">2.3</span> bisect</h2>
-<h3 data-number="2.3.1" id="cifs-103-bisect-smb2"><span
-class="header-section-number">2.3.1</span> SMB2</h3>
+<h2 id="cifs-103-bisect">bisect</h2>
+<h3 id="cifs-103-bisect-smb2">SMB2</h3>
 <p>Result of the bisect: <a
 href="https://lore.kernel.org/linux-cifs/20241222132029.23431-2-pali@kernel.org/">first
 bad commit: [e255612b5ed9f179abe8196df7c2ba09dd227900] cifs: Add
@@ -501,8 +479,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#
 <span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a><span class="co"># first bad commit: [e255612b5ed9f179abe8196df7c2ba09dd227900] cifs: Add fallback for SMB2 CREATE without FILE_READ_ATTRIBUTES</span></span>
 <span id="cb10-128"><a href="#cb10-128" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-129"><a href="#cb10-129" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> bisect reset</span></code></pre></div>
-<h3 data-number="2.3.2" id="cifs-103-bisect-smb1"><span
-class="header-section-number">2.3.2</span> SMB1</h3>
+<h3 id="cifs-103-bisect-smb1">SMB1</h3>
 <p>Result of the bisect: <a
 href="https://lore.kernel.org/linux-cifs/20251201225732.1520128-3-dhowells@redhat.com/">first
 bad commit: [6be09580df5cf87e601c1ec56b9a0c891d3a0bc8] cifs: Make smb1’s
@@ -630,8 +607,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#
 <span id="cb11-119"><a href="#cb11-119" aria-hidden="true" tabindex="-1"></a><span class="co"># first bad commit: [6be09580df5cf87e601c1ec56b9a0c891d3a0bc8] cifs: Make smb1&#39;s SendReceive() wrap cifs_send_recv()</span></span>
 <span id="cb11-120"><a href="#cb11-120" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-121"><a href="#cb11-121" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> bisect reset</span></code></pre></div>
-<h1 data-number="3" id="test-result-for-git0003"><span
-class="header-section-number">3</span> Test Result for git/0003</h1>
+<h1 id="test-result-for-git0003">Test Result for git/0003</h1>
 <ul>
 <li><a
 href="https://github.com/chenxiaosonggithub/tmp/blob/master/gnu-linux/smb/buildbot-log/xfstest-smb3mcmfs-git-0003.txt">xfstest-smb3mcmfs-git-0003.txt</a></li>
@@ -650,16 +626,14 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> all doc <span class="at">-j</span><span class="kw">`</span><span class="fu">nproc</span><span class="kw">`</span></span></code></pre></div>
 <p>The test passes when both Windows and Samba are used as the server,
 it has not been reproduced yet.</p>
-<h1 data-number="4" id="test-result-for-generic533"><span
-class="header-section-number">4</span> Test Result for generic/533</h1>
+<h1 id="test-result-for-generic533">Test Result for generic/533</h1>
 <ul>
 <li><a
 href="https://github.com/chenxiaosonggithub/tmp/blob/master/gnu-linux/smb/buildbot-log/xfstest-smb3mcmfs-generic-533.txt">xfstest-smb3mcmfs-generic-533.txt</a></li>
 </ul>
 <p>The test passes when both Windows and Samba are used as the server,
 it has not been reproduced yet.</p>
-<h1 data-number="5" id="test-result-for-generic565"><span
-class="header-section-number">5</span> Test Result for generic/565</h1>
+<h1 id="test-result-for-generic565">Test Result for generic/565</h1>
 <ul>
 <li><a
 href="https://github.com/chenxiaosonggithub/tmp/blob/master/gnu-linux/smb/buildbot-log/xfstest-smb3mcmfs-generic-565.txt">xfstest-smb3mcmfs-generic-565.txt</a></li>

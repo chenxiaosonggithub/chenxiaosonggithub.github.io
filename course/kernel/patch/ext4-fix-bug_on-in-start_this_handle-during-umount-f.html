@@ -130,14 +130,10 @@ during umount filesystem</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#内核构造补丁" id="toc-内核构造补丁"><span
-class="toc-section-number">2</span> 内核构造补丁</a></li>
-<li><a href="#构造脚本" id="toc-构造脚本"><span
-class="toc-section-number">3</span> 构造脚本</a></li>
-<li><a href="#代码流程" id="toc-代码流程"><span
-class="toc-section-number">4</span> 代码流程</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#内核构造补丁" id="toc-内核构造补丁">内核构造补丁</a></li>
+<li><a href="#构造脚本" id="toc-构造脚本">构造脚本</a></li>
+<li><a href="#代码流程" id="toc-代码流程">代码流程</a></li>
 </ul>
 </nav>
 <p><a
@@ -161,8 +157,7 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
 </script>
 <p><a
 href="https://lore.kernel.org/all/20220322012419.725457-1-yebin10@huawei.com/"><code>b98535d09179 ext4: fix bug_on in start_this_handle during umount filesystem</code></a></p>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">------------[</span> cut here ]------------</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">kernel</span> BUG at fs/jbd2/transaction.c:389!</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">invalid</span> opcode: 0000 <span class="pp">[</span><span class="ss">#1</span><span class="pp">]</span> PREEMPT SMP KASAN PTI</span>
@@ -192,8 +187,7 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a> <span class="op">&lt;</span>/TASK<span class="op">&gt;</span></span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ex">Modules</span> linked in:</span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ex">---[</span> end trace 0000000000000000 ]---</span></code></pre></div>
-<h1 data-number="2" id="内核构造补丁"><span
-class="header-section-number">2</span> 内核构造补丁</h1>
+<h1 id="内核构造补丁">内核构造补丁</h1>
 <div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>From d1a8dd46cc15f1df4453c2ae08d1c4f4a83c36e5 Mon Sep <span class="dv">17</span> <span class="bn">00</span><span class="op">:</span><span class="bn">00</span><span class="op">:</span><span class="bn">00</span> <span class="dv">2001</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>From<span class="op">:</span> ChenXiaoSong <span class="op">&lt;</span>chenxiaosongemail@foxmail<span class="op">.</span>com<span class="op">&gt;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>Date<span class="op">:</span> Sun<span class="op">,</span> <span class="dv">1</span> May <span class="dv">2022</span> <span class="dv">19</span><span class="op">:</span><span class="dv">53</span><span class="op">:</span><span class="dv">24</span> <span class="op">+</span><span class="dv">0</span><span class="er">800</span></span>
@@ -262,16 +256,14 @@ class="header-section-number">2</span> 内核构造补丁</h1>
 <span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>        write_unlock<span class="op">(&amp;</span>journal<span class="op">-&gt;</span>j_state_lock<span class="op">);</span></span>
 <span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="op">--</span> </span>
 <span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="fl">2.25</span><span class="er">.1</span></span></code></pre></div>
-<h1 data-number="3" id="构造脚本"><span
-class="header-section-number">3</span> 构造脚本</h1>
+<h1 id="构造脚本">构造脚本</h1>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">umount</span> /mnt</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mkfs.ext4</span> <span class="at">-E</span> lazy_itable_init=0,lazy_journal_init=0 <span class="at">-b</span> 4096 <span class="at">-F</span> /dev/sda</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> /dev/sda /mnt</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">umount</span> /mnt <span class="kw">&amp;</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 2</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 1 <span class="op">&gt;</span> /sys/fs/ext4/sda/trigger_fs_error</span></code></pre></div>
-<h1 data-number="4" id="代码流程"><span
-class="header-section-number">4</span> 代码流程</h1>
+<h1 id="代码流程">代码流程</h1>
 <p>修复补丁: <a
 href="https://lore.kernel.org/all/20220322012419.725457-1-yebin10@huawei.com/"><code>b98535d09179 ext4: fix bug_on in start_this_handle during umount filesystem</code></a></p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mount</span>

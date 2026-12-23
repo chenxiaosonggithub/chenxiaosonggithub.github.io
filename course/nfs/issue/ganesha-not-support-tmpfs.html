@@ -129,12 +129,9 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#调试" id="toc-调试"><span
-class="toc-section-number">2</span> 调试</a></li>
-<li><a href="#补丁" id="toc-补丁"><span
-class="toc-section-number">3</span> 补丁</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#调试" id="toc-调试">调试</a></li>
+<li><a href="#补丁" id="toc-补丁">补丁</a></li>
 </ul>
 </nav>
 <p><a
@@ -156,14 +153,12 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>在我写<a
 href="https://chenxiaosong.com/course/nfs/environment.html#userspace-server-environment">用户态nfs
 server搭建</a>时，刚开始尝试导出的是<code>/tmp</code>目录，发现无法导出成功。</p>
 <p>也许最后可能定位出来不是一个问题，但把这个过程记录一下还是挺有意思的，至少可以熟悉一下nfs-ganesha的代码。</p>
-<h1 data-number="2" id="调试"><span
-class="header-section-number">2</span> 调试</h1>
+<h1 id="调试">调试</h1>
 <p>在<code>/etc/ganesha/ganesha.conf</code>配置文件添加以下配置:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">LOG</span> {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Default log level for all components</span></span>
@@ -176,8 +171,7 @@ class="header-section-number">2</span> 调试</h1>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-u</span> nfs-ganesha <span class="at">-b</span> <span class="at">--no-pager</span> <span class="op">&gt;</span> tmpfs-log.txt</span></code></pre></div>
 <p>有以下日志:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">May</span> 03 13:09:20 localhost.localdomain nfs-ganesha<span class="pp">[</span><span class="ss">1263</span><span class="pp">]</span>: <span class="pp">[</span><span class="ss">main</span><span class="pp">]</span> populate_posix_file_systems :FSAL :DEBUG :Ignoring /tmp because type tmpfs</span></code></pre></div>
-<h1 data-number="3" id="补丁"><span
-class="header-section-number">3</span> 补丁</h1>
+<h1 id="补丁">补丁</h1>
 <p>回退补丁<a
 href="https://github.com/nfs-ganesha/nfs-ganesha/commit/e21025367"><code>e21025367 Fixed GPFS create export issue during claim_posix_filesystem</code></a>就能导出tmpfs。</p>
 <p>这个补丁是为了解决<a

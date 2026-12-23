@@ -65,13 +65,10 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#nfs-id-mapper" id="toc-nfs-id-mapper"><span
-class="toc-section-number">1</span> NFS ID Mapper</a>
+<li><a href="#nfs-id-mapper" id="toc-nfs-id-mapper">NFS ID Mapper</a>
 <ul>
-<li><a href="#configuring" id="toc-configuring"><span
-class="toc-section-number">1.1</span> Configuring</a></li>
-<li><a href="#nfsidmap" id="toc-nfsidmap"><span
-class="toc-section-number">1.2</span> nfsidmap</a></li>
+<li><a href="#configuring" id="toc-configuring">Configuring</a></li>
+<li><a href="#nfsidmap" id="toc-nfsidmap">nfsidmap</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -84,14 +81,12 @@ ReST</a>，翻译时chatgpt不能用了，所以只能用文心一言，仅作�
 <p>注:
 <code>nfs.idmap</code>可能是以前系统的程序名中间有个点号，也可能是写错，已改正为<code>nfsidmap</code>。</p>
 </blockquote>
-<h1 data-number="1" id="nfs-id-mapper"><span
-class="header-section-number">1</span> NFS ID Mapper</h1>
+<h1 id="nfs-id-mapper">NFS ID Mapper</h1>
 <p>ID映射器（Id
 mapper）被NFS（网络文件系统）用来将用户和组ID翻译成名称，以及将用户和组名称翻译成ID。这一转换过程的一部分涉及向用户空间发起上调用来请求相关信息。NFS有两种方式可以获得这些信息：调用/sbin/request-key或调用rpc.idmap守护进程。</p>
 <p>NFS会首先尝试调用/sbin/request-key。如果调用成功，结果将被缓存到通用的request-key缓存中。这个调用仅在/etc/request-key.conf没有为id_resolver键类型进行配置时才会失败，如果你希望使用request-key方法，请参见下面的“配置”部分。</p>
 <p>如果调用/sbin/request-key失败（即/etc/request-key.conf没有为id_resolver键类型进行配置），那么ID映射器将向遗留的rpc.idmap守护进程请求ID映射。这个结果将被存储在NFS自定义的ID映射缓存中。</p>
-<h2 data-number="1.1" id="configuring"><span
-class="header-section-number">1.1</span> Configuring</h2>
+<h2 id="configuring">Configuring</h2>
 <blockquote>
 <p>陈孝松注: 最新的用法请查看<a
 href="https://chenxiaosong.com/src/translation/nfs/man-nfsidmap.html">《nfs
@@ -114,8 +109,7 @@ group:  Find the group name for the given GID</code></pre>
 <p><code>create    id_resolver *   *       /usr/sbin/nfsidmap %k %d 600</code></p>
 <p>请注意，新行被添加在通用程序对应行的上方。request-key会找到第一个匹配的行和对应的程序。在这种情况下，/some/other/program将处理所有用户ID（uid）的查找，而/usr/sbin/nfsidmap将处理组ID（gid）、用户名和组名的查找。</p>
 <p>有关request-key功能的更多信息，请参阅Documentation/security/keys/request-key.rst文件。</p>
-<h2 data-number="1.2" id="nfsidmap"><span
-class="header-section-number">1.2</span> nfsidmap</h2>
+<h2 id="nfsidmap">nfsidmap</h2>
 <p>nfsidmap 是被设计为被 request-key
 调用的，而不应该“手动”运行。这个程序接受两个参数：一个序列化的密钥和一个密钥描述。序列化的密钥首先被转换成
 key_serial_t 类型，然后作为参数传递给 keyctl_instantiate（这两个都是

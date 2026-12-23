@@ -129,14 +129,10 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#调试" id="toc-调试"><span
-class="toc-section-number">2</span> 调试</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">3</span> 代码分析</a></li>
-<li><a href="#解决方案" id="toc-解决方案"><span
-class="toc-section-number">4</span> 解决方案</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#调试" id="toc-调试">调试</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#解决方案" id="toc-解决方案">解决方案</a></li>
 </ul>
 </nav>
 <p><a
@@ -158,8 +154,7 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>环境信息:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">uname</span> <span class="at">-a</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Linux</span> localhost.localdomain 4.19.90-24.4.v2101.ky10.x86_64 <span class="co">#1 SMP Mon May 24 12:14:55 CST 2021 x86_64 x86_64 x86_64 GNU/Linux</span></span>
@@ -178,8 +173,7 @@ class="header-section-number">1</span> 问题描述</h1>
 <p>报错rdma协议不支持:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;rdma 20049&#39;</span> <span class="op">&gt;</span> /proc/fs/nfsd/portlist</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">-bash:</span> echo: write error: Protocol not supported</span></code></pre></div>
-<h1 data-number="2" id="调试"><span
-class="header-section-number">2</span> 调试</h1>
+<h1 id="调试">调试</h1>
 <p>打开rpc的调试开关:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0x7fff <span class="op">&gt;</span> /proc/sys/sunrpc/rpc_debug</span></code></pre></div>
 <p>报错:</p>
@@ -246,8 +240,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="ex">name:</span>           rpcrdma</span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="ex">vermagic:</span>       4.19.90-24.4.v2101.ky10.x86_64 SMP mod_unload modversions</span></code></pre></div>
 <p>发现<code>rpcrdma</code>模块在<code>updates</code>目录下，且依赖的是<code>mlx_compat</code>。</p>
-<h1 data-number="3" id="代码分析"><span
-class="header-section-number">3</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p>当加载<code>rpcrdma</code>模块时，将<code>rdma</code>加到<code>svc_xprt_class_list</code>链表中，在执行命令<code>echo 'rdma 20049' &gt; /proc/fs/nfsd/portlist</code>时，走到<code>_svc_create_xprt</code>函数时在<code>svc_xprt_class_list</code>链表中找<code>rdma</code>:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>nfsd_fill_super</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">[</span>NFSD_Ports<span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="st">&quot;portlist&quot;</span><span class="op">,</span> <span class="op">&amp;</span>transaction_ops<span class="op">,</span> S_IWUSR<span class="op">|</span>S_IRUGO<span class="op">}</span></span>
@@ -270,8 +263,7 @@ class="header-section-number">3</span> 代码分析</h1>
 <span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>      dprintk<span class="op">(</span><span class="st">&quot;svc: Adding svc transport class&quot;</span></span>
 <span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>      <span class="co">// 加到 svc_xprt_class_list 链表中</span></span>
 <span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>      list_add_tail<span class="op">(&amp;</span>xcl<span class="op">-&gt;</span>xcl_list<span class="op">,</span> <span class="op">&amp;</span>svc_xprt_class_list<span class="op">)</span></span></code></pre></div>
-<h1 data-number="4" id="解决方案"><span
-class="header-section-number">4</span> 解决方案</h1>
+<h1 id="解决方案">解决方案</h1>
 <p>重新编译内核，使用<code>modinfo rpcrdma</code>查看:</p>
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">filename:</span>       /lib/modules/4.19.90-24/kernel/net/sunrpc/xprtrdma/rpcrdma.ko</span>

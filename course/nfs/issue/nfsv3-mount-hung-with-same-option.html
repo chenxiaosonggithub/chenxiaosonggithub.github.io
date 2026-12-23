@@ -129,22 +129,16 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#调试" id="toc-调试"><span
-class="toc-section-number">2</span> 调试</a>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#调试" id="toc-调试">调试</a>
 <ul>
-<li><a href="#kprobe" id="toc-kprobe"><span
-class="toc-section-number">2.1</span> kprobe</a></li>
-<li><a href="#获取所有进程的栈" id="toc-获取所有进程的栈"><span
-class="toc-section-number">2.2</span> 获取所有进程的栈</a></li>
+<li><a href="#kprobe" id="toc-kprobe">kprobe</a></li>
+<li><a href="#获取所有进程的栈"
+id="toc-获取所有进程的栈">获取所有进程的栈</a></li>
 </ul></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">3</span> 代码分析</a></li>
-<li><a href="#构造" id="toc-构造"><span
-class="toc-section-number">4</span> 构造</a></li>
-<li><a href="#规避方案" id="toc-规避方案"><span
-class="toc-section-number">5</span> 规避方案</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#构造" id="toc-构造">构造</a></li>
+<li><a href="#规避方案" id="toc-规避方案">规避方案</a></li>
 </ul>
 </nav>
 <p><a
@@ -166,8 +160,7 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>nfsv3挂载参数带<code>soft</code>或<code>actimeo=1</code>能挂载成功，不带这两个参数时挂载hung住:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> vers=3 <span class="va">${server_ip}</span>:/svr/export /mnt <span class="co"># hung</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> vers=3,soft <span class="va">${server_ip}</span>:/svr/export /mnt <span class="co"># 成功</span></span>
@@ -175,10 +168,8 @@ class="header-section-number">1</span> 问题描述</h1>
 <p>类似问题请参考<a
 href="https://bugzilla.kernel.org/show_bug.cgi?id=204395#c1">Bug 204395
 - NFS v3 mount hung</a>。</p>
-<h1 data-number="2" id="调试"><span
-class="header-section-number">2</span> 调试</h1>
-<h2 data-number="2.1" id="kprobe"><span
-class="header-section-number">2.1</span> kprobe</h2>
+<h1 id="调试">调试</h1>
+<h2 id="kprobe">kprobe</h2>
 <p>以下脚本验证都会走到<code>nfs_fs_mount_common()</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">kprobe_func_name</span><span class="op">=</span>nfs_fs_mount_common</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /sys/kernel/debug/tracing/</span>
@@ -195,8 +186,7 @@ class="header-section-number">2.1</span> kprobe</h2>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="op">&gt;</span> trace <span class="co"># 清除trace信息</span></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> trace_pipe</span></code></pre></div>
-<h2 data-number="2.2" id="获取所有进程的栈"><span
-class="header-section-number">2.2</span> 获取所有进程的栈</h2>
+<h2 id="获取所有进程的栈">获取所有进程的栈</h2>
 <p>脚本查看<a
 href="https://chenxiaosong.com/course/nfs/debug.html#get-all_stack">《nfs调试方法》</a>。</p>
 <p>vim删除某个重复的栈:</p>
@@ -271,8 +261,7 @@ href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/nfs/nfsv3-mo
 <span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="co"># fs/nfs/write.c: 675 redirty_page_for_writepage(wbc, page);</span></span>
 <span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="ex">0xffffffffc08b2671</span> <span class="op">&lt;</span>nfs_do_writepage+0x211<span class="op">&gt;</span>:    mov    %rbx,%rsi</span>
 <span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="ex">0xffffffffc08b2674</span> <span class="op">&lt;</span>nfs_do_writepage+0x214<span class="op">&gt;</span>:    mov    %r13,%rdi</span></code></pre></div>
-<h1 data-number="3" id="代码分析"><span
-class="header-section-number">3</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p>在<code>sget_userns()</code>中，如果指定不一样的挂载选项时（比如加了<code>soft</code>），会生成新的超级块；而如果挂载选项和其他挂载点一样，就会尝试获取已有的超级块，但其他挂载点对应的同一超级块的锁已经被其他进程持有，所以就出现hung住的情况:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mount</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  ksys_mount</span>
@@ -321,8 +310,7 @@ class="header-section-number">3</span> 代码分析</h1>
 <span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>nfs_parse_mount_options</span>
 <span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>  mnt<span class="op">-&gt;</span>flags <span class="op">|=</span> NFS_MOUNT_SOFT<span class="op">;</span> <span class="co">// soft</span></span>
 <span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>  mnt<span class="op">-&gt;</span>acregmin <span class="op">=</span> mnt<span class="op">-&gt;</span>acregmax <span class="op">=</span> mnt<span class="op">-&gt;</span>acdirmin <span class="op">=</span> mnt<span class="op">-&gt;</span>acdirmax <span class="op">=</span> option<span class="op">;</span> <span class="co">// actimeo</span></span></code></pre></div>
-<h1 data-number="4" id="构造"><span
-class="header-section-number">4</span> 构造</h1>
+<h1 id="构造">构造</h1>
 <div class="sourceCode" id="cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;fcntl.h&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;unistd.h&gt;</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;sys/stat.h&gt;</span></span>
@@ -356,8 +344,7 @@ class="header-section-number">4</span> 构造</h1>
 <span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>    close<span class="op">(</span>fd<span class="op">);</span></span>
 <span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<h1 data-number="5" id="规避方案"><span
-class="header-section-number">5</span> 规避方案</h1>
+<h1 id="规避方案">规避方案</h1>
 <p>默认选项值<code>acregmin=3,acregmax=60,acdirmin=30,acdirmax=60</code>，只需要更改其中一个选项，如<code>acdirmax=59</code>就能在挂载时生成新的超级块，从而挂载成功。</p>
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';

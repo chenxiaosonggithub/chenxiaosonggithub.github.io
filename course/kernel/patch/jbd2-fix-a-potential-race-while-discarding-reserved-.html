@@ -130,25 +130,19 @@ discarding reserved buffers after an abort</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#复现程序" id="toc-复现程序"><span
-class="toc-section-number">2</span> 复现程序</a>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#复现程序" id="toc-复现程序">复现程序</a>
 <ul>
-<li><a href="#内核构造补丁" id="toc-内核构造补丁"><span
-class="toc-section-number">2.1</span> 内核构造补丁</a></li>
-<li><a href="#fallocate-文件空洞" id="toc-fallocate-文件空洞"><span
-class="toc-section-number">2.2</span> fallocate 文件空洞</a></li>
+<li><a href="#内核构造补丁" id="toc-内核构造补丁">内核构造补丁</a></li>
+<li><a href="#fallocate-文件空洞" id="toc-fallocate-文件空洞">fallocate
+文件空洞</a></li>
 <li><a href="#常规文件-journal-模式"
-id="toc-常规文件-journal-模式"><span
-class="toc-section-number">2.3</span> 常规文件, journal 模式</a></li>
-<li><a href="#常规文件-order-模式" id="toc-常规文件-order-模式"><span
-class="toc-section-number">2.4</span> 常规文件, order 模式</a></li>
-<li><a href="#symbol-link" id="toc-symbol-link"><span
-class="toc-section-number">2.5</span> symbol link</a></li>
+id="toc-常规文件-journal-模式">常规文件, journal 模式</a></li>
+<li><a href="#常规文件-order-模式"
+id="toc-常规文件-order-模式">常规文件, order 模式</a></li>
+<li><a href="#symbol-link" id="toc-symbol-link">symbol link</a></li>
 </ul></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">3</span> 代码分析</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
 </ul>
 </nav>
 <p><a
@@ -172,8 +166,7 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
 </script>
 <p><a
 href="https://patchwork.ozlabs.org/project/linux-ext4/patch/20220317142137.1821590-1-yebin10@huawei.com/"><code>23e3d7f7061f jbd2: fix a potential race while discarding reserved buffers after an abort</code></a></p>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   72.796117] EXT4-fs error <span class="er">(device</span> <span class="ex">sda</span><span class="er">)</span><span class="bu">:</span> ext4_journal_check_start:83: comm fallocate: Detected aborted journal</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   72.826847] EXT4-fs <span class="er">(</span>sda<span class="er">)</span>: <span class="er">Remounting</span> <span class="ex">filesystem</span> read-only</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">fallocate:</span> fallocate failed: Read-only file system</span>
@@ -202,10 +195,8 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>[   74.817550]  <span class="er">kjournald2+0xf8/0x3e0</span></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   74.819056]  kthread+0x153/0x1c0</span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>[   74.819963]  <span class="er">ret_from_fork+0x22/0x30</span></span></code></pre></div>
-<h1 data-number="2" id="复现程序"><span
-class="header-section-number">2</span> 复现程序</h1>
-<h2 data-number="2.1" id="内核构造补丁"><span
-class="header-section-number">2.1</span> 内核构造补丁</h2>
+<h1 id="复现程序">复现程序</h1>
+<h2 id="内核构造补丁">内核构造补丁</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>From <span class="dv">3465</span><span class="er">bf5459a86084db84408653ea83789f606eee</span> Mon Sep <span class="dv">17</span> <span class="bn">00</span><span class="op">:</span><span class="bn">00</span><span class="op">:</span><span class="bn">00</span> <span class="dv">2001</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>From<span class="op">:</span> ChenXiaoSong <span class="op">&lt;</span>chenxiaosongemail@foxmail<span class="op">.</span>com<span class="op">&gt;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>Date<span class="op">:</span> Wed<span class="op">,</span> <span class="dv">20</span> Apr <span class="dv">2022</span> <span class="dv">23</span><span class="op">:</span><span class="dv">32</span><span class="op">:</span><span class="dv">57</span> <span class="op">+</span><span class="dv">0</span><span class="er">800</span></span>
@@ -298,8 +289,7 @@ class="header-section-number">2.1</span> 内核构造补丁</h2>
 <span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a> </span>
 <span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="op">--</span> </span>
 <span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="fl">2.25</span><span class="er">.1</span></span></code></pre></div>
-<h2 data-number="2.2" id="fallocate-文件空洞"><span
-class="header-section-number">2.2</span> fallocate 文件空洞</h2>
+<h2 id="fallocate-文件空洞">fallocate 文件空洞</h2>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fallocate</span> <span class="at">-l</span> 1M file</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># total 1.0M</span></span>
@@ -331,8 +321,7 @@ class="header-section-number">2.2</span> fallocate 文件空洞</h2>
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="fu">du</span> <span class="at">-c</span> file <span class="at">-h</span></span>
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co"># 976K  file</span></span>
 <span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"># 976K  total</span></span></code></pre></div>
-<h2 data-number="2.3" id="常规文件-journal-模式"><span
-class="header-section-number">2.3</span> 常规文件, journal 模式</h2>
+<h2 id="常规文件-journal-模式">常规文件, journal 模式</h2>
 <p>c程序:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;errno.h&gt;</span></span>
@@ -374,8 +363,7 @@ class="header-section-number">2.3</span> 常规文件, journal 模式</h2>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="ex">fallocate</span> <span class="at">-o</span> 0 <span class="at">-l</span> 4096 <span class="at">-n</span> <span class="at">-p</span> /mnt/file <span class="kw">&amp;</span> <span class="co"># 可以只指定 -p</span></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 1</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-o</span> remount,abort /mnt</span></code></pre></div>
-<h2 data-number="2.4" id="常规文件-order-模式"><span
-class="header-section-number">2.4</span> 常规文件, order 模式</h2>
+<h2 id="常规文件-order-模式">常规文件, order 模式</h2>
 <p>c程序:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;errno.h&gt;</span></span>
@@ -433,8 +421,7 @@ class="header-section-number">2.4</span> 常规文件, order 模式</h2>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="ex">fallocate</span> <span class="at">-o</span> 0 <span class="at">-l</span> 4096 <span class="at">-n</span> <span class="at">-p</span> /mnt/file <span class="kw">&amp;</span> <span class="co"># 可以只指定 -p</span></span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 1</span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-o</span> remount,abort /mnt</span></code></pre></div>
-<h2 data-number="2.5" id="symbol-link"><span
-class="header-section-number">2.5</span> symbol link</h2>
+<h2 id="symbol-link">symbol link</h2>
 <div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">umount</span> /mnt</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mkfs.ext4</span> <span class="at">-F</span> <span class="at">-b</span> 4096 /dev/sda</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> /dev/sda /mnt</span>
@@ -443,8 +430,7 @@ class="header-section-number">2.5</span> symbol link</h2>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> /mnt/123456789012345678901234567890/1234567890123456789012345678901234567890/file /mnt/link <span class="kw">&amp;</span></span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 0.5</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-o</span> remount,abort /mnt</span></code></pre></div>
-<h1 data-number="3" id="代码分析"><span
-class="header-section-number">3</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p>修复补丁: <a
 href="https://patchwork.ozlabs.org/project/linux-ext4/patch/20220317142137.1821590-1-yebin10@huawei.com/"><code>23e3d7f7061f jbd2: fix a potential race while discarding reserved buffers after an abort</code></a></p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">// mkfs.ext4 -F -b 4096 /dev/sda</span></span>

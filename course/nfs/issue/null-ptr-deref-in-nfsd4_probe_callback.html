@@ -129,22 +129,16 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#vmcore分析" id="toc-vmcore分析"><span
-class="toc-section-number">2</span> vmcore分析</a>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#vmcore分析" id="toc-vmcore分析">vmcore分析</a>
 <ul>
-<li><a href="#崩溃的地方" id="toc-崩溃的地方"><span
-class="toc-section-number">2.1</span> 崩溃的地方</a></li>
-<li><a href="#callback_wq" id="toc-callback_wq"><span
-class="toc-section-number">2.2</span> <code>callback_wq</code></a></li>
+<li><a href="#崩溃的地方" id="toc-崩溃的地方">崩溃的地方</a></li>
+<li><a href="#callback_wq"
+id="toc-callback_wq"><code>callback_wq</code></a></li>
 </ul></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">3</span> 代码分析</a></li>
-<li><a href="#相关邮件" id="toc-相关邮件"><span
-class="toc-section-number">4</span> 相关邮件</a></li>
-<li><a href="#解决方案" id="toc-解决方案"><span
-class="toc-section-number">5</span> 解决方案</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#相关邮件" id="toc-相关邮件">相关邮件</a></li>
+<li><a href="#解决方案" id="toc-解决方案">解决方案</a></li>
 </ul>
 </nav>
 <p><a
@@ -168,8 +162,7 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 </script>
 <p><a
 href="https://chenxiaosong.com/en/null-ptr-deref-in-nfsd4_probe_callback.html">与社区交流的英文网页</a>。</p>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>环境信息:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> sys</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>      <span class="ex">KERNEL:</span> usr/lib/debug/lib/modules/4.19.90-52.39.v2207.ky10.aarch64/vmlinux</span>
@@ -187,16 +180,14 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>       <span class="ex">PANIC:</span> <span class="st">&quot;Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000&quot;</span></span></code></pre></div>
 <p><a
 href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/nfs/null-ptr-deref-in-nfsd4_probe_callback-vmcore.md">点击这里查看日志</a>。</p>
-<h1 data-number="2" id="vmcore分析"><span
-class="header-section-number">2</span> vmcore分析</h1>
+<h1 id="vmcore分析">vmcore分析</h1>
 <p><a
 href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/nfs/null-ptr-deref-in-nfsd4_probe_callback-vmcore.md">详细的crash命令的输出请点击这里查看</a>。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">rpm2cpio</span> kernel-debuginfo-4.19.90-52.39.v2207.ky10.aarch64.rpm <span class="kw">|</span> <span class="fu">cpio</span> <span class="at">-div</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span> usr/lib/debug/lib/modules/4.19.90-52.39.v2207.ky10.aarch64/vmlinux vmcore</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfsd</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> sunrpc</span></code></pre></div>
-<h2 data-number="2.1" id="崩溃的地方"><span
-class="header-section-number">2.1</span> 崩溃的地方</h2>
+<h2 id="崩溃的地方">崩溃的地方</h2>
 <p>查看崩溃的栈:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> bt</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>     <span class="ex">PC:</span> ffff000048111014  <span class="pp">[</span><span class="ss">__queue_work+180</span><span class="pp">]</span></span></code></pre></div>
@@ -223,8 +214,7 @@ class="header-section-number">2.1</span> 崩溃的地方</h2>
 <p>日志中的<code>... at virtual address 0000000000000000</code>表明解引用的是<code>struct pool_workqueue</code>结构体的第一个成员，所以是在执行到以下代码时发生空指针解引用:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// kernel/workqueue.c: 1400</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1400</span>         <span class="cf">if</span> <span class="op">(</span>last_pool <span class="op">&amp;&amp;</span> last_pool <span class="op">!=</span> pwq<span class="op">-&gt;</span>pool<span class="op">)</span> <span class="op">{</span> <span class="co">// pwq为NULL</span></span></code></pre></div>
-<h2 data-number="2.2" id="callback_wq"><span
-class="header-section-number">2.2</span> <code>callback_wq</code></h2>
+<h2 id="callback_wq"><code>callback_wq</code></h2>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> rd callback_wq</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ffff000042a55a70:</span>  ffff80010eb50600</span></code></pre></div>
 <p>再查看<code>__queue_work()</code>的反汇编:</p>
@@ -256,8 +246,7 @@ struct workqueue_struct {
 }
 ```
 -->
-<h1 data-number="3" id="代码分析"><span
-class="header-section-number">3</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p>在<code>__queue_work()</code>中发生空指针解引用:</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>svc_process</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  svc_process_common</span>
@@ -313,8 +302,7 @@ class="header-section-number">3</span> 代码分析</h1>
 <p>如果<code>nfsd_startup_generic()</code>和<code>nfsd_shutdown_generic()</code>会并发，这个问题可能出现，但<code>nfsd_users</code>变量有<code>nfsd_mutex</code>锁保护，所以不会并发，具体讨论请查看<a
 href="https://lore.kernel.org/all/20250618104123.398603-1-chenxiaosong@chenxiaosong.com/">nfsd:
 convert the nfsd_users to atomic_t</a>。</p>
-<h1 data-number="4" id="相关邮件"><span
-class="header-section-number">4</span> 相关邮件</h1>
+<h1 id="相关邮件">相关邮件</h1>
 <ul>
 <li><a
 href="https://lore.kernel.org/all/00bac421-cef6-451d-b868-592ed34c15af@oracle.com/">Chuck
@@ -325,8 +313,7 @@ href="https://lore.kernel.org/all/175042051171.608730.8613669948428192921@noble.
 &lt;neilb@suse.de&gt;
 <code>Re: [RFC PATCH] nfsd: convert the nfsd_users to atomic_t</code></a></li>
 </ul>
-<h1 data-number="5" id="解决方案"><span
-class="header-section-number">5</span> 解决方案</h1>
+<h1 id="解决方案">解决方案</h1>
 <p>合入以下补丁:</p>
 <ul>
 <li><a

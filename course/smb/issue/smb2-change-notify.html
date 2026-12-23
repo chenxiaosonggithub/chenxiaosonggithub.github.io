@@ -130,36 +130,24 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#requirements-description"
-id="toc-requirements-description"><span
-class="toc-section-number">1</span> 需求描述</a></li>
-<li><a href="#复现步骤" id="toc-复现步骤"><span
-class="toc-section-number">2</span> 复现步骤</a></li>
-<li><a href="#smb协议分析" id="toc-smb协议分析"><span
-class="toc-section-number">3</span> smb协议分析</a></li>
-<li><a href="#tcpdump抓包分析" id="toc-tcpdump抓包分析"><span
-class="toc-section-number">4</span> tcpdump抓包分析</a></li>
-<li><a href="#samba代码分析" id="toc-samba代码分析"><span
-class="toc-section-number">5</span> samba代码分析</a>
+id="toc-requirements-description">需求描述</a></li>
+<li><a href="#复现步骤" id="toc-复现步骤">复现步骤</a></li>
+<li><a href="#smb协议分析" id="toc-smb协议分析">smb协议分析</a></li>
+<li><a href="#tcpdump抓包分析"
+id="toc-tcpdump抓包分析">tcpdump抓包分析</a></li>
+<li><a href="#samba代码分析" id="toc-samba代码分析">samba代码分析</a>
 <ul>
-<li><a href="#入口" id="toc-入口"><span
-class="toc-section-number">5.1</span> 入口</a></li>
-<li><a href="#监听" id="toc-监听"><span
-class="toc-section-number">5.2</span> 监听</a></li>
-<li><a href="#处理事件" id="toc-处理事件"><span
-class="toc-section-number">5.3</span> 处理事件</a></li>
-<li><a href="#取消监听" id="toc-取消监听"><span
-class="toc-section-number">5.4</span> 取消监听</a></li>
-<li><a href="#其他" id="toc-其他"><span
-class="toc-section-number">5.5</span> 其他</a></li>
+<li><a href="#入口" id="toc-入口">入口</a></li>
+<li><a href="#监听" id="toc-监听">监听</a></li>
+<li><a href="#处理事件" id="toc-处理事件">处理事件</a></li>
+<li><a href="#取消监听" id="toc-取消监听">取消监听</a></li>
+<li><a href="#其他" id="toc-其他">其他</a></li>
 </ul></li>
-<li><a href="#fanotify" id="toc-fanotify"><span
-class="toc-section-number">6</span> fanotify</a></li>
+<li><a href="#fanotify" id="toc-fanotify">fanotify</a></li>
 <li><a href="#smb-server内核代码分析"
-id="toc-smb-server内核代码分析"><span
-class="toc-section-number">7</span> smb server内核代码分析</a></li>
+id="toc-smb-server内核代码分析">smb server内核代码分析</a></li>
 <li><a href="#smb-client内核代码分析"
-id="toc-smb-client内核代码分析"><span
-class="toc-section-number">8</span> smb client内核代码分析</a></li>
+id="toc-smb-client内核代码分析">smb client内核代码分析</a></li>
 </ul>
 </nav>
 <p><a
@@ -183,15 +171,13 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
 </script>
 <p><a
 href="https://chenxiaosong.com/en/smb2-change-notify.html">与社区交流的英文网页</a>。</p>
-<h1 data-number="1" id="requirements-description"><span
-class="header-section-number">1</span> 需求描述</h1>
+<h1 id="requirements-description">需求描述</h1>
 <p>请看<a
 href="https://github.com/namjaejeon/ksmbd/issues/495#issuecomment-3473472265">github上的issue</a>。</p>
 <p><a
 href="https://chenxiaosong.com/course/smb/todo.html#change-notify">与maintainer
 Steve French的其他沟通内容</a></p>
-<h1 data-number="2" id="复现步骤"><span
-class="header-section-number">2</span> 复现步骤</h1>
+<h1 id="复现步骤">复现步骤</h1>
 <p>详细的分析过程请查看英文网页<a
 href="https://chenxiaosong.com/en/smb2-change-notify.html#win-env">《SMB2
 CHANGE_NOTIFY feature》</a>。</p>
@@ -212,8 +198,7 @@ href="https://chenxiaosong.com/course/gnu-linux/ssh-reverse.html">内网穿透</
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /tmp/s_test是smb server导出的目录</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> something <span class="op">&gt;</span> /tmp/s_test/file <span class="co"># 在server端执行</span></span></code></pre></div>
 <p>当server使用samba时，创建的新文件在windows上能立刻显示；当server使用ksmbd时，创建的新文件在windows上不会显示，需要按f5刷新。</p>
-<h1 data-number="3" id="smb协议分析"><span
-class="header-section-number">3</span> smb协议分析</h1>
+<h1 id="smb协议分析">smb协议分析</h1>
 <p>请查看<a
 href="https://chenxiaosong.com/src/translation/smb/ms-doc.html">《SMB
 MS文档翻译》</a>。</p>
@@ -229,16 +214,14 @@ Operation</li>
 <li>MS-SMB2 3.2.4.24 Application Requests Canceling an Operation</li>
 <li>MS-SMB2 3.3.5.16 Receiving an SMB2 CANCEL Request</li>
 </ul>
-<h1 data-number="4" id="tcpdump抓包分析"><span
-class="header-section-number">4</span> tcpdump抓包分析</h1>
+<h1 id="tcpdump抓包分析">tcpdump抓包分析</h1>
 <p>在虚拟机中使用以下命令抓包:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tcpdump</span> <span class="at">--interface</span><span class="op">=</span>any <span class="at">-w</span> smb-server.pcap</span></code></pre></div>
 <p>在wireshark中打开，用<code>smb2.cmd == 15</code>过滤。</p>
 <p>详细的分析过程请查看英文网页<a
 href="https://chenxiaosong.com/en/smb2-change-notify.html#tcpdump">《SMB2
 CHANGE_NOTIFY feature》</a>。</p>
-<h1 data-number="5" id="samba代码分析"><span
-class="header-section-number">5</span> samba代码分析</h1>
+<h1 id="samba代码分析">samba代码分析</h1>
 <p>samba的调试方法请查看<a
 href="https://chenxiaosong.com/course/smb/debug.html#samba-print">《smb调试方法》</a>。</p>
 <p>Some code (e.g., the definition of <code>NT_STATUS_PENDING</code>) is
@@ -253,8 +236,7 @@ changes in the patch <a
 href="https://github.com/chenxiaosonggithub/blog/blob/master/course/smb/src/0001-dump-stack-of-smbd_parent_loop.patch"><code>0001-dump-stack-of-smbd_parent_loop.patch</code></a>.</p>
 <p>The logs can be found in
 <code>/usr/local/samba/var/log.smbd</code>.</p>
-<h2 data-number="5.1" id="入口"><span
-class="header-section-number">5.1</span> 入口</h2>
+<h2 id="入口">入口</h2>
 <div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>main</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  smbd_parent_loop</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    _tevent_loop_wait</span>
@@ -291,8 +273,7 @@ class="header-section-number">5.1</span> 入口</h2>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    smbd_smb2_io_handler</span>
 <span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>      smbd_smb2_advance_incoming</span>
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>        smbd_smb2_request_dispatch</span></code></pre></div>
-<h2 data-number="5.2" id="监听"><span
-class="header-section-number">5.2</span> 监听</h2>
+<h2 id="监听">监听</h2>
 <div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>NT_TRANSACT_NOTIFY_CHANGE <span class="co">// SMB1</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>messaging_dispatch_classic</span>
@@ -309,8 +290,7 @@ class="header-section-number">5.2</span> 监听</h2>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    notify_add</span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>      messaging_send_iov</span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  change_notify_add_request</span></code></pre></div>
-<h2 data-number="5.3" id="处理事件"><span
-class="header-section-number">5.3</span> 处理事件</h2>
+<h2 id="处理事件">处理事件</h2>
 <div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>tevent_common_invoke_fd_handler</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  inotify_handler</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    inotify_dispatch</span>
@@ -356,8 +336,7 @@ class="header-section-number">5.3</span> 处理事件</h2>
 <span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>    SIVAL<span class="op">(</span>outhdr<span class="op">,</span> SMB2_HDR_NEXT_COMMAND<span class="op">,</span> <span class="dv">0</span><span class="op">);</span> <span class="co">// 把前一个 response 的 NextCommand 改成 0</span></span>
 <span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>  req<span class="op">-&gt;</span>current_idx <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> memmove <span class="co">// 把原请求的 in/out vectors 前缀移除</span></span>
 <span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>  smbd_smb2_request_pending_timer</span></code></pre></div>
-<h2 data-number="5.4" id="取消监听"><span
-class="header-section-number">5.4</span> 取消监听</h2>
+<h2 id="取消监听">取消监听</h2>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>smbd_smb2_request_process_close</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  smbd_smb2_close_send</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    smbd_smb2_close</span>
@@ -376,8 +355,7 @@ class="header-section-number">5.4</span> 取消监听</h2>
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>            _talloc_free_internal</span>
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>              _tc_free_internal</span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>                watch_destructor</span></code></pre></div>
-<h2 data-number="5.5" id="其他"><span
-class="header-section-number">5.5</span> 其他</h2>
+<h2 id="其他">其他</h2>
 <p>When samba receive <code>Create Request</code>:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>smbd_smb2_request_dispatch</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  smbd_smb2_request_process_create</span>
@@ -422,8 +400,7 @@ available:</p>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>          notify_fsp</span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>            change_notify_reply</span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>              <span class="co">// reply NT_STATUS_OK</span></span></code></pre></div>
-<h1 data-number="6" id="fanotify"><span
-class="header-section-number">6</span> fanotify</h1>
+<h1 id="fanotify">fanotify</h1>
 <p><a
 href="https://github.com/chenxiaosonggithub/blog/blob/master/course/smb/src/fs-monitor.c">Click
 here to view userspace fanotify usage examples
@@ -451,8 +428,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#
 <span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>                  fsnotify_insert_event</span>
 <span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>                    <span class="co">// wake up the wait queue in fanotify_read()</span></span>
 <span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>                    wake_up<span class="op">(&amp;</span>group<span class="op">-&gt;</span>notification_waitq<span class="op">)</span></span></code></pre></div>
-<h1 data-number="7" id="smb-server内核代码分析"><span
-class="header-section-number">7</span> smb server内核代码分析</h1>
+<h1 id="smb-server内核代码分析">smb server内核代码分析</h1>
 <p>异步等待和唤醒:</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>smb2_lock</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  setup_async_work<span class="op">(...,</span> smb2_remove_blocked_lock<span class="op">,</span> <span class="op">...)</span></span>
@@ -493,8 +469,7 @@ class="header-section-number">7</span> smb server内核代码分析</h1>
 <span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>__handle_ksmbd_work</span>
 <span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  smb2_allocate_rsp_buf <span class="co">// conn-&gt;ops-&gt;allocate_rsp_buf</span></span>
 <span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>max_trans_size <span class="op">=</span> SMB3_DEFAULT_TRANS_SIZE<span class="op">,</span></span></code></pre></div>
-<h1 data-number="8" id="smb-client内核代码分析"><span
-class="header-section-number">8</span> smb client内核代码分析</h1>
+<h1 id="smb-client内核代码分析">smb client内核代码分析</h1>
 <div class="sourceCode" id="cb17"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>ioctl</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  cifs_ioctl</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    smb3_notify</span>

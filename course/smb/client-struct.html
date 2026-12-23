@@ -129,44 +129,31 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#超级块" id="toc-超级块"><span
-class="toc-section-number">1</span> 超级块</a></li>
-<li><a href="#超级块操作" id="toc-超级块操作"><span
-class="toc-section-number">2</span> 超级块操作</a></li>
-<li><a href="#索引节点" id="toc-索引节点"><span
-class="toc-section-number">3</span> 索引节点</a></li>
-<li><a href="#索引节点操作" id="toc-索引节点操作"><span
-class="toc-section-number">4</span> 索引节点操作</a>
+<li><a href="#超级块" id="toc-超级块">超级块</a></li>
+<li><a href="#超级块操作" id="toc-超级块操作">超级块操作</a></li>
+<li><a href="#索引节点" id="toc-索引节点">索引节点</a></li>
+<li><a href="#索引节点操作" id="toc-索引节点操作">索引节点操作</a>
 <ul>
-<li><a href="#常规文件" id="toc-常规文件"><span
-class="toc-section-number">4.1</span> 常规文件</a></li>
-<li><a href="#目录" id="toc-目录"><span
-class="toc-section-number">4.2</span> 目录</a></li>
-<li><a href="#符号链接" id="toc-符号链接"><span
-class="toc-section-number">4.3</span> 符号链接</a></li>
-<li><a href="#其他" id="toc-其他"><span
-class="toc-section-number">4.4</span> 其他</a></li>
+<li><a href="#常规文件" id="toc-常规文件">常规文件</a></li>
+<li><a href="#目录" id="toc-目录">目录</a></li>
+<li><a href="#符号链接" id="toc-符号链接">符号链接</a></li>
+<li><a href="#其他" id="toc-其他">其他</a></li>
 </ul></li>
-<li><a href="#dentry操作" id="toc-dentry操作"><span
-class="toc-section-number">5</span> <code>dentry</code>操作</a></li>
-<li><a href="#file操作" id="toc-file操作"><span
-class="toc-section-number">6</span> <code>file</code>操作</a>
+<li><a href="#dentry操作"
+id="toc-dentry操作"><code>dentry</code>操作</a></li>
+<li><a href="#file操作" id="toc-file操作"><code>file</code>操作</a>
 <ul>
-<li><a href="#常规文件-1" id="toc-常规文件-1"><span
-class="toc-section-number">6.1</span> 常规文件</a></li>
-<li><a href="#目录-1" id="toc-目录-1"><span
-class="toc-section-number">6.2</span> 目录</a></li>
+<li><a href="#常规文件-1" id="toc-常规文件-1">常规文件</a></li>
+<li><a href="#目录-1" id="toc-目录-1">目录</a></li>
 </ul></li>
-<li><a href="#address_space操作" id="toc-address_space操作"><span
-class="toc-section-number">7</span> <code>address_space</code>操作</a>
+<li><a href="#address_space操作"
+id="toc-address_space操作"><code>address_space</code>操作</a>
 <ul>
-<li><a href="#常规文件-2" id="toc-常规文件-2"><span
-class="toc-section-number">7.1</span> 常规文件</a></li>
+<li><a href="#常规文件-2" id="toc-常规文件-2">常规文件</a></li>
 </ul></li>
-<li><a href="#文件系统类型" id="toc-文件系统类型"><span
-class="toc-section-number">8</span> 文件系统类型</a></li>
-<li><a href="#模块加载卸载方法" id="toc-模块加载卸载方法"><span
-class="toc-section-number">9</span> 模块加载卸载方法</a></li>
+<li><a href="#文件系统类型" id="toc-文件系统类型">文件系统类型</a></li>
+<li><a href="#模块加载卸载方法"
+id="toc-模块加载卸载方法">模块加载卸载方法</a></li>
 </ul>
 </nav>
 <p><a
@@ -201,8 +188,7 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
 <li>模块加载卸载方法。</li>
 </ol>
 <p>注意，我只会列出结构体的代码，会在结构的成员加些中文注释（也可能以后再加），不会贴整段的函数代码，因为函数的实现要自己去看，看具体问题时再看函数实现才有意义。</p>
-<h1 data-number="1" id="超级块"><span
-class="header-section-number">1</span> 超级块</h1>
+<h1 id="超级块">超级块</h1>
 <p>由于smb
 client没有磁盘超级块，所以只有内存超级块结构体，在<code>cifs_set_super()</code>函数中赋值<code>sb-&gt;s_fs_info = mnt_data-&gt;cifs_sb</code>。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> cifs_sb_info <span class="op">{</span>                                                </span>
@@ -229,8 +215,7 @@ client没有磁盘超级块，所以只有内存超级块结构体，在<code>ci
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">         */</span>                                                          </span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="kw">struct</span> dentry <span class="op">*</span>root<span class="op">;</span>                     <span class="co">// 根目录 dentry</span></span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="op">};</span> </span></code></pre></div>
-<h1 data-number="2" id="超级块操作"><span
-class="header-section-number">2</span> 超级块操作</h1>
+<h1 id="超级块操作">超级块操作</h1>
 <div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> super_operations cifs_super_ops <span class="op">=</span> <span class="op">{</span>                         </span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>statfs <span class="op">=</span> cifs_statfs<span class="op">,</span>                                                  </span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>alloc_inode <span class="op">=</span> cifs_alloc_inode<span class="op">,</span>                                        </span>
@@ -250,8 +235,7 @@ class="header-section-number">2</span> 超级块操作</h1>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>show_stats <span class="op">=</span> cifs_show_stats<span class="op">,</span>                                          </span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="pp">#endif                                                                          </span></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                                              </span></code></pre></div>
-<h1 data-number="3" id="索引节点"><span
-class="header-section-number">3</span> 索引节点</h1>
+<h1 id="索引节点">索引节点</h1>
 <p>smb没有磁盘索引节点，只有内存索引节点。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">/*                                 </span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * 每个文件 inode 的结构体</span></span>
@@ -293,10 +277,8 @@ class="header-section-number">3</span> 索引节点</h1>
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>        <span class="dt">bool</span> lease_granted<span class="op">;</span>               <span class="co">/* 标志指示是否授予租约或 oplock。 */</span>          </span>
 <span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span> <span class="op">*</span>symlink_target<span class="op">;</span>             <span class="co">// 符号链接目标</span></span>
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="op">};</span> </span></code></pre></div>
-<h1 data-number="4" id="索引节点操作"><span
-class="header-section-number">4</span> 索引节点操作</h1>
-<h2 data-number="4.1" id="常规文件"><span
-class="header-section-number">4.1</span> 常规文件</h2>
+<h1 id="索引节点操作">索引节点操作</h1>
+<h2 id="常规文件">常规文件</h2>
 <div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> <span class="kw">struct</span> inode_operations cifs_file_inode_ops <span class="op">=</span> <span class="op">{</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>setattr <span class="op">=</span> cifs_setattr<span class="op">,</span>                     </span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>getattr <span class="op">=</span> cifs_getattr<span class="op">,</span>                     </span>
@@ -306,8 +288,7 @@ class="header-section-number">4.1</span> 常规文件</h2>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>get_acl <span class="op">=</span> cifs_get_acl<span class="op">,</span>                     </span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>set_acl <span class="op">=</span> cifs_set_acl<span class="op">,</span>                     </span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                   </span></code></pre></div>
-<h2 data-number="4.2" id="目录"><span
-class="header-section-number">4.2</span> 目录</h2>
+<h2 id="目录">目录</h2>
 <div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> <span class="kw">struct</span> inode_operations cifs_dir_inode_ops <span class="op">=</span> <span class="op">{</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>create <span class="op">=</span> cifs_create<span class="op">,</span>                      </span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>atomic_open <span class="op">=</span> cifs_atomic_open<span class="op">,</span>            </span>
@@ -326,23 +307,20 @@ class="header-section-number">4.2</span> 目录</h2>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>get_acl <span class="op">=</span> cifs_get_acl<span class="op">,</span>                    </span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>set_acl <span class="op">=</span> cifs_set_acl<span class="op">,</span>                    </span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                  </span></code></pre></div>
-<h2 data-number="4.3" id="符号链接"><span
-class="header-section-number">4.3</span> 符号链接</h2>
+<h2 id="符号链接">符号链接</h2>
 <div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> <span class="kw">struct</span> inode_operations cifs_symlink_inode_ops <span class="op">=</span> <span class="op">{</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>get_link <span class="op">=</span> cifs_get_link<span class="op">,</span>                      </span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>permission <span class="op">=</span> cifs_permission<span class="op">,</span>                  </span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>listxattr <span class="op">=</span> cifs_listxattr<span class="op">,</span>                    </span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                      </span></code></pre></div>
-<h2 data-number="4.4" id="其他"><span
-class="header-section-number">4.4</span> 其他</h2>
+<h2 id="其他">其他</h2>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> inode_operations cifs_ipc_inode_ops <span class="op">=</span> <span class="op">{</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>lookup <span class="op">=</span> cifs_lookup<span class="op">,</span>                             </span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                         </span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> <span class="kw">struct</span> inode_operations cifs_namespace_inode_operations <span class="op">=</span> <span class="op">{</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                               </span></code></pre></div>
-<h1 data-number="5" id="dentry操作"><span
-class="header-section-number">5</span> <code>dentry</code>操作</h1>
+<h1 id="dentry操作"><code>dentry</code>操作</h1>
 <div class="sourceCode" id="cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> <span class="kw">struct</span> dentry_operations cifs_dentry_ops <span class="op">=</span> <span class="op">{</span>                             </span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>d_revalidate <span class="op">=</span> cifs_d_revalidate<span class="op">,</span>                                     </span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>d_automount <span class="op">=</span> cifs_d_automount<span class="op">,</span>                                       </span>
@@ -355,10 +333,8 @@ class="header-section-number">5</span> <code>dentry</code>操作</h1>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>d_compare <span class="op">=</span> cifs_ci_compare<span class="op">,</span>                </span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>d_automount <span class="op">=</span> cifs_d_automount<span class="op">,</span>             </span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                   </span></code></pre></div>
-<h1 data-number="6" id="file操作"><span
-class="header-section-number">6</span> <code>file</code>操作</h1>
-<h2 data-number="6.1" id="常规文件-1"><span
-class="header-section-number">6.1</span> 常规文件</h2>
+<h1 id="file操作"><code>file</code>操作</h1>
+<h2 id="常规文件-1">常规文件</h2>
 <div class="sourceCode" id="cb9"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> <span class="kw">struct</span> file_operations cifs_file_ops <span class="op">=</span> <span class="op">{</span>    </span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>read_iter <span class="op">=</span> cifs_loose_read_iter<span class="op">,</span>        </span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>write_iter <span class="op">=</span> cifs_file_write_iter<span class="op">,</span>       </span>
@@ -472,8 +448,7 @@ class="header-section-number">6.1</span> 常规文件</h2>
 <span id="cb9-111"><a href="#cb9-111" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>setlease <span class="op">=</span> cifs_setlease<span class="op">,</span>                          </span>
 <span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>fallocate <span class="op">=</span> cifs_fallocate<span class="op">,</span>                        </span>
 <span id="cb9-113"><a href="#cb9-113" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                          </span></code></pre></div>
-<h2 data-number="6.2" id="目录-1"><span
-class="header-section-number">6.2</span> 目录</h2>
+<h2 id="目录-1">目录</h2>
 <div class="sourceCode" id="cb10"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> <span class="kw">struct</span> file_operations cifs_dir_ops <span class="op">=</span> <span class="op">{</span>     </span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>iterate_shared <span class="op">=</span> cifs_readdir<span class="op">,</span>           </span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>release <span class="op">=</span> cifs_closedir<span class="op">,</span>                 </span>
@@ -484,11 +459,8 @@ class="header-section-number">6.2</span> 目录</h2>
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>llseek <span class="op">=</span> generic_file_llseek<span class="op">,</span>            </span>
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>fsync <span class="op">=</span> cifs_dir_fsync<span class="op">,</span>                  </span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                </span></code></pre></div>
-<h1 data-number="7" id="address_space操作"><span
-class="header-section-number">7</span>
-<code>address_space</code>操作</h1>
-<h2 data-number="7.1" id="常规文件-2"><span
-class="header-section-number">7.1</span> 常规文件</h2>
+<h1 id="address_space操作"><code>address_space</code>操作</h1>
+<h2 id="常规文件-2">常规文件</h2>
 <div class="sourceCode" id="cb11"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> <span class="kw">struct</span> address_space_operations cifs_addr_ops <span class="op">=</span> <span class="op">{</span>                      </span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>read_folio <span class="op">=</span> cifs_read_folio<span class="op">,</span>                                       </span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>readahead <span class="op">=</span> cifs_readahead<span class="op">,</span>                                         </span>
@@ -525,8 +497,7 @@ class="header-section-number">7.1</span> 常规文件</h2>
 <span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>launder_folio <span class="op">=</span> cifs_launder_folio<span class="op">,</span>                             </span>
 <span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>migrate_folio <span class="op">=</span> filemap_migrate_folio<span class="op">,</span>                          </span>
 <span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                                                       </span></code></pre></div>
-<h1 data-number="8" id="文件系统类型"><span
-class="header-section-number">8</span> 文件系统类型</h1>
+<h1 id="文件系统类型">文件系统类型</h1>
 <div class="sourceCode" id="cb12"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> file_system_type cifs_fs_type <span class="op">=</span> <span class="op">{</span>        </span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>owner <span class="op">=</span> THIS_MODULE<span class="op">,</span>                   </span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>name <span class="op">=</span> <span class="st">&quot;cifs&quot;</span><span class="op">,</span>                         </span>
@@ -544,8 +515,7 @@ class="header-section-number">8</span> 文件系统类型</h1>
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>kill_sb <span class="op">=</span> cifs_kill_sb<span class="op">,</span>                </span>
 <span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>fs_flags <span class="op">=</span> FS_RENAME_DOES_D_MOVE<span class="op">,</span>      </span>
 <span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="op">};</span>                                              </span></code></pre></div>
-<h1 data-number="9" id="模块加载卸载方法"><span
-class="header-section-number">9</span> 模块加载卸载方法</h1>
+<h1 id="模块加载卸载方法">模块加载卸载方法</h1>
 <p><code>init_cifs()</code>和<code>exit_cifs()</code>。</p>
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';

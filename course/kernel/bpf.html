@@ -129,16 +129,12 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#bpftrace" id="toc-bpftrace"><span
-class="toc-section-number">1</span> bpftrace</a>
+<li><a href="#bpftrace" id="toc-bpftrace">bpftrace</a>
 <ul>
-<li><a href="#安装" id="toc-安装"><span
-class="toc-section-number">1.1</span> 安装</a></li>
-<li><a href="#例子" id="toc-例子"><span
-class="toc-section-number">1.2</span> 例子</a></li>
+<li><a href="#安装" id="toc-安装">安装</a></li>
+<li><a href="#例子" id="toc-例子">例子</a></li>
 </ul></li>
-<li><a href="#bcc" id="toc-bcc"><span
-class="toc-section-number">2</span> bcc</a></li>
+<li><a href="#bcc" id="toc-bcc">bcc</a></li>
 </ul>
 </nav>
 <p><a
@@ -175,11 +171,9 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
 BPF编译器集合，最早用于开发BPF跟踪程序的高级框架，提供高级语言环境来实现用户端接口，如BPF程序、C语言、Python、Lua、C++。相比bpftrace，BCC更适合开发复杂的脚本和作为后台进程使用。<a
 href="https://github.com/iovisor/bcc">源码</a>。</li>
 </ul>
-<h1 data-number="1" id="bpftrace"><span
-class="header-section-number">1</span> bpftrace</h1>
+<h1 id="bpftrace">bpftrace</h1>
 <p><a href="https://github.com/bpftrace/bpftrace">bpftrace源码</a>。</p>
-<h2 data-number="1.1" id="安装"><span
-class="header-section-number">1.1</span> 安装</h2>
+<h2 id="安装">安装</h2>
 <p>编译Linux内核时要打开以下配置:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">CONFIG_BPF</span><span class="op">=</span>y</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">CONFIG_BPF_SYSCALL</span><span class="op">=</span>y</span>
@@ -236,8 +230,7 @@ href="https://github.com/bpftrace/bpftrace/blob/master/docker/Dockerfile.debian"
 <p>测试和安装:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./src/bpftrace</span> <span class="at">-e</span> <span class="st">&#39;kprobe:do_nanosleep { printf(&quot;sleep by %s\n&quot;, comm); }&#39;</span> <span class="co"># 输出 &quot;sleep by crond&quot; 之类的</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> make install <span class="at">-j</span><span class="kw">`</span><span class="fu">nproc</span><span class="kw">`</span> <span class="co"># 二进制安装到 /usr/local/bin/，工具安装/usr/local/share/bpftrace/tools/</span></span></code></pre></div>
-<h2 data-number="1.2" id="例子"><span
-class="header-section-number">1.2</span> 例子</h2>
+<h2 id="例子">例子</h2>
 <p><code>test.bt</code>:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kprobe:ext2_read_folio</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">{</span></span>
@@ -259,8 +252,7 @@ class="header-section-number">1.2</span> 例子</h2>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> something <span class="op">&gt;</span> /mnt/file</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 3 <span class="op">&gt;</span> /proc/sys/vm/drop_caches</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /mnt/file</span></code></pre></div>
-<h1 data-number="2" id="bcc"><span
-class="header-section-number">2</span> bcc</h1>
+<h1 id="bcc">bcc</h1>
 <p>安装:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install <span class="at">-y</span> bpfcc-tools <span class="co"># debian</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">dnf</span> install <span class="at">-y</span> bcc-tools bcc-doc <span class="co"># fedora</span></span></code></pre></div>

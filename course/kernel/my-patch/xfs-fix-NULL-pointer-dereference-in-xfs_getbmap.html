@@ -130,18 +130,12 @@ xfs_getbmap()</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#内核构造补丁" id="toc-内核构造补丁"><span
-class="toc-section-number">2</span> 内核构造补丁</a></li>
-<li><a href="#用户态程序" id="toc-用户态程序"><span
-class="toc-section-number">3</span> 用户态程序</a></li>
-<li><a href="#复现命令" id="toc-复现命令"><span
-class="toc-section-number">4</span> 复现命令</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">5</span> 代码分析</a></li>
-<li><a href="#vmcore解析" id="toc-vmcore解析"><span
-class="toc-section-number">6</span> vmcore解析</a></li>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#内核构造补丁" id="toc-内核构造补丁">内核构造补丁</a></li>
+<li><a href="#用户态程序" id="toc-用户态程序">用户态程序</a></li>
+<li><a href="#复现命令" id="toc-复现命令">复现命令</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#vmcore解析" id="toc-vmcore解析">vmcore解析</a></li>
 </ul>
 </nav>
 <p><a
@@ -165,8 +159,7 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
 </script>
 <p><a
 href="https://lore.kernel.org/all/20220727085230.4073478-1-chenxiaosong2@huawei.com/"><code>001c179c4e26 xfs: fix NULL pointer dereference in xfs_getbmap()</code></a></p>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   68.392204] BUG: kernel <span class="er">NULL</span> <span class="ex">pointer</span> dereference, address: 000000000000002a</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   68.428987] Call Trace:</span>
@@ -178,8 +171,7 @@ class="header-section-number">1</span> 问题描述</h1>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   68.475341]  __x64_sys_ioctl+0x1f/0x30</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>[   68.476259]  <span class="er">do_syscall_64+0x43/0x120</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   68.477174]  entry_SYSCALL_64_after_hwframe+0x6e/0x76</span></code></pre></div>
-<h1 data-number="2" id="内核构造补丁"><span
-class="header-section-number">2</span> 内核构造补丁</h1>
+<h1 id="内核构造补丁">内核构造补丁</h1>
 <div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>diff <span class="op">--</span>git a<span class="op">/</span>fs<span class="op">/</span>xfs<span class="op">/</span>xfs_bmap_util<span class="op">.</span>c b<span class="op">/</span>fs<span class="op">/</span>xfs<span class="op">/</span>xfs_bmap_util<span class="op">.</span>c</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>index <span class="dv">1</span><span class="er">a1d1f881037..d886be3d301e</span> <span class="dv">100644</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">---</span> a<span class="op">/</span>fs<span class="op">/</span>xfs<span class="op">/</span>xfs_bmap_util<span class="op">.</span>c</span>
@@ -203,8 +195,7 @@ class="header-section-number">2</span> 内核构造补丁</h1>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        xfs_ilock<span class="op">(</span>ip<span class="op">,</span> XFS_IOLOCK_SHARED<span class="op">);</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">switch</span> <span class="op">(</span>whichfork<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> XFS_ATTR_FORK<span class="op">:</span></span></code></pre></div>
-<h1 data-number="3" id="用户态程序"><span
-class="header-section-number">3</span> 用户态程序</h1>
+<h1 id="用户态程序">用户态程序</h1>
 <p><code>ioctl.c</code>文件:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdlib.h&gt;</span></span>
@@ -257,8 +248,7 @@ class="header-section-number">3</span> 用户态程序</h1>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> EXIT_SUCCESS<span class="op">;</span></span>
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<h1 data-number="4" id="复现命令"><span
-class="header-section-number">4</span> 复现命令</h1>
+<h1 id="复现命令">复现命令</h1>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">apt-get</span> install xfsprogs <span class="at">-y</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">fallocate</span> <span class="at">-l</span> 100M image</span>
@@ -270,8 +260,7 @@ class="header-section-number">4</span> 复现命令</h1>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="ex">./ioctl</span> <span class="kw">&amp;</span> <span class="co"># 这里会deley 3秒</span></span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 1</span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="ex">./setxattr</span></span></code></pre></div>
-<h1 data-number="5" id="代码分析"><span
-class="header-section-number">5</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>         ioctl               <span class="op">|</span>       setxattr</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> <span class="op">----------------------------|---------------------------</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a> xfs_getbmap                 <span class="op">|</span></span>
@@ -288,8 +277,7 @@ class="header-section-number">5</span> 代码分析</h1>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>     ip<span class="op">-&gt;</span>i_forkoff <span class="op">&gt;</span> <span class="dv">0</span>       <span class="op">|</span></span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>   ifp <span class="op">==</span> NULL               <span class="op">|</span></span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>   ifp<span class="op">-&gt;</span>if_format <span class="co">// null-ptr-deref</span></span></code></pre></div>
-<h1 data-number="6" id="vmcore解析"><span
-class="header-section-number">6</span> vmcore解析</h1>
+<h1 id="vmcore解析">vmcore解析</h1>
 <p>构造复现后，顺便导出vmcore解析一下玩玩。</p>
 <p><code>dmesg</code>日志:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   87.104528] BUG: kernel <span class="er">NULL</span> <span class="ex">pointer</span> dereference, address: 000000000000002a</span>

@@ -129,27 +129,20 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述"><span
-class="toc-section-number">1</span> 问题描述</a></li>
-<li><a href="#解析vmcore" id="toc-解析vmcore"><span
-class="toc-section-number">2</span> 解析<code>vmcore</code></a>
+<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
+<li><a href="#解析vmcore"
+id="toc-解析vmcore">解析<code>vmcore</code></a>
 <ul>
-<li><a href="#v2101.ky10.aarch64" id="toc-v2101.ky10.aarch64"><span
-class="toc-section-number">2.1</span>
-<code>4.19.90-24.4.v2101.ky10.aarch64</code></a></li>
-<li><a href="#v2101.ky10.aarch64-1" id="toc-v2101.ky10.aarch64-1"><span
-class="toc-section-number">2.2</span>
-<code>4.19.90-23.45.v2101.ky10.aarch64</code></a></li>
+<li><a href="#v2101.ky10.aarch64"
+id="toc-v2101.ky10.aarch64"><code>4.19.90-24.4.v2101.ky10.aarch64</code></a></li>
+<li><a href="#v2101.ky10.aarch64-1"
+id="toc-v2101.ky10.aarch64-1"><code>4.19.90-23.45.v2101.ky10.aarch64</code></a></li>
 <li><a href="#报warning的函数调用栈"
-id="toc-报warning的函数调用栈"><span
-class="toc-section-number">2.3</span> 报warning的函数调用栈</a></li>
+id="toc-报warning的函数调用栈">报warning的函数调用栈</a></li>
 </ul></li>
-<li><a href="#修复补丁" id="toc-修复补丁"><span
-class="toc-section-number">3</span> 修复补丁</a></li>
-<li><a href="#社区邮件" id="toc-社区邮件"><span
-class="toc-section-number">4</span> 社区邮件</a></li>
-<li><a href="#代码分析" id="toc-代码分析"><span
-class="toc-section-number">5</span> 代码分析</a></li>
+<li><a href="#修复补丁" id="toc-修复补丁">修复补丁</a></li>
+<li><a href="#社区邮件" id="toc-社区邮件">社区邮件</a></li>
+<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
 </ul>
 </nav>
 <p><a
@@ -171,16 +164,13 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 data-number="1" id="问题描述"><span
-class="header-section-number">1</span> 问题描述</h1>
+<h1 id="问题描述">问题描述</h1>
 <p>邮件列表类似问题的讨论: <a
 href="https://lore.kernel.org/all/76C32636621C40EC87811F625761F2AF@alyakaslap/">nfsd:
 radix tree warning in nfs4_put_stid and kernel panic</a></p>
-<h1 data-number="2" id="解析vmcore"><span
-class="header-section-number">2</span> 解析<code>vmcore</code></h1>
-<h2 data-number="2.1" id="v2101.ky10.aarch64"><span
-class="header-section-number">2.1</span>
-<code>4.19.90-24.4.v2101.ky10.aarch64</code></h2>
+<h1 id="解析vmcore">解析<code>vmcore</code></h1>
+<h2
+id="v2101.ky10.aarch64"><code>4.19.90-24.4.v2101.ky10.aarch64</code></h2>
 <p>环境信息:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> sys</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>      <span class="ex">KERNEL:</span> vmlinux</span>
@@ -354,9 +344,8 @@ x0 == ffffff00, [x0] + 24 == private_list
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="ex">func</span> = 0xffffa628c7d2bb28</span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div>
 <p>我们看到，<code>struct rcu_head *head</code>中的值已经被重新初始化了，可能是被<code>INIT_LIST_HEAD()</code>初始化了。</p>
-<h2 data-number="2.2" id="v2101.ky10.aarch64-1"><span
-class="header-section-number">2.2</span>
-<code>4.19.90-23.45.v2101.ky10.aarch64</code></h2>
+<h2
+id="v2101.ky10.aarch64-1"><code>4.19.90-23.45.v2101.ky10.aarch64</code></h2>
 <p>解压提取<code>vmlinux</code>和<code>ko</code>文件:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">rpm2cpio</span> kernel-debuginfo-4.19.90-23.45.v2101.ky10.aarch64.rpm <span class="kw">|</span> <span class="fu">cpio</span> <span class="at">-div</span></span></code></pre></div>
 <p>加载<code>ko</code>文件:</p>
@@ -369,8 +358,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">radix_tree_free_nodes</span> at lib/radix-tree.c:889 <span class="er">(</span><span class="ex">discriminator</span> 1<span class="kw">)</span></span></code></pre></div>
 <p><code>WARNING</code>也是发生在<code>radix_tree_free_nodes</code>函数的<code>WARN_ON_ONCE(!list_empty(&amp;old-&gt;private_list))</code>。</p>
 <p><code>WARNING</code>发生在时刻<code>34052.859997</code>，<code>Unable to handle kernel read from unreadable memory</code>发生在时刻<code>34052.941212</code>，两个时间点是一前一后紧挨着。</p>
-<h2 data-number="2.3" id="报warning的函数调用栈"><span
-class="header-section-number">2.3</span> 报warning的函数调用栈</h2>
+<h2 id="报warning的函数调用栈">报warning的函数调用栈</h2>
 <p>整理几次panic前报warning的调用栈。</p>
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2023-05-18-09:46:52</span></span>
@@ -423,12 +411,10 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#
 <span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a><span class="co"># 20240714-145204，无warning栈，只有rcu panic栈</span></span>
 <span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a><span class="ex">Unable</span> to handle kernel read from unreadable memory at virtual address ffff8003a51c1930</span></code></pre></div>
-<h1 data-number="3" id="修复补丁"><span
-class="header-section-number">3</span> 修复补丁</h1>
+<h1 id="修复补丁">修复补丁</h1>
 <p>修复补丁为: <a
 href="https://chenxiaosong.com/course/nfs/patch/nfsd-Fix-races-between-nfsd4_cb_release-and-nfsd4_sh.html"><code>2bbfed98a4d8 nfsd: Fix races between nfsd4_cb_release() and nfsd4_shutdown_callback()</code></a>。</p>
-<h1 data-number="4" id="社区邮件"><span
-class="header-section-number">4</span> 社区邮件</h1>
+<h1 id="社区邮件">社区邮件</h1>
 <p>邮件列表类似问题的讨论: <a
 href="https://lore.kernel.org/all/76C32636621C40EC87811F625761F2AF@alyakaslap/">nfsd:
 radix tree warning in nfs4_put_stid and kernel panic</a></p>
@@ -439,8 +425,7 @@ href="https://chenxiaosong.com/course/nfs/patch/nfsd-Fix-races-between-nfsd4_cb_
 href="https://chenxiaosong.com/course/nfs/patch/nfsd-Don-t-release-the-callback-slot-unless-it-was-a.html"><code>e6abc8caa6de nfsd: Don't release the callback slot unless it was actually held</code></a>是<code>v5.1-rc7</code>提出来的，已经合入了。</p>
 <p><a
 href="https://chenxiaosong.com/course/nfs/patch/nfsd4-use-reference-count-to-free-client.html"><code>59f8e91b75ec nfsd4: use reference count to free client</code></a>是规避补丁，能够极大降低复现概率，是在<code>tags/v5.3-rc1</code>引入的，所以社区邮件讨论的<code>d1abaeb3be7b (tag: v5.3-rc5) Linux 5.3-rc5</code>内核不复现就能解释了。</p>
-<h1 data-number="5" id="代码分析"><span
-class="header-section-number">5</span> 代码分析</h1>
+<h1 id="代码分析">代码分析</h1>
 <p><code>struct radix_tree_node</code>的<code>private_list</code>没有被nfs相关的代码使用，所以执行到<code>delete_node()</code>时<code>node-&gt;private_list</code>链表正常情况下肯定为空，但出问题时这里的链表却不为空，应该是有其他进程并发操作<code>node-&gt;private_list</code>。</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>nfsd4_run_cb_work</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>clnt<span class="op">)</span> <span class="op">{</span> <span class="co">// 回调通道中断，或客户端被终止；放弃。</span></span>
