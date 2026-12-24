@@ -129,21 +129,28 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#方案总体思路" id="toc-方案总体思路">方案总体思路</a></li>
-<li><a href="#sudo不需要密码"
-id="toc-sudo不需要密码"><code>sudo</code>不需要密码</a></li>
-<li><a href="#gio替换成sudo-mount"
-id="toc-gio替换成sudo-mount"><code>gio</code>替换成<code>sudo mount</code></a></li>
+<li><a href="#方案总体思路" id="toc-方案总体思路"><span
+class="toc-section-number">1</span> 方案总体思路</a></li>
+<li><a href="#sudo不需要密码" id="toc-sudo不需要密码"><span
+class="toc-section-number">2</span> <code>sudo</code>不需要密码</a></li>
+<li><a href="#gio替换成sudo-mount" id="toc-gio替换成sudo-mount"><span
+class="toc-section-number">3</span>
+<code>gio</code>替换成<code>sudo mount</code></a></li>
 <li><a href="#umount替换成sudo-umount"
-id="toc-umount替换成sudo-umount"><code>umount</code>替换成<code>sudo umount</code></a></li>
+id="toc-umount替换成sudo-umount"><span
+class="toc-section-number">4</span>
+<code>umount</code>替换成<code>sudo umount</code></a></li>
 </ul>
 </nav>
-<h1 id="方案总体思路">方案总体思路</h1>
+<h1 data-number="1" id="方案总体思路"><span
+class="header-section-number">1</span> 方案总体思路</h1>
 <p><code>gio mount -d /dev/sdx /media/${HOME}/xxx</code>命令执行时间长，<code>sudo mount /dev/sdx /media/${HOME}/xxx</code>命令执行时间短，临时的解决办法是把<code>gio</code>替换成<code>mount</code>，但<code>mount</code>需要<code>root</code>权限，可以让<code>sudo</code>组的用户不需要输入密码。</p>
-<h1 id="sudo不需要密码"><code>sudo</code>不需要密码</h1>
+<h1 data-number="2" id="sudo不需要密码"><span
+class="header-section-number">2</span> <code>sudo</code>不需要密码</h1>
 <p><code>/etc/sudoers</code>中将<code>%sudo  ALL=(ALL:ALL) ALL</code>修改成<code>%sudo ALL=(ALL:ALL) NOPASSWD: ALL</code>，使<code>sudo</code>组的用户执行<code>sudo</code>命令时不需要密码。</p>
-<h1
-id="gio替换成sudo-mount"><code>gio</code>替换成<code>sudo mount</code></h1>
+<h1 data-number="3" id="gio替换成sudo-mount"><span
+class="header-section-number">3</span>
+<code>gio</code>替换成<code>sudo mount</code></h1>
 <p>重命名原始的<code>gio</code>文件:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv /usr/bin/gio /usr/bin/gio-origin</span></code></pre></div>
 <p>新建<code>/usr/bin/gio</code>脚本:</p>
@@ -161,8 +168,9 @@ id="gio替换成sudo-mount"><code>gio</code>替换成<code>sudo mount</code></h1
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
 <p>让<code>/usr/bin/gio</code>脚本可执行:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chmod 777 /usr/bin/gio</span></code></pre></div>
-<h1
-id="umount替换成sudo-umount"><code>umount</code>替换成<code>sudo umount</code></h1>
+<h1 data-number="4" id="umount替换成sudo-umount"><span
+class="header-section-number">4</span>
+<code>umount</code>替换成<code>sudo umount</code></h1>
 <p>重命名原始的<code>umount</code>文件:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv /usr/bin/umount /usr/bin/umount-origin</span></code></pre></div>
 <p>新建<code>/usr/bin/umount</code>脚本:</p>

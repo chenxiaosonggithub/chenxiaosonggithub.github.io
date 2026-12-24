@@ -129,10 +129,14 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#调试" id="toc-调试">调试</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
-<li><a href="#脚本" id="toc-脚本">脚本</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#调试" id="toc-调试"><span
+class="toc-section-number">2</span> 调试</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">3</span> 代码分析</a></li>
+<li><a href="#脚本" id="toc-脚本"><span
+class="toc-section-number">4</span> 脚本</a></li>
 </ul>
 </nav>
 <p><a
@@ -154,7 +158,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>需要统计4.19内核上同步写操作各个阶段所花的时间，nfsv3挂载选项:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="ex">rw,relatime,sync,vers=3,rsize=262144,wsize=262144,namlen=255,acregmin=0,acregmax=0,acdirmin=0,acdirmax=0,hard,noac,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=xx.xx.xx.xx,mountvers=3,mountport=2050,mountproto=tcp,local_lock=none,addr=xx.xx.xx.xx</span><span class="kw">)</span></span></code></pre></div>
 <p>通过<code>man nfs</code>查看<code>sync</code>挂载选项的解释:</p>
@@ -173,7 +178,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 如果在挂载点上指定了 sync 选项，则对该挂载点上的文件进行任何写操作的系统调用都会在返回用户空间之前，将数据刷新到服务器。这能在多个客户端之间提供更强的一致性保障，但会显著降低性能。
 
 应用程序也可使用 O_SYNC 打开标志，在不使用 sync 挂载选项的情况下，对单个文件的写操作强制立即发送到服务器。</code></pre>
-<h1 id="调试">调试</h1>
+<h1 data-number="2" id="调试"><span
+class="header-section-number">2</span> 调试</h1>
 <p>打开日志开头:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0xFFFF <span class="op">&gt;</span> /proc/sys/sunrpc/nfs_debug <span class="co"># NFSDBG_ALL</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0x7fff <span class="op">&gt;</span> /proc/sys/sunrpc/rpc_debug <span class="co"># RPCDBG_ALL</span></span></code></pre></div>
@@ -190,7 +196,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 2654.685691] RPC:    45 <span class="er">call_status</span> <span class="kw">(</span><span class="ex">status</span> 136<span class="kw">)</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 2654.685693] RPC:    45 <span class="er">call_decode</span> <span class="kw">(</span><span class="ex">status</span> 136<span class="kw">)</span></span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> 2654.695916] RPC:    45 <span class="er">call_decode</span> <span class="ex">result</span> 13</span></code></pre></div>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="3" id="代码分析"><span
+class="header-section-number">3</span> 代码分析</h1>
 <div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>write</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  ksys_write</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    vfs_write</span>
@@ -230,7 +237,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>call_transmit <span class="op">-&gt;</span> call_decode <span class="op">:</span> <span class="dv">104</span><span class="er">ms</span></span>
 <span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>nfs_file_write <span class="op">-&gt;</span> rpc_execute <span class="op">:</span> <span class="dv">100</span><span class="er">ms</span></span></code></pre></div>
-<h1 id="脚本">脚本</h1>
+<h1 data-number="4" id="脚本"><span
+class="header-section-number">4</span> 脚本</h1>
 <p>bpftrace的使用请查看<a
 href="https://chenxiaosong.com/course/kernel/bpf.html#bpftrace">《BPF》</a>。</p>
 <p>跟踪以下函数:</p>

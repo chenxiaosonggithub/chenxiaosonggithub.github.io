@@ -65,38 +65,42 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#kdevops-nfs-支持" id="toc-kdevops-nfs-支持">kdevops NFS
-支持</a></li>
-<li><a href="#kdevops-nfsd-设置" id="toc-kdevops-nfsd-设置">kdevops NFSD
-设置</a>
+<li><a href="#kdevops-nfs-支持" id="toc-kdevops-nfs-支持"><span
+class="toc-section-number">1</span> kdevops NFS 支持</a></li>
+<li><a href="#kdevops-nfsd-设置" id="toc-kdevops-nfsd-设置"><span
+class="toc-section-number">2</span> kdevops NFSD 设置</a>
 <ul>
-<li><a href="#通过-rdma-使用-nfs" id="toc-通过-rdma-使用-nfs">通过 RDMA
-使用 NFS</a></li>
+<li><a href="#通过-rdma-使用-nfs" id="toc-通过-rdma-使用-nfs"><span
+class="toc-section-number">2.1</span> 通过 RDMA 使用 NFS</a></li>
 </ul></li>
 <li><a href="#使用-pynfs-测试-kdevops-nfs"
-id="toc-使用-pynfs-测试-kdevops-nfs">使用 pynfs 测试 kdevops
-NFS</a></li>
+id="toc-使用-pynfs-测试-kdevops-nfs"><span
+class="toc-section-number">3</span> 使用 pynfs 测试 kdevops NFS</a></li>
 <li><a href="#使用-fstests-套件测试-kdevops-nfs"
-id="toc-使用-fstests-套件测试-kdevops-nfs">使用 fstests 套件测试 kdevops
+id="toc-使用-fstests-套件测试-kdevops-nfs"><span
+class="toc-section-number">4</span> 使用 fstests 套件测试 kdevops
 NFS</a></li>
 <li><a href="#使用-git-回归测试套件测试-kdevops-nfs"
-id="toc-使用-git-回归测试套件测试-kdevops-nfs">使用 git 回归测试套件测试
-kdevops NFS</a></li>
+id="toc-使用-git-回归测试套件测试-kdevops-nfs"><span
+class="toc-section-number">5</span> 使用 git 回归测试套件测试 kdevops
+NFS</a></li>
 <li><a href="#使用-nfstest-套件测试-kdevops-nfs"
-id="toc-使用-nfstest-套件测试-kdevops-nfs">使用 nfstest 套件测试 kdevops
+id="toc-使用-nfstest-套件测试-kdevops-nfs"><span
+class="toc-section-number">6</span> 使用 nfstest 套件测试 kdevops
 NFS</a></li>
 <li><a href="#使用-ltp-套件测试-kdevops-nfs"
-id="toc-使用-ltp-套件测试-kdevops-nfs">使用 ltp 套件测试 kdevops
+id="toc-使用-ltp-套件测试-kdevops-nfs"><span
+class="toc-section-number">7</span> 使用 ltp 套件测试 kdevops
 NFS</a></li>
-<li><a href="#nfs-的特殊测试模式" id="toc-nfs-的特殊测试模式">NFS
-的特殊测试模式</a>
+<li><a href="#nfs-的特殊测试模式" id="toc-nfs-的特殊测试模式"><span
+class="toc-section-number">8</span> NFS 的特殊测试模式</a>
 <ul>
-<li><a href="#带-tls-的-nfs" id="toc-带-tls-的-nfs">带 TLS 的
-NFS</a></li>
-<li><a href="#带-kerberos-的-nfs" id="toc-带-kerberos-的-nfs">带
-Kerberos 的 NFS</a></li>
-<li><a href="#带块布局的-pnfs" id="toc-带块布局的-pnfs">带块布局的
-pNFS</a></li>
+<li><a href="#带-tls-的-nfs" id="toc-带-tls-的-nfs"><span
+class="toc-section-number">8.1</span> 带 TLS 的 NFS</a></li>
+<li><a href="#带-kerberos-的-nfs" id="toc-带-kerberos-的-nfs"><span
+class="toc-section-number">8.2</span> 带 Kerberos 的 NFS</a></li>
+<li><a href="#带块布局的-pnfs" id="toc-带块布局的-pnfs"><span
+class="toc-section-number">8.3</span> 带块布局的 pNFS</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -104,10 +108,12 @@ pNFS</a></li>
 href="https://github.com/linux-kdevops/kdevops/blob/main/docs/nfs.md">linux-kdevops/kdevops
 的
 <code>docs/nfs.md</code></a>，翻译时文件的最新提交是<code>9f42f09ae473e6ebb81c9094ac924ddc27c9e38e docs: Fill out docs/nfs.md</code>，大部分借助于ChatGPT。仅作为我个人的参考，如果你想查阅，建议看英文文档，因为我不确定我记录的中文翻译是否完整和正确。</p>
-<h1 id="kdevops-nfs-支持">kdevops NFS 支持</h1>
+<h1 data-number="1" id="kdevops-nfs-支持"><span
+class="header-section-number">1</span> kdevops NFS 支持</h1>
 <p>kdevops 支持测试 NFS。它可以与 kdevops 配置的 NFS 服务器或与 kdevops
 设置远程的 NFS 服务器一起工作。</p>
-<h1 id="kdevops-nfsd-设置">kdevops NFSD 设置</h1>
+<h1 data-number="2" id="kdevops-nfsd-设置"><span
+class="header-section-number">2</span> kdevops NFSD 设置</h1>
 <p>要启用本地 NFS 服务器，请转到“Bring up goals”菜单，并选择“Set up the
 kernel nfs server”（如果尚未启用）。 这将使“Configure the kernel NFS
 server”菜单可见。</p>
@@ -119,11 +125,13 @@ NFS 服务器本身。</p>
 服务器与运行文件系统测试的其他目标节点基本相同。例如，“Target
 workflows”菜单下提供的 Linux 内核选项也会影响安装在 NFS
 服务器上的内核。</p>
-<h2 id="通过-rdma-使用-nfs">通过 RDMA 使用 NFS</h2>
+<h2 data-number="2.1" id="通过-rdma-使用-nfs"><span
+class="header-section-number">2.1</span> 通过 RDMA 使用 NFS</h2>
 <p>在“Bring up goals”菜单中，您可以在所有目标节点和本地 NFS
 服务器（如果已配置）上启用使用软件模拟的 iWARP 或软件模拟的 RoCE。
 请参阅“Configure an RDMA device”子菜单。</p>
-<h1 id="使用-pynfs-测试-kdevops-nfs">使用 pynfs 测试 kdevops NFS</h1>
+<h1 data-number="3" id="使用-pynfs-测试-kdevops-nfs"><span
+class="header-section-number">3</span> 使用 pynfs 测试 kdevops NFS</h1>
 <p>首先，配置您的 NFS 服务器（可以是上述的本地 NFS 服务器；也可以是
 kdevops 测试网络可访问的远程 NFS 服务器）。</p>
 <p>要使用 pynfs 测试套件测试内核的 NFS 服务器，请在配置 kdevops
@@ -136,7 +144,8 @@ kdevops 测试网络可访问的远程 NFS 服务器）。</p>
 <li><code>make pynfs</code></li>
 <li><code>make pynfs-baseline</code></li>
 </ul>
-<h1 id="使用-fstests-套件测试-kdevops-nfs">使用 fstests 套件测试 kdevops
+<h1 data-number="4" id="使用-fstests-套件测试-kdevops-nfs"><span
+class="header-section-number">4</span> 使用 fstests 套件测试 kdevops
 NFS</h1>
 <p>首先，配置您的 NFS 服务器（可以是上述的本地 NFS 服务器；也可以是
 kdevops 测试网络可访问的远程 NFS 服务器）。</p>
@@ -152,8 +161,9 @@ to test nfs”子菜单可让您选择要测试的 NFS 版本。每个 NFS
 <li><code>make fstests</code></li>
 <li><code>make fstests-baseline</code></li>
 </ul>
-<h1 id="使用-git-回归测试套件测试-kdevops-nfs">使用 git 回归测试套件测试
-kdevops NFS</h1>
+<h1 data-number="5" id="使用-git-回归测试套件测试-kdevops-nfs"><span
+class="header-section-number">5</span> 使用 git 回归测试套件测试 kdevops
+NFS</h1>
 <p>首先，配置您的 NFS 服务器（可以是上述的本地 NFS 服务器；也可以是
 kdevops 测试网络可访问的远程 NFS 服务器）。</p>
 <p>要使用 NFS 运行 git 回归测试套件，请在“Target workflows”菜单下启用
@@ -169,7 +179,8 @@ to test nfs”子菜单可让您选择要测试的 NFS 版本。每个 NFS
 <li><code>make gitr</code></li>
 <li><code>make gitr-baseline</code></li>
 </ul>
-<h1 id="使用-nfstest-套件测试-kdevops-nfs">使用 nfstest 套件测试 kdevops
+<h1 data-number="6" id="使用-nfstest-套件测试-kdevops-nfs"><span
+class="header-section-number">6</span> 使用 nfstest 套件测试 kdevops
 NFS</h1>
 <p>nfstest 套件仅适用于 NFS 文件系统。</p>
 <p>您必须首先配置 NFS 服务器，如上所述。</p>
@@ -183,7 +194,8 @@ NFS</h1>
 <li><code>make nfstest</code></li>
 <li><code>make nfstest-baseline</code></li>
 </ul>
-<h1 id="使用-ltp-套件测试-kdevops-nfs">使用 ltp 套件测试 kdevops
+<h1 data-number="7" id="使用-ltp-套件测试-kdevops-nfs"><span
+class="header-section-number">7</span> 使用 ltp 套件测试 kdevops
 NFS</h1>
 <p>运行 NFS 测试组时，ltp 套件使用回环 NFS。因此，它不需要单独的 NFS
 服务器。</p>
@@ -197,8 +209,10 @@ NFS</h1>
 <li><code>make ltp</code></li>
 <li><code>make ltp-baseline</code></li>
 </ul>
-<h1 id="nfs-的特殊测试模式">NFS 的特殊测试模式</h1>
-<h2 id="带-tls-的-nfs">带 TLS 的 NFS</h2>
+<h1 data-number="8" id="nfs-的特殊测试模式"><span
+class="header-section-number">8</span> NFS 的特殊测试模式</h1>
+<h2 data-number="8.1" id="带-tls-的-nfs"><span
+class="header-section-number">8.1</span> 带 TLS 的 NFS</h2>
 <p>配置 kdevops
 时，您可以选择配置一个证书颁发机构（CA），该机构可以为目标节点和 NFS
 服务器创建 x.509 证书。CA 运行在控制节点上，证书在通过 libvirt
@@ -207,7 +221,8 @@ NFS</h1>
 hosts with self-signed CA”选项。</p>
 <p>一些工作流程允许您调整挂载选项，以便在 NFS 客户端和服务器之间创建 TLS
 会话。检查工作流程菜单，查看这些选项是如何设置的。</p>
-<h2 id="带-kerberos-的-nfs">带 Kerberos 的 NFS</h2>
+<h2 data-number="8.2" id="带-kerberos-的-nfs"><span
+class="header-section-number">8.2</span> 带 Kerberos 的 NFS</h2>
 <p>配置 kdevops 时，您可以选择配置一个 Kerberos
 数据中心（KDC）。然后为每个目标节点自动创建并分发一个 keytab，在通过
 libvirt 配置每个目标节点时分发给它们。</p>
@@ -215,7 +230,8 @@ libvirt 配置每个目标节点时分发给它们。</p>
 KRB5”选项。</p>
 <p>一些工作流程允许您调整挂载选项，以便在 NFS 客户端和服务器之间启用
 Kerberos 的使用。检查工作流程菜单，查看这些选项是如何设置的。</p>
-<h2 id="带块布局的-pnfs">带块布局的 pNFS</h2>
+<h2 data-number="8.3" id="带块布局的-pnfs"><span
+class="header-section-number">8.3</span> 带块布局的 pNFS</h2>
 <p>带块布局的 pNFS 需要对本地 NFS 服务器进行特殊设置，并在每个 NFS
 客户端上安装 iSCSI 发起程序。</p>
 <p>首先，本地 NFS 服务器仅在使用 XFS 文件系统时支持带块布局的

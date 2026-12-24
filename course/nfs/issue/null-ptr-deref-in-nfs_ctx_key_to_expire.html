@@ -129,11 +129,14 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题现象" id="toc-问题现象">问题现象</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
-<li><a href="#构造复现" id="toc-构造复现">构造复现</a></li>
-<li><a href="#rcu相关函数注释翻译"
-id="toc-rcu相关函数注释翻译">rcu相关函数注释翻译</a></li>
+<li><a href="#问题现象" id="toc-问题现象"><span
+class="toc-section-number">1</span> 问题现象</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">2</span> 代码分析</a></li>
+<li><a href="#构造复现" id="toc-构造复现"><span
+class="toc-section-number">3</span> 构造复现</a></li>
+<li><a href="#rcu相关函数注释翻译" id="toc-rcu相关函数注释翻译"><span
+class="toc-section-number">4</span> rcu相关函数注释翻译</a></li>
 </ul>
 </nav>
 <p><a
@@ -155,13 +158,15 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题现象">问题现象</h1>
+<h1 data-number="1" id="问题现象"><span
+class="header-section-number">1</span> 问题现象</h1>
 <p>这个问题是以前华为同事在<a
 href="https://gitee.com/openeuler/kernel/tree/OLK-5.10/">openeuler的OLK-5.10分支</a>上遇到的（现在我在麒麟软件），详情请看类似的<a
 href="https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1968096"><code>[UBUNTU 20.04] Null Pointer issue in nfs code running Ubuntu on IBM Z</code></a>，这个网页上提到修复补丁<code>ca05cbae2a04 NFS: Fix up nfs_ctx_key_to_expire()</code>。</p>
 <p><a
 href="https://lore.kernel.org/all/1563453840-19778-1-git-send-email-liuzhengyuan@kylinos.cn/">内存屏障相关的补丁可以参考<code>c0e48f9dea91 io_uring: add a memory barrier before atomic_read</code></a></p>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="2" id="代码分析"><span
+class="header-section-number">2</span> 代码分析</h1>
 <p>华为的vmcore拿不出来，根据华为同事的解析结果，空指针解引用发生在<code>unx_match()</code>中的<code>if (!uid_eq(cred-&gt;cr_cred-&gt;fsuid, acred-&gt;cred-&gt;fsuid)</code>，<code>cred-&gt;cr_cred</code>的值为<code>NULL</code>。</p>
 <p>合入<code>ca05cbae2a04 NFS: Fix up nfs_ctx_key_to_expire()</code>补丁前:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// pwrite64系统调用</span></span>
@@ -201,7 +206,8 @@ href="https://lore.kernel.org/all/1563453840-19778-1-git-send-email-liuzhengyuan
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>            <span class="co">// 两个进程同时lookup_cred成功，都对ll_cred进行了赋值，</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>            <span class="co">// 先赋值的cred没执行put_rpccred()，造成了引用计数泄露</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>            ctx<span class="op">-&gt;</span>ll_cred <span class="op">=</span> cred</span></code></pre></div>
-<h1 id="构造复现">构造复现</h1>
+<h1 data-number="3" id="构造复现"><span
+class="header-section-number">3</span> 构造复现</h1>
 <p>我们构造一下两个进程并发执行到<code>nfs_ctx_key_to_expire()</code>的情况，内核修改以下内容:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">---</span> a/fs/nfs/write.c</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">+++</span> b/fs/nfs/write.c</span>
@@ -263,7 +269,8 @@ href="https://lore.kernel.org/all/1563453840-19778-1-git-send-email-liuzhengyuan
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./test</span></span></code></pre></div>
 <p>现在构造出了两个进程同时执行到<code>nfs_ctx_key_to_expire()</code>的情况，引用计数泄露的情况只要同时<code>lookup_cred()</code>成功，然后都执行<code>ctx-&gt;ll_cred = cred</code>就会发生。后续再尝试。</p>
 <p>至于空指针解引用的情况不好构造，因为涉及到乱序执行、内存屏障等，后面有时间再慢慢尝试构造。</p>
-<h1 id="rcu相关函数注释翻译">rcu相关函数注释翻译</h1>
+<h1 data-number="4" id="rcu相关函数注释翻译"><span
+class="header-section-number">4</span> rcu相关函数注释翻译</h1>
 <p>趁此机会，顺便翻译一下rcu相关函数的注释，学习一下，请查看<a
 href="https://chenxiaosong.com/course/kernel/sync.html">《内核同步》</a>。</p>
 <script type="module">

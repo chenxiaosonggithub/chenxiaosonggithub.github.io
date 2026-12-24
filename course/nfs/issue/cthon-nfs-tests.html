@@ -129,12 +129,16 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#环境" id="toc-环境">环境</a></li>
-<li><a href="#测试" id="toc-测试">测试</a></li>
+<li><a href="#环境" id="toc-环境"><span
+class="toc-section-number">1</span> 环境</a></li>
+<li><a href="#测试" id="toc-测试"><span
+class="toc-section-number">2</span> 测试</a></li>
 <li><a href="#general-nroff测试失败原因分析"
-id="toc-general-nroff测试失败原因分析">general
+id="toc-general-nroff测试失败原因分析"><span
+class="toc-section-number">3</span> general
 Nroff测试失败原因分析</a></li>
-<li><a href="#修改方案" id="toc-修改方案">修改方案</a></li>
+<li><a href="#修改方案" id="toc-修改方案"><span
+class="toc-section-number">4</span> 修改方案</a></li>
 </ul>
 </nav>
 <p><a
@@ -156,7 +160,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="环境">环境</h1>
+<h1 data-number="1" id="环境"><span
+class="header-section-number">1</span> 环境</h1>
 <p>下载<a
 href="https://github.com/dkruchinin/cthon-nfs-tests">dkruchinin/cthon-nfs-tests</a>代码，编辑文件<code>tests.init</code>，只需以下几个变量，其他都可以删除:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">CC</span><span class="op">=</span>cc</span>
@@ -168,7 +173,8 @@ href="https://github.com/dkruchinin/cthon-nfs-tests">dkruchinin/cthon-nfs-tests<
 <p>更多的内容请查看<a
 href="https://chenxiaosong.com/src/translation/nfs/cthon-nfs-tests-readme.html">Connectathon
 NFS tests README中文翻译</a>。</p>
-<h1 id="测试">测试</h1>
+<h1 data-number="2" id="测试"><span
+class="header-section-number">2</span> 测试</h1>
 <p>挂载:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> vers=4.2 <span class="va">${server_ip}</span>:/s_test /mnt</span></code></pre></div>
 <p>basic, special, lock测试都测试成功:</p>
@@ -178,7 +184,8 @@ NFS tests README中文翻译</a>。</p>
 <p>general测试失败:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./runtests</span> <span class="at">-g</span> <span class="at">-f</span> /mnt/test</span></code></pre></div>
 <p>把<code>general/runtests.wrk</code>文件的<code>./stat nroff.time</code>一行用<code>#</code>注释掉，其他用例测试通过。</p>
-<h1 id="general-nroff测试失败原因分析">general
+<h1 data-number="3" id="general-nroff测试失败原因分析"><span
+class="header-section-number">3</span> general
 Nroff测试失败原因分析</h1>
 <p>接下来我们看看general Nroff测试为什么失败。</p>
 <p>general测试包含几种: Small Compile， Tbl， Nroff，Large Compile，Four
@@ -226,7 +233,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tbl:nroff.in:47:</span> excess data entry <span class="st">&#39;_&#39;</span> discarded</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">tbl:nroff.in:51:</span> excess data entry <span class="st">&#39;_&#39;</span> discarded</span></code></pre></div>
-<h1 id="修改方案">修改方案</h1>
+<h1 data-number="4" id="修改方案"><span
+class="header-section-number">4</span> 修改方案</h1>
 <p>因此，要想让Nroff测试通过，只需要把<code>nroff.time</code>文件的警告过滤掉就可以:</p>
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">warning:</span> file <span class="st">&#39;nroff.in&#39;</span>, around line 52:                                      </span>

@@ -129,31 +129,44 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#df命令" id="toc-df命令"><code>df</code>命令</a></li>
-<li><a href="#网络超时" id="toc-网络超时">网络超时</a></li>
-<li><a href="#delegation" id="toc-delegation">delegation</a></li>
+<li><a href="#df命令" id="toc-df命令"><span
+class="toc-section-number">1</span> <code>df</code>命令</a></li>
+<li><a href="#网络超时" id="toc-网络超时"><span
+class="toc-section-number">2</span> 网络超时</a></li>
+<li><a href="#delegation" id="toc-delegation"><span
+class="toc-section-number">3</span> delegation</a></li>
 <li><a href="#procedures和operations"
-id="toc-procedures和operations">Procedures和Operations</a>
+id="toc-procedures和operations"><span
+class="toc-section-number">4</span> Procedures和Operations</a>
 <ul>
-<li><a href="#nfsv2-procedures" id="toc-nfsv2-procedures">NFSv2
-Procedures</a></li>
-<li><a href="#nfsv3-procedures" id="toc-nfsv3-procedures">NFSv3
-Procedures</a></li>
+<li><a href="#nfsv2-procedures" id="toc-nfsv2-procedures"><span
+class="toc-section-number">4.1</span> NFSv2 Procedures</a></li>
+<li><a href="#nfsv3-procedures" id="toc-nfsv3-procedures"><span
+class="toc-section-number">4.2</span> NFSv3 Procedures</a></li>
 <li><a href="#nfsv4-procedures和operations"
-id="toc-nfsv4-procedures和operations">NFSv4
+id="toc-nfsv4-procedures和operations"><span
+class="toc-section-number">4.3</span> NFSv4
 Procedures和Operations</a></li>
-<li><a href="#反向通道operations"
-id="toc-反向通道operations">反向通道Operations</a></li>
+<li><a href="#反向通道operations" id="toc-反向通道operations"><span
+class="toc-section-number">4.4</span> 反向通道Operations</a></li>
 </ul></li>
-<li><a href="#exportfs" id="toc-exportfs">exportfs</a></li>
-<li><a href="#文件句柄" id="toc-文件句柄">文件句柄</a></li>
-<li><a href="#idmap" id="toc-idmap">idmap</a></li>
-<li><a href="#函数流程" id="toc-函数流程">函数流程</a>
+<li><a href="#exportfs" id="toc-exportfs"><span
+class="toc-section-number">5</span> exportfs</a></li>
+<li><a href="#文件句柄" id="toc-文件句柄"><span
+class="toc-section-number">6</span> 文件句柄</a></li>
+<li><a href="#idmap" id="toc-idmap"><span
+class="toc-section-number">7</span> idmap</a></li>
+<li><a href="#函数流程" id="toc-函数流程"><span
+class="toc-section-number">8</span> 函数流程</a>
 <ul>
-<li><a href="#rpc" id="toc-rpc">rpc</a></li>
-<li><a href="#mount" id="toc-mount">mount</a></li>
-<li><a href="#umount" id="toc-umount">umount</a></li>
-<li><a href="#read" id="toc-read">read</a></li>
+<li><a href="#rpc" id="toc-rpc"><span
+class="toc-section-number">8.1</span> rpc</a></li>
+<li><a href="#mount" id="toc-mount"><span
+class="toc-section-number">8.2</span> mount</a></li>
+<li><a href="#umount" id="toc-umount"><span
+class="toc-section-number">8.3</span> umount</a></li>
+<li><a href="#read" id="toc-read"><span
+class="toc-section-number">8.4</span> read</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -177,7 +190,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
   });
 </script>
 <p>正在更新的内容都放到这篇文章中，等到有些知识点达到一定量时，会把这些知识点整理成专门的一章。</p>
-<h1 id="df命令"><code>df</code>命令</h1>
+<h1 data-number="1" id="df命令"><span
+class="header-section-number">1</span> <code>df</code>命令</h1>
 <p>client会发送两个<code>GETATTR</code>请求，第一个<code>GETATTR</code>请求以下内容:</p>
 <ul>
 <li><code>Attr mask[0]: 0x0010011a (Type, Change, Size, FSID, FileId)</code></li>
@@ -189,13 +203,15 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <li><code>Attr mask[1]: 0x00001c00 (Space_Avail, Space_Free, Space_Total)</code></li>
 </ul>
 <p>执行<code>df</code>命令后，再执行<code>echo 3 &gt; /proc/sys/vm/drop_caches</code>后立刻执行<code>df</code>命令，不会执行到<code>__nfs_revalidate_inode()</code>。</p>
-<h1 id="网络超时">网络超时</h1>
+<h1 data-number="2" id="网络超时"><span
+class="header-section-number">2</span> 网络超时</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> stop nfs-server</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stat</span> /mnt/file</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">[100196.619028]</span> nfs: server localhost not responding, still trying</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">[100216.521372]</span> nfs: server localhost not responding, timed out</span></code></pre></div>
-<h1 id="delegation">delegation</h1>
+<h1 data-number="3" id="delegation"><span
+class="header-section-number">3</span> delegation</h1>
 <p><code>echo something &gt; /mnt/file; echo 3 &gt; /proc/sys/vm/drop_caches; cat &gt; /mnt/file</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>nfsd4_open</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  nfsd4_process_open2</span>
@@ -210,26 +226,34 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    destroy_unhashed_deleg</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>      nfs4_put_stid</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  nfs4_put_stid</span></code></pre></div>
-<h1 id="procedures和operations">Procedures和Operations</h1>
-<h2 id="nfsv2-procedures">NFSv2 Procedures</h2>
+<h1 data-number="4" id="procedures和operations"><span
+class="header-section-number">4</span> Procedures和Operations</h1>
+<h2 data-number="4.1" id="nfsv2-procedures"><span
+class="header-section-number">4.1</span> NFSv2 Procedures</h2>
 <p>NFSv2的Procedures定义在<code>include/uapi/linux/nfs2.h</code>中的<code>NFSPROC_NULL ~ NFSPROC_STATFS</code>，编码解码函数定义在<code>nfs_procedures</code>和<code>nfsd_procedures2</code>。</p>
-<h2 id="nfsv3-procedures">NFSv3 Procedures</h2>
+<h2 data-number="4.2" id="nfsv3-procedures"><span
+class="header-section-number">4.2</span> NFSv3 Procedures</h2>
 <p>NFSv3的Procedures定义在<code>include/uapi/linux/nfs3.h</code>中的<code>NFS3PROC_NULL ~ NFS3PROC_COMMIT</code>，编码解码函数定义在<code>nfs3_procedures</code>和<code>nfsd_procedures3</code>。</p>
-<h2 id="nfsv4-procedures和operations">NFSv4 Procedures和Operations</h2>
+<h2 data-number="4.3" id="nfsv4-procedures和operations"><span
+class="header-section-number">4.3</span> NFSv4
+Procedures和Operations</h2>
 <p>NFSv4的Procedures定义在<code>include/linux/nfs4.h</code>中的<code>NFSPROC4_NULL</code>和<code>NFSPROC4_COMPOUND</code>，server编码解码函数定义在<code>nfsd_procedures4</code>。</p>
 <p>NFSv4
 server详细的Operations定义在<code>include/linux/nfs4.h</code>中的<code>enum nfs_opnum4</code>，处理函数定义在<code>nfsd4_ops</code>，编码解码函数定义在<code>nfsd4_enc_ops</code>和<code>nfsd4_dec_ops</code>。</p>
 <p>NFSv4
 client详细的Operations定义在<code>include/linux/nfs4.h</code>中的<code>NFSPROC4_CLNT_NULL ~ NFSPROC4_CLNT_READ_PLUS</code>，编码解码函数定义在<code>nfs4_procedures</code>。</p>
-<h2 id="反向通道operations">反向通道Operations</h2>
+<h2 data-number="4.4" id="反向通道operations"><span
+class="header-section-number">4.4</span> 反向通道Operations</h2>
 <p>NFSv4反向通道的Operations定义在<code>include/linux/nfs4.h</code>中的<code>enum nfs_cb_opnum4</code>(老版本内核还重复定义在<code>fs/nfs/callback.h</code>中的<code>enum nfs4_callback_opnum</code>，我已经提补丁移到公共头文件:
 <a
 href="https://lore.kernel.org/all/tencent_03EDD0CAFBF93A9667CFCA1B68EDB4C4A109@qq.com/">NFSv4,
 NFSD: move enum nfs_cb_opnum4 to
 include/linux/nfs4.h</a>)，server在<code>fs/nfsd/state.h</code>中还定义了<code>nfsd4_cb_op</code>，编码解码函数定义在<code>nfs4_cb_procedures</code>。client的编码解码函数定义在<code>callback_ops</code>。</p>
-<h1 id="exportfs">exportfs</h1>
+<h1 data-number="5" id="exportfs"><span
+class="header-section-number">5</span> exportfs</h1>
 <p><code>struct export_operations</code></p>
-<h1 id="文件句柄">文件句柄</h1>
+<h1 data-number="6" id="文件句柄"><span
+class="header-section-number">6</span> 文件句柄</h1>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>                    <span class="ex">1.</span>  +------------+ 6.</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                   <span class="ex">+----</span><span class="kw">|</span>   <span class="ex">client</span>   <span class="kw">|</span><span class="op">&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span>+</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                   <span class="kw">|</span>    <span class="ex">+------------+</span>          <span class="kw">|</span> </span>
@@ -255,7 +279,8 @@ include/linux/nfs4.h</a>)，server在<code>fs/nfsd/state.h</code>中还定义了
 <span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>          <span class="ex">+----------+</span>                   +----------+</span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>          <span class="kw">|</span>   <span class="fu">file</span>   <span class="kw">|</span>                   <span class="kw">|</span>   <span class="fu">file</span>   <span class="kw">|</span></span>
 <span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>          <span class="ex">+----------+</span>                   +----------+</span></code></pre></div>
-<h1 id="idmap">idmap</h1>
+<h1 data-number="7" id="idmap"><span
+class="header-section-number">7</span> idmap</h1>
 <p>启用idmap:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> N <span class="op">&gt;</span> /sys/module/nfsd/parameters/nfs4_disable_idmapping <span class="co"># server，默认为Y</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> N <span class="op">&gt;</span> /sys/module/nfs/parameters/nfs4_disable_idmapping <span class="co"># client，默认为Y</span></span></code></pre></div>
@@ -272,8 +297,10 @@ include/linux/nfs4.h</a>)，server在<code>fs/nfsd/state.h</code>中还定义了
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ex">Nobody-User</span> = nobody</span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="ex">Nobody-Group</span> = nogroup</span></code></pre></div>
-<h1 id="函数流程">函数流程</h1>
-<h2 id="rpc">rpc</h2>
+<h1 data-number="8" id="函数流程"><span
+class="header-section-number">8</span> 函数流程</h1>
+<h2 data-number="8.1" id="rpc"><span
+class="header-section-number">8.1</span> rpc</h2>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 挂载时</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>nfs4_alloc_client</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  nfs_create_rpc_client</span>
@@ -298,7 +325,8 @@ include/linux/nfs4.h</a>)，server在<code>fs/nfsd/state.h</code>中还定义了
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>rpc_task_set_client <span class="op">/</span> call_start</span>
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  rpc_task_set_transport</span></code></pre></div>
-<h2 id="mount">mount</h2>
+<h2 data-number="8.2" id="mount"><span
+class="header-section-number">8.2</span> mount</h2>
 <div class="sourceCode" id="cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>vfs_parse_fs_param</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 不指定版本号挂载时，默认用哪个版本由 `mount.nfs` 程序决定</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  nfs_fs_context_parse_param</span>
@@ -347,7 +375,8 @@ include/linux/nfs4.h</a>)，server在<code>fs/nfsd/state.h</code>中还定义了
 <span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>      nfs4_state_end_reclaim_reboot</span>
 <span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>        nfs4_reclaim_complete</span>
 <span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>          nfs41_proc_reclaim_complete</span></code></pre></div>
-<h2 id="umount">umount</h2>
+<h2 data-number="8.3" id="umount"><span
+class="header-section-number">8.3</span> umount</h2>
 <div class="sourceCode" id="cb9"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">// v4</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>task_work_run</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  __cleanup_mnt</span>
@@ -368,7 +397,8 @@ include/linux/nfs4.h</a>)，server在<code>fs/nfsd/state.h</code>中还定义了
 <span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>                          _nfs4_proc_destroy_clientid</span>
 <span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>                  nfs_free_client</span>
 <span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>                    rpc_shutdown_client</span></code></pre></div>
-<h2 id="read">read</h2>
+<h2 data-number="8.4" id="read"><span
+class="header-section-number">8.4</span> read</h2>
 <div class="sourceCode" id="cb10"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>read</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  ksys_read</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    vfs_read</span>

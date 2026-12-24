@@ -129,10 +129,14 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#构造复现" id="toc-构造复现">构造复现</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
-<li><a href="#解决方案" id="toc-解决方案">解决方案</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#构造复现" id="toc-构造复现"><span
+class="toc-section-number">2</span> 构造复现</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">3</span> 代码分析</a></li>
+<li><a href="#解决方案" id="toc-解决方案"><span
+class="toc-section-number">4</span> 解决方案</a></li>
 </ul>
 </nav>
 <p><a
@@ -154,11 +158,13 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p><a
 href="https://chenxiaosong.com/course/nfs/openeuler-enfs.html">openEuler的nfs+</a>的挂载和<code>modprobe -r enfs</code>并行执行时，nfs+
 client未初始化，nfs+的功能无法使用。</p>
-<h1 id="构造复现">构造复现</h1>
+<h1 data-number="2" id="构造复现"><span
+class="header-section-number">2</span> 构造复现</h1>
 <p>内核修改如下:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">---</span> a/fs/nfs/enfs_adapter.c</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">+++</span> b/fs/nfs/enfs_adapter.c</span>
@@ -179,7 +185,8 @@ client未初始化，nfs+的功能无法使用。</p>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">modprobe</span> <span class="at">-r</span> enfs</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 5</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="kw">|</span> <span class="fu">grep</span> nfs <span class="co"># 看不到nfs+相关的挂载选项</span></span></code></pre></div>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="3" id="代码分析"><span
+class="header-section-number">3</span> 代码分析</h1>
 <p>只有在<code>enfs_parse_mount_options()</code>中会自动加载<code>enfs</code>模块，如果在初始化客户端（<code>nfs_create_multi_path_client()</code>函数）之前
 执行了<code>modprobe -r enfs</code>移除了模块，就无法初始化多路径客户端，因为这时找不到<code>enfs</code>模块，也不会自动加载<code>enfs</code>模块。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mount</span>
@@ -211,7 +218,8 @@ client未初始化，nfs+的功能无法使用。</p>
 <span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co">                           * 在这里就会因为找不到模块而初始化cient失败</span></span>
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="co">                           */</span></span>
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>                          nfs_multipath_router_get <span class="co">// 持有模块引用计数</span></span></code></pre></div>
-<h1 id="解决方案">解决方案</h1>
+<h1 data-number="4" id="解决方案"><span
+class="header-section-number">4</span> 解决方案</h1>
 <p>暂时不解决这个问题。</p>
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';

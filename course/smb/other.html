@@ -129,11 +129,14 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#client流程" id="toc-client流程">client流程</a></li>
-<li><a href="#lock" id="toc-lock">lock</a></li>
-<li><a href="#ksmbd代码流程"
-id="toc-ksmbd代码流程">ksmbd代码流程</a></li>
-<li><a href="#smb2_open" id="toc-smb2_open">smb2_open</a></li>
+<li><a href="#client流程" id="toc-client流程"><span
+class="toc-section-number">1</span> client流程</a></li>
+<li><a href="#lock" id="toc-lock"><span
+class="toc-section-number">2</span> lock</a></li>
+<li><a href="#ksmbd代码流程" id="toc-ksmbd代码流程"><span
+class="toc-section-number">3</span> ksmbd代码流程</a></li>
+<li><a href="#smb2_open" id="toc-smb2_open"><span
+class="toc-section-number">4</span> smb2_open</a></li>
 </ul>
 </nav>
 <p><a
@@ -155,7 +158,8 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
     theme: 'default'
   });
 </script>
-<h1 id="client流程">client流程</h1>
+<h1 data-number="1" id="client流程"><span
+class="header-section-number">1</span> client流程</h1>
 <p>正在更新的内容都放到这篇文章中，等到有些知识点达到一定量时，会把这些知识点整理成专门的一章。</p>
 <p>请求处理过程:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 请求是struct smb_rqst *rqst-&gt;rq_iov, 回复是struct kvec *resp_iov</span></span>
@@ -257,7 +261,8 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>            vfs_parse_fs_string</span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>              vfs_parse_fs_param</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>                smb3_fs_context_parse_param</span></code></pre></div>
-<h1 id="lock">lock</h1>
+<h1 data-number="2" id="lock"><span
+class="header-section-number">2</span> lock</h1>
 <p><code>lock.c</code>文件如下:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;fcntl.h&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;unistd.h&gt;</span></span>
@@ -329,7 +334,8 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
 <div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-o</span> lock lock.c</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./lock</span> <span class="co"># client 1</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./lock</span> <span class="co"># client 2，这时会调用 SMB2_lock， server会调用 smb2_lock</span></span></code></pre></div>
-<h1 id="ksmbd代码流程">ksmbd代码流程</h1>
+<h1 data-number="3" id="ksmbd代码流程"><span
+class="header-section-number">3</span> ksmbd代码流程</h1>
 <div class="sourceCode" id="cb10"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>kthread</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  worker_thread</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    process_scheduled_works</span>
@@ -342,7 +348,8 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>                  vfs_open</span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>                    do_dentry_open</span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>                      ext2_file_open</span></code></pre></div>
-<h1 id="smb2_open">smb2_open</h1>
+<h1 data-number="4" id="smb2_open"><span
+class="header-section-number">4</span> smb2_open</h1>
 <div class="sourceCode" id="cb11"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>smb2_open</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>dh_info<span class="op">.</span>reconnected <span class="op">==</span> <span class="kw">true</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  smb2_check_durable_oplock</span>

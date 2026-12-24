@@ -129,10 +129,14 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#vmcore解析" id="toc-vmcore解析">vmcore解析</a></li>
-<li><a href="#补丁分析" id="toc-补丁分析">补丁分析</a></li>
-<li><a href="#构造复现" id="toc-构造复现">构造复现</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#vmcore解析" id="toc-vmcore解析"><span
+class="toc-section-number">2</span> vmcore解析</a></li>
+<li><a href="#补丁分析" id="toc-补丁分析"><span
+class="toc-section-number">3</span> 补丁分析</a></li>
+<li><a href="#构造复现" id="toc-构造复现"><span
+class="toc-section-number">4</span> 构造复现</a></li>
 </ul>
 </nav>
 <p><a
@@ -154,7 +158,8 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>日志如下:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[1146536.498525]</span> Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">[1146536.499331]</span> Mem abort info:</span>
@@ -202,7 +207,8 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
 <span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="ex">[1146536.525246]</span> SMP: stopping secondary CPUs</span>
 <span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="ex">[1146536.533373]</span> Starting crashdump kernel...</span>
 <span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="ex">[1146536.535656]</span> Bye!</span></code></pre></div>
-<h1 id="vmcore解析">vmcore解析</h1>
+<h1 data-number="2" id="vmcore解析"><span
+class="header-section-number">2</span> vmcore解析</h1>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/faddr2line</span> fs/cifs/cifs.ko.debug cifs_reconnect+0x214/0x538</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cifs_reconnect+0x214/0x538:</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">__list_del</span> at /usr/src/debug/kernel-4.19.90/linux-4.19.90-25.31.v2101.ky10.aarch64/./include/linux/list.h:105</span>
@@ -222,7 +228,8 @@ href="https://chenxiaosong.com/course/smb/smb.html">点击跳转到smb课程所�
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ex">SIZE:</span> 16</span></code></pre></div>
 <p>panic发生在<code>cifs_reconnect -&gt; list_del_init -&gt; __list_del_entry -&gt; __list_del</code>中的<code>next-&gt;prev = prev;</code>，<code>next == NULL</code>，解引用<code>prev</code>（偏移量为8）时发生空指针解引用。</p>
-<h1 id="补丁分析">补丁分析</h1>
+<h1 data-number="3" id="补丁分析"><span
+class="header-section-number">3</span> 补丁分析</h1>
 <p>修复补丁<a
 href="https://lore.kernel.org/all/20191022223534.21711-1-pshilov@microsoft.com/"><code>abe57073d08c CIFS: Fix retry mid list corruption on reconnects</code></a></p>
 <p>当smb
@@ -328,7 +335,8 @@ task_work_run
                 SMB2_close_flags
                   cifs_send_recv
 -->
-<h1 id="构造复现">构造复现</h1>
+<h1 data-number="4" id="构造复现"><span
+class="header-section-number">4</span> 构造复现</h1>
 <p>以下方法只能保证执行到<code>cifs_reconnect -&gt; list_del_init</code>，暂时还没有构造出use-after-free的时序。</p>
 <p><code>test.sh</code>文件:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="fu">true</span></span>

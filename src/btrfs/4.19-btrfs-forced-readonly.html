@@ -129,15 +129,18 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
-<li><a href="#社区邮件列表提问"
-id="toc-社区邮件列表提问">社区邮件列表提问</a></li>
-<li><a href="#下次复现时的操作"
-id="toc-下次复现时的操作">下次复现时的操作</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">2</span> 代码分析</a></li>
+<li><a href="#社区邮件列表提问" id="toc-社区邮件列表提问"><span
+class="toc-section-number">3</span> 社区邮件列表提问</a></li>
+<li><a href="#下次复现时的操作" id="toc-下次复现时的操作"><span
+class="toc-section-number">4</span> 下次复现时的操作</a></li>
 </ul>
 </nav>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>文件系统变成只读，系统重启后恢复。</p>
 <p>环境信息:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="kw">|</span> <span class="fu">grep</span> btrfs</span>
@@ -200,7 +203,8 @@ id="toc-下次复现时的操作">下次复现时的操作</a></li>
 href="https://lore.kernel.org/all/20210820175040.586806-1-desmondcheongzx@gmail.com/">0d977e0eba23
 btrfs: reset replace target device to allocation state on
 close</a>。</p>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="2" id="代码分析"><span
+class="header-section-number">2</span> 代码分析</h1>
 <p><code>lookup_extent_backref</code>函数中可能返回<code>-ENOSPC</code>错误的地方非常多，不太可能把每一种可能性都分析出来。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>exit_to_usermode_loop</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  do_signal</span>
@@ -257,11 +261,13 @@ lookup_extent_backref
   lookup_extent_data_ref
 ```
 -->
-<h1 id="社区邮件列表提问">社区邮件列表提问</h1>
+<h1 data-number="3" id="社区邮件列表提问"><span
+class="header-section-number">3</span> 社区邮件列表提问</h1>
 <p><a
 href="https://lore.kernel.org/all/tencent_0C621A54ED78C4A1ED4ECA25F87A9619CE09@qq.com/">Question
 about btrfs no space left error and forced readonly</a></p>
-<h1 id="下次复现时的操作">下次复现时的操作</h1>
+<h1 data-number="4" id="下次复现时的操作"><span
+class="header-section-number">4</span> 下次复现时的操作</h1>
 <p>在生产环境下，如果必须要快速恢复环境，且这个环境是可以接受重启系统，就可以尝试手动导出vmcore，vmcore中的信息有时对分析问题很有帮助:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 1 <span class="op">&gt;</span> /proc/sys/kernel/sysrq</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> c <span class="op">&gt;</span> /proc/sysrq-trigger</span></code></pre></div>

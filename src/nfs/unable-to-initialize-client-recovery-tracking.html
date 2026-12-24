@@ -129,15 +129,18 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#测试" id="toc-测试">测试</a></li>
-<li><a href="#client端代码分析"
-id="toc-client端代码分析">client端代码分析</a></li>
-<li><a href="#server端代码分析"
-id="toc-server端代码分析">server端代码分析</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#测试" id="toc-测试"><span
+class="toc-section-number">2</span> 测试</a></li>
+<li><a href="#client端代码分析" id="toc-client端代码分析"><span
+class="toc-section-number">3</span> client端代码分析</a></li>
+<li><a href="#server端代码分析" id="toc-server端代码分析"><span
+class="toc-section-number">4</span> server端代码分析</a></li>
 </ul>
 </nav>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>用主线内核(<code>7033999ecd7b</code>)测试nfs，发现当server端重启服务<code>systemctl restart nfs-server</code>，client端再读写文件会卡一会儿，5.10内核没有这个现象。</p>
 <p>5.10内核server端重启服务，有如下打印:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   97.616435] nfsd: last <span class="er">server</span> <span class="ex">has</span> exited, flushing export cache</span>
@@ -146,7 +149,8 @@ id="toc-server端代码分析">server端代码分析</a></li>
 <p>主线内核server端重启服务，有如下打印:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   64.637398] NFSD: Unable <span class="er">to</span> <span class="ex">initialize</span> client recovery tracking! <span class="er">(</span><span class="ex">-110</span><span class="kw">)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   64.639536] NFSD: starting <span class="er">90-second</span> <span class="ex">grace</span> period <span class="er">(</span><span class="ex">net</span> f0000000<span class="kw">)</span></span></code></pre></div>
-<h1 id="测试">测试</h1>
+<h1 data-number="2" id="测试"><span
+class="header-section-number">2</span> 测试</h1>
 <p>复现命令如下:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 以下命令如果没有特别强调，默认是client端的命令</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -182,7 +186,8 @@ id="toc-server端代码分析">server端代码分析</a></li>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] do_syscall_64+0xe1/0x1d0</span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] entry_SYSCALL_64_after_hwframe+0x6c/0x74</span></code></pre></div>
 <p>server端用主线，client端用5.10，有问题；server端用5.10，client端用主线，没有问题。说明问题出在server端。</p>
-<h1 id="client端代码分析">client端代码分析</h1>
+<h1 data-number="3" id="client端代码分析"><span
+class="header-section-number">3</span> client端代码分析</h1>
 <p>虽然问题出在server端，但我们还是先分析一下client端的代码，看看为什么读写文件会卡一会儿。</p>
 <p>加调试打印信息:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">---</span> a/fs/nfs/nfs4proc.c</span>
@@ -239,7 +244,8 @@ id="toc-server端代码分析">server端代码分析</a></li>
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">if</span> <span class="op">(</span>exception<span class="op">-&gt;</span>delay<span class="op">)</span> <span class="op">{</span> <span class="co">// 条件满足</span></span>
 <span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>                        nfs4_delay</span>
 <span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>                          nfs4_delay_interruptible</span></code></pre></div>
-<h1 id="server端代码分析">server端代码分析</h1>
+<h1 data-number="4" id="server端代码分析"><span
+class="header-section-number">4</span> server端代码分析</h1>
 <p>下面我们再分析server端的问题。</p>
 <p>首先看一下重启服务时的报错信息。前面说过，5.10内核server端重启服务，有如下打印:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   97.616435] nfsd: last <span class="er">server</span> <span class="ex">has</span> exited, flushing export cache</span>

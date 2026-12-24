@@ -129,12 +129,16 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#分析镜像" id="toc-分析镜像">分析镜像</a></li>
-<li><a href="#构造" id="toc-构造">构造</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#分析镜像" id="toc-分析镜像"><span
+class="toc-section-number">2</span> 分析镜像</a></li>
+<li><a href="#构造" id="toc-构造"><span
+class="toc-section-number">3</span> 构造</a></li>
 </ul>
 </nav>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p><code>dmesg</code>中报warning，请查看<a
 href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/xfs/xfs-shutdown-fs/dmesg-log.txt"><code>dmesg-log.txt</code></a>。其他报<code>Corruption of in-memory data detected.  Shutting down filesystem</code>的时刻分别为<code>8507581.813487, 9013282.995965, 142392.165592, 153722.596734</code>（复现一次，多次重新挂载触发）。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> sos_commands/scsi/lsscsi </span>
@@ -155,7 +159,8 @@ href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/xfs/xfs-shut
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ex">xfs_metadump</span> <span class="at">-o</span> /dev/mapper/VG_tidb-LV_t0ucccis_k06_data  故障日志20240308.metadump.metadump</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ex">xfs_mdrestore</span> 故障日志20240308.metadump  dm.img</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ex">xfs_repair</span> <span class="at">-n</span> dm.img <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">|</span> <span class="fu">tee</span> xfs_repair-log.txt</span></code></pre></div>
-<h1 id="分析镜像">分析镜像</h1>
+<h1 data-number="2" id="分析镜像"><span
+class="header-section-number">2</span> 分析镜像</h1>
 <!-- 镜像在百度网盘中 xfs-shutdown-fs-image.metadump.zip -->
 <p>日志<a
 href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/xfs/xfs-shutdown-fs/xfs_repair-log.txt"><code>xfs_repair-log.txt</code></a>中:</p>
@@ -382,7 +387,8 @@ kthread
           xlog_state_done_syncing
 ```
 -->
-<h1 id="构造">构造</h1>
+<h1 data-number="3" id="构造"><span
+class="header-section-number">3</span> 构造</h1>
 <p>打上补丁<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/src/xfs/0001-debug-drop-bio.patch"><code>0001-debug-drop-bio.patch</code></a>，执行<code>make</code>命令（<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/src/xfs/Makefile"><code>Makefile</code></a>）编译<a

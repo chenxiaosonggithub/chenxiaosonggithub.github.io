@@ -119,34 +119,40 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#patches-to-be-tested"
-id="toc-patches-to-be-tested">Patches to be tested</a></li>
-<li><a href="#test-results" id="toc-test-results">Test results</a>
+<li><a href="#patches-to-be-tested" id="toc-patches-to-be-tested"><span
+class="toc-section-number">1</span> Patches to be tested</a></li>
+<li><a href="#test-results" id="toc-test-results"><span
+class="toc-section-number">2</span> Test results</a>
 <ul>
-<li><a href="#samba-environment" id="toc-samba-environment">Samba
-environment</a></li>
-<li><a href="#smb1-test-results" id="toc-smb1-test-results">SMB1 test
-results</a></li>
+<li><a href="#samba-environment" id="toc-samba-environment"><span
+class="toc-section-number">2.1</span> Samba environment</a></li>
+<li><a href="#smb1-test-results" id="toc-smb1-test-results"><span
+class="toc-section-number">2.2</span> SMB1 test results</a></li>
 <li><a href="#smb2-and-smb3-test-results"
-id="toc-smb2-and-smb3-test-results">SMB2 and SMB3 test results</a></li>
+id="toc-smb2-and-smb3-test-results"><span
+class="toc-section-number">2.3</span> SMB2 and SMB3 test
+results</a></li>
 </ul></li>
-<li><a href="#code-analysis" id="toc-code-analysis">Code
-Analysis</a></li>
+<li><a href="#code-analysis" id="toc-code-analysis"><span
+class="toc-section-number">3</span> Code Analysis</a></li>
 </ul>
 </nav>
-<h1 id="patches-to-be-tested">Patches to be tested</h1>
+<h1 data-number="1" id="patches-to-be-tested"><span
+class="header-section-number">1</span> Patches to be tested</h1>
 <ul>
 <li><a
 href="https://lore.kernel.org/all/20251117112838.473051-1-chenxiaosong.chenxiaosong@linux.dev/">smb:
 move FILE_SYSTEM_ATTRIBUTE_INFO to common/fscc.h</a></li>
 </ul>
-<h1 id="test-results">Test results</h1>
+<h1 data-number="2" id="test-results"><span
+class="header-section-number">2</span> Test results</h1>
 <p>After applying the above patches and the debug patch <a
 href="https://github.com/chenxiaosonggithub/blog/blob/master/course/smb/src/0001-debug-FILE_SYSTEM_ATTRIBUTE_INFO.patch"><code>0001-debug-FILE_SYSTEM_ATTRIBUTE_INFO.patch</code></a>
 to the kernel code, test it using the following steps.</p>
 <p>Both <code>FileSystemNameLen</code> and <code>FileSystemName</code>
 in <code>FILE_SYSTEM_ATTRIBUTE_INFO</code> are correct.</p>
-<h2 id="samba-environment">Samba environment</h2>
+<h2 data-number="2.1" id="samba-environment"><span
+class="header-section-number">2.1</span> Samba environment</h2>
 <p>The contents of the <code>/etc/samba/smb.conf</code> configuration
 file are as follows:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[global]</span></span>
@@ -158,21 +164,24 @@ file are as follows:</p>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">public</span> = yes</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">read</span> <span class="va">only</span> <span class="op">=</span> <span class="va">no</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="ex">writeable</span> = yes</span></code></pre></div>
-<h2 id="smb1-test-results">SMB1 test results</h2>
+<h2 data-number="2.2" id="smb1-test-results"><span
+class="header-section-number">2.2</span> SMB1 test results</h2>
 <p>Mount with SMB1:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> cifs <span class="at">-o</span> vers=1.0 //localhost/TEST /mnt</span></code></pre></div>
 <p>Kernel logs:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   23.000819] CIFS: VFS: <span class="er">Use</span> <span class="ex">of</span> the less secure dialect vers=1.0 is not recommended unless required for access to very old servers</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   23.004073] CIFS: Attempting <span class="er">to</span> <span class="fu">mount</span> //localhost/TEST</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>   23.015250] CIFSSMBQFSAttributeInfo:4870, struct <span class="er">size:12,</span> <span class="ex">FileSystemNameLen:8,</span> FileSystemName:NTFS</span></code></pre></div>
-<h2 id="smb2-and-smb3-test-results">SMB2 and SMB3 test results</h2>
+<h2 data-number="2.3" id="smb2-and-smb3-test-results"><span
+class="header-section-number">2.3</span> SMB2 and SMB3 test results</h2>
 <p>Mount with SMB3:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> cifs <span class="at">-o</span> vers=3.1.1 //localhost/TEST /mnt</span></code></pre></div>
 <p>Kernel logs:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>  167.211012] CIFS: Attempting <span class="er">to</span> <span class="fu">mount</span> //localhost/TEST</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>  167.243126] SMB2_QFS_attr:6034, copy_len: <span class="er">12,</span> <span class="ex">FileSystemNameLen:8,</span> FileSystemName:NTFS</span></code></pre></div>
-<h1 id="code-analysis">Code Analysis</h1>
+<h1 data-number="3" id="code-analysis"><span
+class="header-section-number">3</span> Code Analysis</h1>
 <p>When <code>FileSystemName</code> uses flexible array member,
 <code>fsAttrInfo</code> in <code>struct cifs_tcon</code> does not
 include <code>FileSystemName</code>.</p>

@@ -130,9 +130,12 @@ ext4_search_dir</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#复现" id="toc-复现">复现</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#复现" id="toc-复现"><span
+class="toc-section-number">2</span> 复现</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">3</span> 代码分析</a></li>
 </ul>
 </nav>
 <p><a
@@ -156,7 +159,8 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
 </script>
 <p><a
 href="https://lore.kernel.org/all/20220324064816.1209985-1-yebin10@huawei.com/"><code>c186f0887fe7 ext4: fix use-after-free in ext4_search_dir</code></a></p>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">EXT4-fs</span> <span class="er">(</span><span class="ex">loop0</span><span class="kw">)</span><span class="bu">:</span> mounted filesystem without journal. Opts: ,errors=continue</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">==================================================================</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">BUG:</span> KASAN: use-after-free in ext4_search_dir fs/ext4/namei.c:1394 <span class="pp">[</span><span class="ss">inline</span><span class="pp">]</span></span>
@@ -205,7 +209,8 @@ href="https://lore.kernel.org/all/20220324064816.1209985-1-yebin10@huawei.com/">
 <span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a> <span class="ex">ffff8881317c3080:</span> ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff</span>
 <span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a> <span class="ex">ffff8881317c3100:</span> ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff</span>
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="ex">==================================================================</span></span></code></pre></div>
-<h1 id="复现">复现</h1>
+<h1 data-number="2" id="复现"><span
+class="header-section-number">2</span> 复现</h1>
 <p>内核构造补丁:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">From</span> 98cdf4ec2c2bb5fe2ab8654f52c48f906c1829b8 Mon Sep 17 00:00:00 2001</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">From:</span> ChenXiaoSong <span class="op">&lt;</span>chenxiaosongemail@foxmail.com<span class="op">&gt;</span></span>
@@ -248,7 +253,8 @@ href="https://lore.kernel.org/all/20220324064816.1209985-1-yebin10@huawei.com/">
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> /mnt/dd_file <span class="at">-rf</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> /mnt/dir/file</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rmdir</span> /mnt/dir/dir</span></code></pre></div>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="3" id="代码分析"><span
+class="header-section-number">3</span> 代码分析</h1>
 <p>修复补丁: <a
 href="https://lore.kernel.org/all/20220324064816.1209985-1-yebin10@huawei.com/"><code>c186f0887fe7 ext4: fix use-after-free in ext4_search_dir</code></a></p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// mkdir dir</span></span>

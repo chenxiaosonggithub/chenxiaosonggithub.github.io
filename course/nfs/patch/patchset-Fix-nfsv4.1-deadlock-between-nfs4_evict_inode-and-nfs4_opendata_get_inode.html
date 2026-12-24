@@ -132,19 +132,29 @@ nfs4_evict_inode() and nfs4_opendata_get_inode()</h1>
 <ul>
 <li><a
 href="#dfe1fe75e00e-nfsv4-fix-deadlock-between-nfs4_evict_inode-and-nfs4_opendata_get_inode"
-id="toc-dfe1fe75e00e-nfsv4-fix-deadlock-between-nfs4_evict_inode-and-nfs4_opendata_get_inode"><code>dfe1fe75e00e NFSv4: Fix deadlock between nfs4_evict_inode() and nfs4_opendata_get_inode()</code></a>
+id="toc-dfe1fe75e00e-nfsv4-fix-deadlock-between-nfs4_evict_inode-and-nfs4_opendata_get_inode"><span
+class="toc-section-number">1</span>
+<code>dfe1fe75e00e NFSv4: Fix deadlock between nfs4_evict_inode() and nfs4_opendata_get_inode()</code></a>
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1.1</span> 问题描述</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">1.2</span> 代码分析</a></li>
 </ul></li>
 <li><a
 href="#c3aba897c6e6-nfsv4-fix-second-deadlock-in-nfs4_evict_inode"
-id="toc-c3aba897c6e6-nfsv4-fix-second-deadlock-in-nfs4_evict_inode"><code>c3aba897c6e6 NFSv4: Fix second deadlock in nfs4_evict_inode()</code></a></li>
+id="toc-c3aba897c6e6-nfsv4-fix-second-deadlock-in-nfs4_evict_inode"><span
+class="toc-section-number">2</span>
+<code>c3aba897c6e6 NFSv4: Fix second deadlock in nfs4_evict_inode()</code></a></li>
 <li><a
 href="#b904bf33-sunrpc-should-wake-up-the-privileged-task-firstly."
-id="toc-b904bf33-sunrpc-should-wake-up-the-privileged-task-firstly."><code>5483b904bf33 SUNRPC: Should wake up the privileged task firstly.</code></a></li>
+id="toc-b904bf33-sunrpc-should-wake-up-the-privileged-task-firstly."><span
+class="toc-section-number">3</span>
+<code>5483b904bf33 SUNRPC: Should wake up the privileged task firstly.</code></a></li>
 <li><a href="#fcb170a9d825-sunrpc-fix-the-batch-tasks-count-wraparound."
-id="toc-fcb170a9d825-sunrpc-fix-the-batch-tasks-count-wraparound."><code>fcb170a9d825 SUNRPC: Fix the batch tasks count wraparound.</code></a></li>
+id="toc-fcb170a9d825-sunrpc-fix-the-batch-tasks-count-wraparound."><span
+class="toc-section-number">4</span>
+<code>fcb170a9d825 SUNRPC: Fix the batch tasks count wraparound.</code></a></li>
 </ul>
 </nav>
 <p><a
@@ -169,10 +179,12 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <p>分析过程参考<a
 href="https://gitee.com/openeuler/kernel/issues/I4DD74">openeuler
 issue</a>。</p>
-<h1
-id="dfe1fe75e00e-nfsv4-fix-deadlock-between-nfs4_evict_inode-and-nfs4_opendata_get_inode"><a
+<h1 data-number="1"
+id="dfe1fe75e00e-nfsv4-fix-deadlock-between-nfs4_evict_inode-and-nfs4_opendata_get_inode"><span
+class="header-section-number">1</span> <a
 href="https://patchwork.kernel.org/project/linux-nfs/patch/20210601173634.243152-1-trondmy@kernel.org/"><code>dfe1fe75e00e NFSv4: Fix deadlock between nfs4_evict_inode() and nfs4_opendata_get_inode()</code></a></h1>
-<h2 id="问题描述">问题描述</h2>
+<h2 data-number="1.1" id="问题描述"><span
+class="header-section-number">1.1</span> 问题描述</h2>
 <p>在使用 fsstress 压测时，注入网络故障：如断网/丢包，触发进程卡死。</p>
 <p>打开文件生成 inode 时，等待相同的 inode 被释放掉。此时 slot
 未释放:</p>
@@ -220,7 +232,8 @@ href="https://patchwork.kernel.org/project/linux-nfs/patch/20210601173634.243152
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] nfs4_run_state_manager+0x48f/0xdf0</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] kthread+0x169/0x1a0</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] ret_from_fork+0x1f/0x30</span></code></pre></div>
-<h2 id="代码分析">代码分析</h2>
+<h2 data-number="1.2" id="代码分析"><span
+class="header-section-number">1.2</span> 代码分析</h2>
 <p>回收inode时，在<code>evict()</code>中等待delegreturn请示异步执行完成:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>evict</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  nfs4_evict_inode</span>
@@ -306,10 +319,14 @@ href="https://patchwork.kernel.org/project/linux-nfs/patch/20210601173634.243152
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>      nfs4_end_drain_slot_table</span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        test_and_clear_bit<span class="op">(</span>NFS4_SLOT_TBL_DRAINING<span class="op">,</span></span></code></pre></div>
 <p><code>evict()</code>、<code>open()</code>、<code>nfs4_run_state_manager()</code>互相等待唤醒，造成了死锁。</p>
-<h1 id="c3aba897c6e6-nfsv4-fix-second-deadlock-in-nfs4_evict_inode"><a
+<h1 data-number="2"
+id="c3aba897c6e6-nfsv4-fix-second-deadlock-in-nfs4_evict_inode"><span
+class="header-section-number">2</span> <a
 href="https://patchwork.kernel.org/project/linux-nfs/patch/20210601173634.243152-2-trondmy@kernel.org/"><code>c3aba897c6e6 NFSv4: Fix second deadlock in nfs4_evict_inode()</code></a></h1>
 <p>请看上一个补丁的分析。</p>
-<h1 id="b904bf33-sunrpc-should-wake-up-the-privileged-task-firstly."><a
+<h1 data-number="3"
+id="b904bf33-sunrpc-should-wake-up-the-privileged-task-firstly."><span
+class="header-section-number">3</span> <a
 href="https://patchwork.kernel.org/project/linux-nfs/patch/20210626075042.805548-3-zhangxiaoxu5@huawei.com/"><code>5483b904bf33 SUNRPC: Should wake up the privileged task firstly.</code></a></h1>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>nfs41_sequence_free_slot</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  nfs41_release_slot</span>
@@ -352,7 +369,9 @@ href="https://patchwork.kernel.org/project/linux-nfs/patch/20210626075042.805548
 <code>nfs41_assign_slot()</code>
 检查时返回false，进一步导致所有的任务都无法分配slot，就更谈不上释放
 slot。进而可能导致无法唤醒 <code>tasks[3]</code> 中的任务。</p>
-<h1 id="fcb170a9d825-sunrpc-fix-the-batch-tasks-count-wraparound."><a
+<h1 data-number="4"
+id="fcb170a9d825-sunrpc-fix-the-batch-tasks-count-wraparound."><span
+class="header-section-number">4</span> <a
 href="https://patchwork.kernel.org/project/linux-nfs/patch/20210626075042.805548-2-zhangxiaoxu5@huawei.com/"><code>fcb170a9d825 SUNRPC: Fix the batch tasks count wraparound.</code></a></h1>
 <div class="sourceCode" id="cb10"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>__rpc_find_next_queued_priority</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 第一次进入， queue-&gt;nr = 1</span></span>

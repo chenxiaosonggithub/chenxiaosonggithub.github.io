@@ -129,26 +129,38 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#简介" id="toc-简介">简介</a></li>
-<li><a href="#缓冲区和缓冲区头"
-id="toc-缓冲区和缓冲区头">缓冲区和缓冲区头</a></li>
-<li><a href="#bio" id="toc-bio">bio</a></li>
-<li><a href="#io调度器介绍" id="toc-io调度器介绍">I/O调度器介绍</a></li>
-<li><a href="#已淘汰的io调度器"
-id="toc-已淘汰的io调度器">已淘汰的I/O调度器</a>
+<li><a href="#简介" id="toc-简介"><span
+class="toc-section-number">1</span> 简介</a></li>
+<li><a href="#缓冲区和缓冲区头" id="toc-缓冲区和缓冲区头"><span
+class="toc-section-number">2</span> 缓冲区和缓冲区头</a></li>
+<li><a href="#bio" id="toc-bio"><span
+class="toc-section-number">3</span> bio</a></li>
+<li><a href="#io调度器介绍" id="toc-io调度器介绍"><span
+class="toc-section-number">4</span> I/O调度器介绍</a></li>
+<li><a href="#已淘汰的io调度器" id="toc-已淘汰的io调度器"><span
+class="toc-section-number">5</span> 已淘汰的I/O调度器</a>
 <ul>
-<li><a href="#linus-elevator" id="toc-linus-elevator">Linus
-Elevator</a></li>
-<li><a href="#deadline" id="toc-deadline">Deadline</a></li>
-<li><a href="#anticipatory" id="toc-anticipatory">Anticipatory</a></li>
+<li><a href="#linus-elevator" id="toc-linus-elevator"><span
+class="toc-section-number">5.1</span> Linus Elevator</a></li>
+<li><a href="#deadline" id="toc-deadline"><span
+class="toc-section-number">5.2</span> Deadline</a></li>
+<li><a href="#anticipatory" id="toc-anticipatory"><span
+class="toc-section-number">5.3</span> Anticipatory</a></li>
 <li><a href="#cfqcomplete-fair-queuing"
-id="toc-cfqcomplete-fair-queuing">CFQ(Complete Fair Queuing)</a></li>
-<li><a href="#noop" id="toc-noop">Noop</a></li>
+id="toc-cfqcomplete-fair-queuing"><span
+class="toc-section-number">5.4</span> CFQ(Complete Fair
+Queuing)</a></li>
+<li><a href="#noop" id="toc-noop"><span
+class="toc-section-number">5.5</span> Noop</a></li>
 </ul></li>
-<li><a href="#drbd" id="toc-drbd">drbd</a></li>
-<li><a href="#mq-deadline" id="toc-mq-deadline">mq-deadline</a></li>
-<li><a href="#bfq" id="toc-bfq">bfq</a></li>
-<li><a href="#kyber" id="toc-kyber">kyber</a></li>
+<li><a href="#drbd" id="toc-drbd"><span
+class="toc-section-number">6</span> drbd</a></li>
+<li><a href="#mq-deadline" id="toc-mq-deadline"><span
+class="toc-section-number">7</span> mq-deadline</a></li>
+<li><a href="#bfq" id="toc-bfq"><span
+class="toc-section-number">8</span> bfq</a></li>
+<li><a href="#kyber" id="toc-kyber"><span
+class="toc-section-number">9</span> kyber</a></li>
 </ul>
 </nav>
 <p><a
@@ -170,7 +182,8 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
     theme: 'default'
   });
 </script>
-<h1 id="简介">简介</h1>
+<h1 data-number="1" id="简介"><span
+class="header-section-number">1</span> 简介</h1>
 <p>块设备（block
 device）是指硬盘、软盘驱动器、蓝光光驱、闪存等，能够随机访问固定大小的数据片（块）。
 字符设备（character device）是按字符流的方式有序访问，如串口和键盘。</p>
@@ -179,7 +192,8 @@ layer）。</p>
 <p>块设备（又叫硬扇区、设备块）最小可寻址单元是扇区（sector），扇区大小最常见的是512字节。
 块（block，又叫文件块、I/O块）是文件系统的一种抽象，是文件系统的最小寻址单元，块大小不能超过一个page大小，
 只能是扇区的整数倍，通常是512B、1KB或4KB。</p>
-<h1 id="缓冲区和缓冲区头">缓冲区和缓冲区头</h1>
+<h1 data-number="2" id="缓冲区和缓冲区头"><span
+class="header-section-number">2</span> 缓冲区和缓冲区头</h1>
 <p>一个块（block）与一个缓冲区（buffer）对应，一个page可以包含一个或多个块，缓存区用缓冲区头结构体表示:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * 在历史上，buffer_head 用于映射页面中的单个块，当然也是通过文件系统和块层进行 I/O 的单位。</span></span>
@@ -235,7 +249,8 @@ layer）。</p>
 <span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>                        <span class="kw">struct</span> buffer_head <span class="op">*</span>bh_result<span class="op">,</span> <span class="dt">int</span> create<span class="op">);</span></span></code></pre></div>
 <p>我们还会看到<code>buffer_uptodate()</code>、<code>set_buffer_uptodate()</code>、<code>buffer_uptodate()</code>之类的函数，但找不到函数定义，
 这是因为函数定义是以宏定义的形式展开，具体可以看<code>BUFFER_FNS(bit, name)</code>。</p>
-<h1 id="bio">bio</h1>
+<h1 data-number="3" id="bio"><span
+class="header-section-number">3</span> bio</h1>
 <p>块I/O操作的容器用<code>bio</code>结构体表示，以segment(一小块连续内存缓冲区)链表形式组织，一个缓冲区可以分散在内存的多个位置，叫向量I/O，又叫聚散I/O。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * 块层和底层（例如驱动程序和堆叠驱动程序）的I/O主单元</span></span>
@@ -318,7 +333,8 @@ layer）。</p>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="dt">unsigned</span> <span class="dt">int</span>    bv_len<span class="op">;</span></span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="dt">unsigned</span> <span class="dt">int</span>    bv_offset<span class="op">;</span></span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div>
-<h1 id="io调度器介绍">I/O调度器介绍</h1>
+<h1 data-number="4" id="io调度器介绍"><span
+class="header-section-number">4</span> I/O调度器介绍</h1>
 <p>用于保存挂起的块I/O请求的请求队列结构体是<code>struct request_queue</code>，队列中的每项请求用<code>struct request</code>（<code>include/linux/blk-mq.h</code>）表示，每个请求可以包含多个<code>bio</code>。</p>
 <p>磁盘寻址是计算机中最慢的操作之一，为了优化，内核在将I/O请求提交给磁盘之前，会先执行合并与排序的预操作，我们将负责提交I/O请求的子系统称为I/O调度器（I/O
 Schedulers），注意有些书籍翻译成“I/O调度程序“。
@@ -332,9 +348,11 @@ href="https://github.com/torvalds/linux/blob/master/Documentation/block/switchin
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> none <span class="op">&gt;</span>/sys/block/sda/queue/scheduler <span class="co"># 切换</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /sys/block/sda/queue/scheduler</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># [none] mq-deadline kyber bfq # 已经切换了</span></span></code></pre></div>
-<h1 id="已淘汰的io调度器">已淘汰的I/O调度器</h1>
+<h1 data-number="5" id="已淘汰的io调度器"><span
+class="header-section-number">5</span> 已淘汰的I/O调度器</h1>
 <p>我们先介绍几个现在最新的内核代码中已经淘汰了的I/O调度器，第一是因为资料多，第二是比较适合作为入门学习。</p>
-<h2 id="linus-elevator">Linus Elevator</h2>
+<h2 data-number="5.1" id="linus-elevator"><span
+class="header-section-number">5.1</span> Linus Elevator</h2>
 <p>Linus电梯在2.6版本中已经被取代了，但我们还是介绍一下，因为它足够简单。</p>
 <p>当有新的I/O请求时，先检查挂起的请求是否可以和新请求合并:</p>
 <ul>
@@ -343,7 +361,8 @@ href="https://github.com/torvalds/linux/blob/master/Documentation/block/switchin
 新请求连在一个现存的挂起的请求后。是概率比较大的合并类型，因为文件是以扇区号增长分布。</li>
 </ul>
 <p>如果合并失败，就尝试按扇区方向为序插入。如果队列中存在一个驻留很久的请求，则新请求插入到队列尾部。</p>
-<h2 id="deadline">Deadline</h2>
+<h2 data-number="5.2" id="deadline"><span
+class="header-section-number">5.2</span> Deadline</h2>
 <p>deadline
 I/O调度器被mq-deadline延续了，在最新的代码中已经没有了，是为了解决Linus
 Elevator的饥饿问题提出的。</p>
@@ -364,27 +383,34 @@ I/O调度器的每个请求都有一个超时时间，写请求的超时时间�
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="ex">----------------</span><span class="op">&gt;</span> =========+</span></code></pre></div>
 <p>请求除了插入排序队列，还会插入写请求队列或读请求队列，如果写请求队列或读请求队列的最前面的请求快超时了，就会立刻得到执行。
 这样就避免了请求饥饿的发生。</p>
-<h2 id="anticipatory">Anticipatory</h2>
+<h2 data-number="5.3" id="anticipatory"><span
+class="header-section-number">5.3</span> Anticipatory</h2>
 <p>最新的代码中已经没有这个I/O调度器了。 Anticipatory
 I/O调度器在deadline基础之上增加预测启发，调度器跟踪并统计每个应用程序块I/O操作的习惯行为，然后预测应用程序的未来行为。
 读请求提交后等待6ms左右，如果有其他读请求到来，节省寻址次数。</p>
-<h2 id="cfqcomplete-fair-queuing">CFQ(Complete Fair Queuing)</h2>
+<h2 data-number="5.4" id="cfqcomplete-fair-queuing"><span
+class="header-section-number">5.4</span> CFQ(Complete Fair Queuing)</h2>
 <p>CFQ
 I/O调度器已经被BFQ取代。CFQ是给每个进程维护一个请求队列，然后每个队列按扇区方向排序，以时间片轮转调度队列，从每个队列选取4个请求数。</p>
-<h2 id="noop">Noop</h2>
+<h2 data-number="5.5" id="noop"><span
+class="header-section-number">5.5</span> Noop</h2>
 <!-- https://www.cnblogs.com/liulianzhen99/articles/18021188 -->
 <p>最新的代码中已经没有这个I/O调度器了，已经被多队列版本的none取代了。</p>
 <p>Noop只做了合并的操作，适用于“寻址”代价小或没有代价的块设备。</p>
-<h1 id="drbd">drbd</h1>
+<h1 data-number="6" id="drbd"><span
+class="header-section-number">6</span> drbd</h1>
 <p>请查看<a
 href="https://chenxiaosong.com/course/mptcp/issue/drbd-mptcp.html">《drbd支持mptcp》</a>。</p>
-<h1 id="mq-deadline">mq-deadline</h1>
+<h1 data-number="7" id="mq-deadline"><span
+class="header-section-number">7</span> mq-deadline</h1>
 <p><a
 href="https://github.com/torvalds/linux/blob/master/Documentation/block/deadline-iosched.rst">参考文档</a></p>
 <p>在<code>945ffb60c11d mq-deadline: add blk-mq adaptation of the deadline IO scheduler</code>引入。</p>
-<h1 id="bfq">bfq</h1>
+<h1 data-number="8" id="bfq"><span
+class="header-section-number">8</span> bfq</h1>
 <p>https://github.com/torvalds/linux/blob/master/Documentation/block/bfq-iosched.rst</p>
-<h1 id="kyber">kyber</h1>
+<h1 data-number="9" id="kyber"><span
+class="header-section-number">9</span> kyber</h1>
 <p>https://github.com/torvalds/linux/blob/master/Documentation/block/kyber-iosched.rst</p>
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';

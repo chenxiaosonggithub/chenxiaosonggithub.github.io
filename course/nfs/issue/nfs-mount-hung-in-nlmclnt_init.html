@@ -129,10 +129,14 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#debug" id="toc-debug">调试</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
-<li><a href="#补丁" id="toc-补丁">补丁</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#debug" id="toc-debug"><span
+class="toc-section-number">2</span> 调试</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">3</span> 代码分析</a></li>
+<li><a href="#补丁" id="toc-补丁"><span
+class="toc-section-number">4</span> 补丁</a></li>
 </ul>
 </nav>
 <p><a
@@ -154,7 +158,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>内核版本:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">uname</span> <span class="at">-a</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Linux xxxx 4.19.90-24.4.v2101.ky10.x86_64 #1 SMP Mon May 24 12:14:55 CST 2021 x86_64 x86_64 x86_64 GNU/Linux</span></span></code></pre></div>
@@ -178,7 +183,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] __x64_sys_mount+0x21/0x30</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] do_syscall_64+0x5b/0x1d0</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="op">&lt;</span>0<span class="op">&gt;</span>] entry_SYSCALL_64_after_hwframe+0x44/0xa9</span></code></pre></div>
-<h1 id="debug">调试</h1>
+<h1 data-number="2" id="debug"><span
+class="header-section-number">2</span> 调试</h1>
 <p>脚本查看<a
 href="https://chenxiaosong.com/course/nfs/debug.html#get-all_stack">《nfs调试方法》</a>。</p>
 <p>找到以下几种栈:</p>
@@ -234,7 +240,8 @@ href="https://chenxiaosong.com/course/nfs/debug.html#get-all_stack">《nfs调试
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># nfs_free_server+0x22/0x90:</span></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># nfs_free_server at /usr/src/debug/kernel-4.19.90/linux-4.19.90-24.4.v2101.ky10.x86_64/fs/nfs/client.c:924</span></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 924: if (!IS_ERR(server-&gt;client_acl))</span></span></code></pre></div>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="3" id="代码分析"><span
+class="header-section-number">3</span> 代码分析</h1>
 <p>进程<code>17310</code>在<code>lockd_up_net()</code>中发生错误，在<code>lockd_unregister_notifiers()</code>中一直休眠:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 进程 17310</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>nfs_init_server</span>
@@ -258,7 +265,8 @@ href="https://chenxiaosong.com/course/nfs/debug.html#get-all_stack">《nfs调试
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    nlmclnt_init</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>      lockd_up</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        mutex_lock<span class="op">(&amp;</span>nlmsvc_mutex<span class="op">)</span> <span class="co">// 等待进程 17310 释放锁</span></span></code></pre></div>
-<h1 id="补丁">补丁</h1>
+<h1 data-number="4" id="补丁"><span
+class="header-section-number">4</span> 补丁</h1>
 <div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">2018-10-22</span> 84df9525b0c2 Linux 4.19 Greg Kroah-Hartman <span class="op">&lt;</span>gregkh@linuxfoundation.org<span class="op">&gt;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log origin/master <span class="at">--oneline</span> <span class="at">--date</span><span class="op">=</span>short <span class="at">--format</span><span class="op">=</span><span class="st">&quot;%cd %h %s %an &lt;%ae&gt;&quot;</span> <span class="at">--grep</span><span class="op">=</span>nlm_ntf_refcnt</span>

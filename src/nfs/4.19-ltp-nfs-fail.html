@@ -129,12 +129,16 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#定位" id="toc-定位">定位</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#定位" id="toc-定位"><span
+class="toc-section-number">2</span> 定位</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">3</span> 代码分析</a></li>
 </ul>
 </nav>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p><a
 href="https://distro-images.kylinos.cn:8802/web_pungi/download/share/vYTMm38Pkaq0KRGzg9pBsWf2c16FUwJL/">Kylin-Server-V10-SP3-General-Release-2303-X86_64.iso</a>执行<code>systemctl start nfs-server; cd /opt/ltp/testcases/bin; PATH=$PATH:$PWD ./nfs01.sh -v 4 -t tcp</code>成功:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nfs01</span> 1 TINFO: initialize <span class="st">&#39;lhost&#39;</span> <span class="st">&#39;ltp_ns_veth2&#39;</span> interface</span>
@@ -170,7 +174,8 @@ href="https://distro-images.kylinos.cn:8802/web_pungi/download/share/vYTMm38Pkaq
 <p>但在debian bullseye上测试成功。</p>
 <p>在<a
 href="https://distro-images.kylinos.cn:8802/web_pungi/download/share/vYTMm38Pkaq0KRGzg9pBsWf2c16FUwJL/">Kylin-Server-V10-SP3-General-Release-2303-X86_64.iso</a>上，重启服务<code>systemctl restart nfs-server</code>，手动挂载<code>mount -v -t nfs -o proto=tcp,vers=4 10.0.0.2:/s_test /mnt</code>，挂载成功，说明nfs功能正常。</p>
-<h1 id="定位">定位</h1>
+<h1 data-number="2" id="定位"><span
+class="header-section-number">2</span> 定位</h1>
 <p>单步执行测试用例:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> restart nfs-server</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> /tmp/s_test <span class="at">-p</span></span>
@@ -192,7 +197,8 @@ href="https://distro-images.kylinos.cn:8802/web_pungi/download/share/vYTMm38Pkaq
 <li>debian bullseye，4.19内核</li>
 <li>4.19内核，server和client有一个是debian bullseye</li>
 </ul>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="3" id="代码分析"><span
+class="header-section-number">3</span> 代码分析</h1>
 <p><code>tcpdump</code>抓包看到<code>lookup</code>请求nfs
 server返回错误<code>NFS4ERR_NOENT</code>。</p>
 <p>麒麟系统挂载报错，server返回错误的流程:</p>

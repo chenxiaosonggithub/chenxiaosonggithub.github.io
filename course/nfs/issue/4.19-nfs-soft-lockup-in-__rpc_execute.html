@@ -129,28 +129,39 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#vmcore分析" id="toc-vmcore分析">vmcore分析</a>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#vmcore分析" id="toc-vmcore分析"><span
+class="toc-section-number">2</span> vmcore分析</a>
 <ul>
-<li><a href="#准备" id="toc-准备">准备</a></li>
+<li><a href="#准备" id="toc-准备"><span
+class="toc-section-number">2.1</span> 准备</a></li>
 <li><a href="#找到触发rpc任务的进程"
-id="toc-找到触发rpc任务的进程">找到触发rpc任务的进程</a></li>
-<li><a href="#找到rpc请求的类型"
-id="toc-找到rpc请求的类型">找到rpc请求的类型</a></li>
+id="toc-找到触发rpc任务的进程"><span
+class="toc-section-number">2.2</span> 找到触发rpc任务的进程</a></li>
+<li><a href="#找到rpc请求的类型" id="toc-找到rpc请求的类型"><span
+class="toc-section-number">2.3</span> 找到rpc请求的类型</a></li>
 </ul></li>
-<li><a href="#调试" id="toc-调试">调试</a>
+<li><a href="#调试" id="toc-调试"><span
+class="toc-section-number">3</span> 调试</a>
 <ul>
-<li><a href="#操作步骤" id="toc-操作步骤">操作步骤</a></li>
-<li><a href="#抓包数据分析" id="toc-抓包数据分析">抓包数据分析</a></li>
+<li><a href="#操作步骤" id="toc-操作步骤"><span
+class="toc-section-number">3.1</span> 操作步骤</a></li>
+<li><a href="#抓包数据分析" id="toc-抓包数据分析"><span
+class="toc-section-number">3.2</span> 抓包数据分析</a></li>
 <li><a href="#nfs-server正常回复的抓包数据分析"
-id="toc-nfs-server正常回复的抓包数据分析">nfs
+id="toc-nfs-server正常回复的抓包数据分析"><span
+class="toc-section-number">3.3</span> nfs
 server正常回复的抓包数据分析</a></li>
 </ul></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
-<li><a href="#抓包数据分析-1"
-id="toc-抓包数据分析-1">抓包数据分析</a></li>
-<li><a href="#补丁" id="toc-补丁">补丁</a></li>
-<li><a href="#下一步计划" id="toc-下一步计划">下一步计划</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">4</span> 代码分析</a></li>
+<li><a href="#抓包数据分析-1" id="toc-抓包数据分析-1"><span
+class="toc-section-number">5</span> 抓包数据分析</a></li>
+<li><a href="#补丁" id="toc-补丁"><span
+class="toc-section-number">6</span> 补丁</a></li>
+<li><a href="#下一步计划" id="toc-下一步计划"><span
+class="toc-section-number">7</span> 下一步计划</a></li>
 </ul>
 </nav>
 <p><a
@@ -172,7 +183,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>nfs client挂载选项如下:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">rw,relatime,vers=3,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,moutaddr=xx.xx.xx.xx,mountvers=3,mountport=2050,mountproto=udp,local_lock=none,addr=xx.xx.xx.xx,_netdev</span></span></code></pre></div>
 <p>在某个CPU#110上出现大量的软锁报错:</p>
@@ -237,8 +249,10 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  __x86_indirect_thunk_rax<span class="op">+</span><span class="bn">0x3</span><span class="op">/</span><span class="bn">0x20</span></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  __x86_indirect_thunk_rcx<span class="op">+</span><span class="bn">0x3</span><span class="op">/</span><span class="bn">0x20</span></span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  __x86_indirect_thunk_r15<span class="op">+</span><span class="bn">0x0</span><span class="op">/</span><span class="bn">0x11</span></span></code></pre></div>
-<h1 id="vmcore分析">vmcore分析</h1>
-<h2 id="准备">准备</h2>
+<h1 data-number="2" id="vmcore分析"><span
+class="header-section-number">2</span> vmcore分析</h1>
+<h2 data-number="2.1" id="准备"><span
+class="header-section-number">2.1</span> 准备</h2>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="kw">|</span> <span class="fu">grep</span> nfs <span class="co"># 可以看出，使用的是nfsv3</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ffffffffc0397000</span>  nfs_acl                   16384  <span class="er">(</span><span class="ex">not</span> loaded<span class="kw">)</span>  <span class="ex">[CONFIG_KALLSYMS]</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ffffffffc03ef100</span>  nfsv3                     49152  fs/nfs/nfsv3.ko.debug </span>
@@ -249,7 +263,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfsv3 fs/nfs/nfsv3.ko.debug</span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># crash&gt; mod -s nfsv4 fs/nfs/nfsv4.ko.debug</span></span></code></pre></div>
 <p>注意这个vmcore是执行<code>echo 1 &gt; /proc/sys/kernel/softlockup_panic</code>后导出的。</p>
-<h2 id="找到触发rpc任务的进程">找到触发rpc任务的进程</h2>
+<h2 data-number="2.2" id="找到触发rpc任务的进程"><span
+class="header-section-number">2.2</span> 找到触发rpc任务的进程</h2>
 <p>查看崩溃时的堆栈:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> bt</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">PID:</span> 236027  TASK: ffff99b651d44680  CPU: 110  COMMAND: <span class="st">&quot;kworker/u257:2&quot;</span></span>
@@ -330,7 +345,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> bt <span class="at">-g</span> 227403 <span class="co"># 打印出所有的栈</span></span></code></pre></div>
 <p><a
 href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/nfs/nfs-soft-lockup-in-__rpc_execute-crash-vmcore-bt-g-227403.txt">点击这里查看<code>bt -g 227403</code>的输出</a>。</p>
-<h2 id="找到rpc请求的类型">找到rpc请求的类型</h2>
+<h2 data-number="2.3" id="找到rpc请求的类型"><span
+class="header-section-number">2.3</span> 找到rpc请求的类型</h2>
 <p>解析rpc任务结构体:</p>
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> struct rpc_task ffff9a3319bd4a18 <span class="co"># RDI: ffff9a3319bd4a18</span></span>
@@ -349,8 +365,10 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ex">SIZE:</span> 48</span></code></pre></div>
 <p>从<code>&lt;nfs3_procedures+288&gt;</code>中的偏移量<code>288</code>计算出<code>288/48=6</code>，所以rpc请求类型是<code>NFS3PROC_READ</code>。当然也可以直接读<code>struct rpc_procinfo</code>中的<code>p_proc</code>。</p>
-<h1 id="调试">调试</h1>
-<h2 id="操作步骤">操作步骤</h2>
+<h1 data-number="3" id="调试"><span
+class="header-section-number">3</span> 调试</h1>
+<h2 data-number="3.1" id="操作步骤"><span
+class="header-section-number">3.1</span> 操作步骤</h2>
 <p>修改nfs server内核代码:</p>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">---</span> a/fs/nfsd/nfs3proc.c</span>
@@ -379,7 +397,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> something <span class="op">&gt;</span> /mnt/file</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 3 <span class="op">&gt;</span> /proc/sys/vm/drop_caches</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /mnt/file</span></code></pre></div>
-<h2 id="抓包数据分析">抓包数据分析</h2>
+<h2 data-number="3.2" id="抓包数据分析"><span
+class="header-section-number">3.2</span> 抓包数据分析</h2>
 <p>nfs read请求数据包:</p>
 <div class="sourceCode" id="cb15"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">94</span>  24.719361   192.168.53.215  192.168.53.209  NFS 184 V3 READ Call, FH: 0x633aa4f4 Offset: 0 Len: 10</span>
@@ -390,7 +409,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb15-1"><a href="#
 <div class="sourceCode" id="cb16"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">95</span>  24.760076   192.168.53.209  192.168.53.215  TCP 72  2049 → 958 <span class="pp">[</span><span class="ss">ACK</span><span class="pp">]</span> Seq=1717 Ack=1425 Win=64896 Len=0 TSval=167216215 TSecr=1557071350</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Transmission</span> Control Protocol, Src Port: 2049, Dst Port: 958, Seq: 1717, Ack: 1425, Len: 0</span></code></pre></div>
-<h2 id="nfs-server正常回复的抓包数据分析">nfs
+<h2 data-number="3.3" id="nfs-server正常回复的抓包数据分析"><span
+class="header-section-number">3.3</span> nfs
 server正常回复的抓包数据分析</h2>
 <p>nfs read请求包:</p>
 <div class="sourceCode" id="cb17"><pre
@@ -404,7 +424,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Transmission</span> Control Protocol, Src Port: 2049, Dst Port: 820, Seq: 1697, Ack: 1433, Len: 140</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Remote</span> Procedure Call, Type:Reply XID:0x3542f9f0</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Network</span> File System, READ Reply Len: 8</span></code></pre></div>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="4" id="代码分析"><span
+class="header-section-number">4</span> 代码分析</h1>
 <p>由vmcore解析可知rpc请求类型是<code>NFS3PROC_READ</code>，只有<code>nfs3_proc_read_setup()</code>函数中引用这个宏定义。</p>
 <div class="sourceCode" id="cb19"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>read</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  ksys_read</span>
@@ -432,7 +453,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#
 <span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>                    wait_on_page_bit_common</span></code></pre></div>
 <p><a
 href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/nfs/nfs-soft-lockup-in-__rpc_execute-crash-vmcore-bt-g-227403.txt">从vmcore的解析<code>bt -g 227403</code>的输出</a>可以看到进程组里没有一个进程在等待异步rpc读的回复。</p>
-<h1 id="抓包数据分析-1">抓包数据分析</h1>
+<h1 data-number="5" id="抓包数据分析-1"><span
+class="header-section-number">5</span> 抓包数据分析</h1>
 <p>nfs read请求包:</p>
 <div class="sourceCode" id="cb20"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">17786</span>   0.494431937 22.14.23.3  22.14.64.15 NFS 238 V3 READ Call, FH: 0x0b6bfcf8 Offset: 1376075776 Len: 1048576</span>
@@ -456,7 +478,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb21-1"><a href="#
 <span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="ex">17791</span>   1.971276412 22.14.64.15 22.14.23.3  TCP 1526    [TCP Retransmission] 2049 → 766 <span class="pp">[</span><span class="ss">ACK</span><span class="pp">]</span> Seq=20317249 Ack=13577 Win=5623 Len=1448 TSval=4228516117 TSecr=255410915</span>
 <span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="ex">Transmission</span> Control Protocol, Src Port: 2049, Dst Port: 766, Seq: 20317249, Ack: 13577, Len: 1448</span></code></pre></div>
-<h1 id="补丁">补丁</h1>
+<h1 data-number="6" id="补丁"><span
+class="header-section-number">6</span> 补丁</h1>
 <ul>
 <li><code>ed0172af5d6f SUNRPC: Fix a race to wake a sync task</code>
 （修复的是同步rpc任务相关的问题，与此问题无关）</li>
@@ -486,7 +509,8 @@ SUNRPC：避免在向可达服务器传输 UDP 时发生软锁死
 对于那些表示无法访问的服务器的错误，call_transmit_status() 应该像以前一样回退到 call_status()。这样做不会导致之前补丁所避免的“雷鸣般的洪流”，因为 call_status() 会插入一个延迟。
 ```
 -->
-<h1 id="下一步计划">下一步计划</h1>
+<h1 data-number="7" id="下一步计划"><span
+class="header-section-number">7</span> 下一步计划</h1>
 <p>使用以下脚本，下次再复现出soft
 lockup后，打开调试开头收集更多的nfs和rpc的日志:</p>
 <div class="sourceCode" id="cb22"><pre

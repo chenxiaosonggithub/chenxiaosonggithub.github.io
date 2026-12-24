@@ -129,14 +129,20 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#调试" id="toc-调试">调试</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#调试" id="toc-调试"><span
+class="toc-section-number">2</span> 调试</a></li>
 <li><a href="#userspace-open-file-short-time"
-id="toc-userspace-open-file-short-time">用户态快速打开关闭文件</a></li>
-<li><a href="#kernl-open-file" id="toc-kernl-open-file">内核打开文件</a>
+id="toc-userspace-open-file-short-time"><span
+class="toc-section-number">3</span> 用户态快速打开关闭文件</a></li>
+<li><a href="#kernl-open-file" id="toc-kernl-open-file"><span
+class="toc-section-number">4</span> 内核打开文件</a>
 <ul>
-<li><a href="#构造" id="toc-构造">构造</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#构造" id="toc-构造"><span
+class="toc-section-number">4.1</span> 构造</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">4.2</span> 代码分析</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -159,9 +165,11 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>卸载nfsv3挂载点时报错<code>device is busy</code>，但用<code>lsof +D &lt;挂载点&gt;</code>和<code>fuser -m &lt;挂载点&gt;</code>都无法找到使用挂载点的进程。</p>
-<h1 id="调试">调试</h1>
+<h1 data-number="2" id="调试"><span
+class="header-section-number">2</span> 调试</h1>
 <p>用以下命令打开nfs日志开关（参考<a
 href="https://chenxiaosong.com/course/nfs/debug.html#log">《nfs调试方法》</a>）:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0xFFFF <span class="op">&gt;</span> /proc/sys/sunrpc/nfs_debug</span>
@@ -180,7 +188,8 @@ href="https://chenxiaosong.com/course/kernel/debug#kprobe">《内核调试方法
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># echo &quot;-:p_${kprobe_func_name}&quot; &gt;&gt; kprobe_events</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="op">&gt;</span> trace <span class="co"># 清除trace信息</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> trace_pipe</span></code></pre></div>
-<h1 id="userspace-open-file-short-time">用户态快速打开关闭文件</h1>
+<h1 data-number="3" id="userspace-open-file-short-time"><span
+class="header-section-number">3</span> 用户态快速打开关闭文件</h1>
 <p>挂载:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> vers=3 localhost:/tmp /mnt</span></code></pre></div>
 <p>在用户态通过创建两个线程，不断打开又关闭文件，编译运行<a
@@ -195,8 +204,10 @@ href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/nfs/src/thread
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">thread-open-fil-956</span>   <span class="pp">[</span><span class="ss">010</span><span class="pp">]</span> ....  7723.365916: p_nfs_file_open: <span class="er">(</span><span class="ex">nfs_file_open+0x0/0x60</span> <span class="pp">[</span><span class="ss">nfs</span><span class="pp">]</span><span class="kw">)</span></span></code></pre></div>
 <p><code>956</code>是线程id，用以下命令查看完整的进程名:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ps</span> <span class="at">-eLf</span> <span class="kw">|</span> <span class="fu">grep</span> 956</span></code></pre></div>
-<h1 id="kernl-open-file">内核打开文件</h1>
-<h2 id="构造">构造</h2>
+<h1 data-number="4" id="kernl-open-file"><span
+class="header-section-number">4</span> 内核打开文件</h1>
+<h2 data-number="4.1" id="构造"><span
+class="header-section-number">4.1</span> 构造</h2>
 <p>在内核空间打开文件，用<code>lsof +D &lt;挂载点&gt;</code>和<code>fuser -m &lt;挂载点&gt;</code>无法找到进程。</p>
 <p>源码文件如下:</p>
 <ul>
@@ -229,7 +240,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">rmmod</span> kernel_open_file <span class="co"># 在内核中关闭文件</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">umount</span> /mnt <span class="co"># 正常卸载，不报错</span></span></code></pre></div>
-<h2 id="代码分析">代码分析</h2>
+<h2 data-number="4.2" id="代码分析"><span
+class="header-section-number">4.2</span> 代码分析</h2>
 <!--
 系统调用的跟踪调试请查看[《文件系统延迟卸载》]()。
 -->

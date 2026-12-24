@@ -129,9 +129,12 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#vmcore分析" id="toc-vmcore分析">vmcore分析</a></li>
-<li><a href="#修复补丁" id="toc-修复补丁">修复补丁</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#vmcore分析" id="toc-vmcore分析"><span
+class="toc-section-number">2</span> vmcore分析</a></li>
+<li><a href="#修复补丁" id="toc-修复补丁"><span
+class="toc-section-number">3</span> 修复补丁</a></li>
 </ul>
 </nav>
 <p><a
@@ -153,7 +156,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p><code>dmesg</code>日志如下:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[172602.460977]</span> Unable to handle kernel NULL pointer dereference at virtual address 0000000000000028</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">[172602.470254]</span> Mem abort info:</span>
@@ -205,7 +209,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="ex">[172602.818696]</span> SMP: stopping secondary CPUs</span>
 <span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="ex">[172602.827904]</span> Starting crashdump kernel...</span>
 <span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="ex">[172602.832332]</span> Bye!</span></code></pre></div>
-<h1 id="vmcore分析">vmcore分析</h1>
+<h1 data-number="2" id="vmcore分析"><span
+class="header-section-number">2</span> vmcore分析</h1>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">faddr2line</span> usr/lib/debug/lib/modules/4.19.90-25.17.v2101.osc.ky10.aarch64/kernel/fs/nfs/nfsv3.ko.debug __nfs3_proc_setacls+0x4c/0x328</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">__nfs3_proc_setacls+0x4c/0x328:</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">NFS_SB</span> 于 /usr/src/debug/kernel-4.19.90/linux-4.19.90-25.17.v2101.osc.ky10.aarch64/./include/linux/nfs_fs.h:253</span>
@@ -336,7 +341,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="ex">...</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div>
 <p>这也从另一个角度证明了<code>nfs3_proc_setacls()</code>和<code>__nfs3_proc_setacls()</code>函数中传入的<code>struct inode</code>为空指针。</p>
-<h1 id="修复补丁">修复补丁</h1>
+<h1 data-number="3" id="修复补丁"><span
+class="header-section-number">3</span> 修复补丁</h1>
 <p><a
 href="https://chenxiaosong.com/course/nfs/patch/patchset-nfs_instantiate-might-succeed-leaving-dentry-negative-unhashed.html"><code>patchset: nfs_instantiate() might succeed leaving dentry negative unhashed</code></a></p>
 <script type="module">

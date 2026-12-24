@@ -129,29 +129,38 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#几个概念" id="toc-几个概念">几个概念</a></li>
-<li><a href="#中断简介" id="toc-中断简介">中断简介</a></li>
-<li><a href="#中断处理程序" id="toc-中断处理程序">中断处理程序</a>
+<li><a href="#几个概念" id="toc-几个概念"><span
+class="toc-section-number">1</span> 几个概念</a></li>
+<li><a href="#中断简介" id="toc-中断简介"><span
+class="toc-section-number">2</span> 中断简介</a></li>
+<li><a href="#中断处理程序" id="toc-中断处理程序"><span
+class="toc-section-number">3</span> 中断处理程序</a>
 <ul>
-<li><a href="#注册中断处理程序"
-id="toc-注册中断处理程序">注册中断处理程序</a></li>
-<li><a href="#释放中断处理程序"
-id="toc-释放中断处理程序">释放中断处理程序</a></li>
-<li><a href="#编写中断处理程序"
-id="toc-编写中断处理程序">编写中断处理程序</a></li>
-<li><a href="#中断处理程序的实现"
-id="toc-中断处理程序的实现">中断处理程序的实现</a></li>
+<li><a href="#注册中断处理程序" id="toc-注册中断处理程序"><span
+class="toc-section-number">3.1</span> 注册中断处理程序</a></li>
+<li><a href="#释放中断处理程序" id="toc-释放中断处理程序"><span
+class="toc-section-number">3.2</span> 释放中断处理程序</a></li>
+<li><a href="#编写中断处理程序" id="toc-编写中断处理程序"><span
+class="toc-section-number">3.3</span> 编写中断处理程序</a></li>
+<li><a href="#中断处理程序的实现" id="toc-中断处理程序的实现"><span
+class="toc-section-number">3.4</span> 中断处理程序的实现</a></li>
 </ul></li>
-<li><a href="#procinterrupts"
-id="toc-procinterrupts"><code>/proc/interrupts</code></a></li>
-<li><a href="#中断控制" id="toc-中断控制">中断控制</a></li>
-<li><a href="#下半部" id="toc-下半部">下半部</a>
+<li><a href="#procinterrupts" id="toc-procinterrupts"><span
+class="toc-section-number">4</span>
+<code>/proc/interrupts</code></a></li>
+<li><a href="#中断控制" id="toc-中断控制"><span
+class="toc-section-number">5</span> 中断控制</a></li>
+<li><a href="#下半部" id="toc-下半部"><span
+class="toc-section-number">6</span> 下半部</a>
 <ul>
-<li><a href="#软中断" id="toc-软中断">软中断</a></li>
-<li><a href="#tasklet" id="toc-tasklet">tasklet</a></li>
-<li><a href="#工作队列" id="toc-工作队列">工作队列</a></li>
-<li><a href="#threaded_irq"
-id="toc-threaded_irq"><code>threaded_irq</code></a></li>
+<li><a href="#软中断" id="toc-软中断"><span
+class="toc-section-number">6.1</span> 软中断</a></li>
+<li><a href="#tasklet" id="toc-tasklet"><span
+class="toc-section-number">6.2</span> tasklet</a></li>
+<li><a href="#工作队列" id="toc-工作队列"><span
+class="toc-section-number">6.3</span> 工作队列</a></li>
+<li><a href="#threaded_irq" id="toc-threaded_irq"><span
+class="toc-section-number">6.4</span> <code>threaded_irq</code></a></li>
 </ul></li>
 </ul>
 </nav>
@@ -174,7 +183,8 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
     theme: 'default'
   });
 </script>
-<h1 id="几个概念">几个概念</h1>
+<h1 data-number="1" id="几个概念"><span
+class="header-section-number">1</span> 几个概念</h1>
 <ul>
 <li>中断（interrupt）:
 定义为一个事件，该事件改变cpu执行的指令顺序，分为同步中断和异步中断。同步（synchronous）中断:
@@ -206,7 +216,8 @@ interrupt），注意软件中断和中断下半部的软中断（softirq）不�
 执行系统调用和给调试程序通报一个特定的事件。</li>
 </ul></li>
 </ul>
-<h1 id="中断简介">中断简介</h1>
+<h1 data-number="2" id="中断简介"><span
+class="header-section-number">2</span> 中断简介</h1>
 <p>连接到计算机的硬件有很多，如硬盘、鼠标、键盘等，cpu的速度比这些外围硬件设备高出几个数量级，轮询（polling）会让内核做很多无用功，所以需要中断这种机制让硬件在需要时通知内核。中断本质上是一种电信号，硬件设备在生成中断时不考虑与cpu的时钟同步，也就是中断随时可以产生，内核随时可能会被新来的中断打断。硬件设备产生的电信号直接送入中断控制器（interrupt
 controller
 unit，简单的电子芯片）的输入引脚。不同设备对应的中断不同，每个中断对应一个中断号，又叫中断请求（Interrupt
@@ -222,8 +233,10 @@ context），又叫原子上下文中，不可阻塞，<code>current</code>宏�
 half）和下半部（bottom
 half）。上半部做有严格时限的工作，如对中断应答或复位硬件，这时所有中断都被禁止。能稍后完成的工作推迟到下半部。</p>
 <p>另外，曾经有次面试被问到“Linux内核是否支持中断嵌套“，正确答案是”不支持“，我当时回答错了呢。中断嵌套是指高优先级中断可以抢占正在执行的低优先级中断。</p>
-<h1 id="中断处理程序">中断处理程序</h1>
-<h2 id="注册中断处理程序">注册中断处理程序</h2>
+<h1 data-number="3" id="中断处理程序"><span
+class="header-section-number">3</span> 中断处理程序</h1>
+<h2 data-number="3.1" id="注册中断处理程序"><span
+class="header-section-number">3.1</span> 注册中断处理程序</h2>
 <p>通过<code>request_irq()</code>注册一个中断处理程序，注意<code>request_irq()</code>函数会睡眠:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * request_irq - 为中断线添加处理程序</span></span>
@@ -311,7 +324,8 @@ half）。上半部做有严格时限的工作，如对中断应答或复位硬�
 <span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="pp">#define IRQF_NO_DEBUG           </span><span class="bn">0x00100000</span></span>
 <span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="pp">#define IRQF_TIMER              </span><span class="op">(</span><span class="pp">__IRQF_TIMER </span><span class="op">|</span><span class="pp"> IRQF_NO_SUSPEND </span><span class="op">|</span><span class="pp"> IRQF_NO_THREAD</span><span class="op">)</span></span></code></pre></div>
-<h2 id="释放中断处理程序">释放中断处理程序</h2>
+<h2 data-number="3.2" id="释放中断处理程序"><span
+class="header-section-number">3.2</span> 释放中断处理程序</h2>
 <div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"> *      free_irq - 释放通过 request_irq 分配的中断</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"> *      </span><span class="an">@irq:</span><span class="co"> 要释放的中断线</span></span>
@@ -327,7 +341,8 @@ half）。上半部做有严格时限的工作，如对中断应答或复位硬�
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"> *      返回传递给 request_irq 的 devname 参数。</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="dt">const</span> <span class="dt">void</span> <span class="op">*</span>free_irq<span class="op">(</span><span class="dt">unsigned</span> <span class="dt">int</span> irq<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>dev_id<span class="op">)</span></span></code></pre></div>
-<h2 id="编写中断处理程序">编写中断处理程序</h2>
+<h2 data-number="3.3" id="编写中断处理程序"><span
+class="header-section-number">3.3</span> 编写中断处理程序</h2>
 <p>举个例子:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> irqreturn_t tg3_test_isr<span class="op">(</span><span class="dt">int</span> irq<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>dev_id<span class="op">)</span></span></code></pre></div>
 <p>返回值定义如下:</p>
@@ -351,7 +366,8 @@ half）。上半部做有严格时限的工作，如对中断应答或复位硬�
 <div class="sourceCode" id="cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>retval <span class="op">=</span> request_irq<span class="op">(</span>rtc_irq<span class="op">,</span> efw<span class="op">,</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                <span class="dv">0</span><span class="op">,</span> dev_name<span class="op">(&amp;</span>cmos_rtc<span class="op">.</span>rtc<span class="op">-&gt;</span>dev<span class="op">),</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                cmos_rtc<span class="op">.</span>rtc<span class="op">);</span></span></code></pre></div>
-<h2 id="中断处理程序的实现">中断处理程序的实现</h2>
+<h2 data-number="3.4" id="中断处理程序的实现"><span
+class="header-section-number">3.4</span> 中断处理程序的实现</h2>
 <p>中断处理系统的实现依赖于cpu、中断控制器的类型、体系结构的设计、机器本身。</p>
 <p>中断从硬件到内核的路径:</p>
 <ul>
@@ -370,7 +386,9 @@ controller unit）。</li>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>            handle_irq_event_percpu</span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>              __handle_irq_event_percpu</span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>              add_interrupt_randomness</span></code></pre></div>
-<h1 id="procinterrupts"><code>/proc/interrupts</code></h1>
+<h1 data-number="4" id="procinterrupts"><span
+class="header-section-number">4</span>
+<code>/proc/interrupts</code></h1>
 <p>为了便于观察，我们以单核cpu为例:</p>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>           <span class="ex">CPU0</span>       </span>
@@ -423,7 +441,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  proc_reg_read_iter</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    seq_read_iter</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>      show_interrupts</span></code></pre></div>
-<h1 id="中断控制">中断控制</h1>
+<h1 data-number="5" id="中断控制"><span
+class="header-section-number">5</span> 中断控制</h1>
 <p>控制中断系统是为了提供同步，通过禁止中断，可以确保某个中断处理程序不会抢占当前代码，还可以禁止内核抢占，但不能防止其他cpu的并发访问，禁止中断只能防止其他中断处理程序的并发访问。</p>
 <p>禁止和激活当前处理器的本地中断，可以在中断上下文和进程上下文中使用:</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>local_irq_disable<span class="op">();</span> <span class="co">// 禁止当前cpu本地中断</span></span>
@@ -457,7 +476,8 @@ out）指定中断线，可以在中断上下文和进程上下文中使用，�
 <span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="pp">#define in_hardirq</span><span class="op">()</span><span class="pp">            </span><span class="op">(</span><span class="pp">hardirq_count</span><span class="op">())</span></span>
 <span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="pp">#define in_serving_softirq</span><span class="op">()</span><span class="pp">    </span><span class="op">(</span><span class="pp">softirq_count</span><span class="op">()</span><span class="pp"> </span><span class="op">&amp;</span><span class="pp"> SOFTIRQ_OFFSET</span><span class="op">)</span></span>
 <span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="pp">#define in_task</span><span class="op">()</span><span class="pp">               </span><span class="op">(!(</span><span class="pp">in_nmi</span><span class="op">()</span><span class="pp"> </span><span class="op">|</span><span class="pp"> in_hardirq</span><span class="op">()</span><span class="pp"> </span><span class="op">|</span><span class="pp"> in_serving_softirq</span><span class="op">()))</span></span></code></pre></div>
-<h1 id="下半部">下半部</h1>
+<h1 data-number="6" id="下半部"><span
+class="header-section-number">6</span> 下半部</h1>
 <p>中断处理程序（又叫上半部，top
 half）执行时，最好的情况下，与该中断同级的中断（当然包括当前的中断线）会被屏蔽，中断处理程序要执行得越快越好，中断处理程序所做的事情越少越好，但至少要操作硬件对中断进行确认、有时要从硬件copy数据等，中断处理程序只能作为整个硬件处理流程的一部分，下半部（bottom
 half）执行与中断处理密切相关但中断处理程序本身不处理的工作。上半部和下半部的工作划分:</p>
@@ -484,7 +504,8 @@ half）执行与中断处理密切相关但中断处理程序本身不处理的�
 也是软中断的一种（<code>TIMER_SOFTIRQ</code>），如果需要在确定的时间点运行某个操作，可以尝试使用定时器。</li>
 </ul>
 <p>软中断和tasklet处于中断上下文中（所以不能休眠），工作队列和<code>threaded_irq</code>处于进程上下文中。</p>
-<h2 id="软中断">软中断</h2>
+<h2 data-number="6.1" id="软中断"><span
+class="header-section-number">6.1</span> 软中断</h2>
 <p>软中断（softirq）使用得比较少，网络和scsi子系统直接使用了软中断，内核定时器和tasklet都是基于软中断的。一个软中断不会抢占另一个软中断，软中断只能被中断处理程序抢占，软中断处理程序执行时当前cpu上的软中断被禁止，但其他软中断可以（相同类型的软中断也可以）在其他cpu上同时执行，所以要有严格的锁保护。</p>
 <p>用以下结构表示:</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* softirq 掩码和活动字段已移动到 irq_cpustat_t 中</span></span>
@@ -525,7 +546,8 @@ half）执行与中断处理密切相关但中断处理程序本身不处理的�
 <div class="sourceCode" id="cb22"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> local_bh_disable<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">// 嵌套使用时最后一个local_bh_enable激活下半部</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> local_bh_enable<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span></code></pre></div>
-<h2 id="tasklet">tasklet</h2>
+<h2 data-number="6.2" id="tasklet"><span
+class="header-section-number">6.2</span> tasklet</h2>
 <p>tasklet是用软中断实现的下半部机制（<code>HI_SOFTIRQ</code>和<code>TASKLET_SOFTIRQ</code>），注意名字中虽然有task，但和进程（任务）没有任何关系。</p>
 <div class="sourceCode" id="cb23"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Tasklets --- BH的多线程类比。</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -577,7 +599,8 @@ half）执行与中断处理密切相关但中断处理程序本身不处理的�
 <span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> tasklet_enable<span class="op">(</span><span class="kw">struct</span> tasklet_struct <span class="op">*</span>t<span class="op">)</span></span>
 <span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="co">// 从挂起的队列中移去已调度的tasklet，先等待tasklet执行完成再移去，只能在进程上下文中使用（会休眠）</span></span>
 <span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> tasklet_kill<span class="op">(</span><span class="kw">struct</span> tasklet_struct <span class="op">*</span>t<span class="op">)</span></span></code></pre></div>
-<h2 id="工作队列">工作队列</h2>
+<h2 data-number="6.3" id="工作队列"><span
+class="header-section-number">6.3</span> 工作队列</h2>
 <p>工作队列（work
 queue）把工作交给内核线程执行，在进程上下文中，允许重新调度和休眠。</p>
 <p>工作队列子系统提供了默认的工作者线程（worker
@@ -633,7 +656,8 @@ thread），在<code>workqueue_init_early()</code>中创建了<code>system_wq</c
 <span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> queue_delayed_work<span class="op">(</span><span class="kw">struct</span> workqueue_struct <span class="op">*</span>wq<span class="op">,</span> <span class="kw">struct</span> delayed_work <span class="op">*</span>dwork<span class="op">,</span> <span class="dt">unsigned</span> <span class="dt">long</span> delay<span class="op">)</span></span>
 <span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="co">// 刷新指定的工作队列</span></span>
 <span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>flush_workqueue<span class="op">(</span>wq<span class="op">)</span></span></code></pre></div>
-<h2 id="threaded_irq"><code>threaded_irq</code></h2>
+<h2 data-number="6.4" id="threaded_irq"><span
+class="header-section-number">6.4</span> <code>threaded_irq</code></h2>
 <p>以下两个函数中，<code>handler</code>函数执行于中断上下文，<code>thread_fn</code>函数执行于内核线程（进程上下文），如果<code>handler</code>函数返回<code>IRQ_WAKE_THREAD</code>，<code>thread_fn</code>函数会被执行。</p>
 <div class="sourceCode" id="cb37"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="co"> *      request_threaded_irq - 分配一个中断线</span></span>

@@ -129,24 +129,37 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#解析vmcore" id="toc-解析vmcore">解析vmcore</a>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#解析vmcore" id="toc-解析vmcore"><span
+class="toc-section-number">2</span> 解析vmcore</a>
 <ul>
-<li><a href="#准备" id="toc-准备">准备</a></li>
+<li><a href="#准备" id="toc-准备"><span
+class="toc-section-number">2.1</span> 准备</a></li>
 <li><a href="#寻找nfs_unlock_request参数req的值"
-id="toc-寻找nfs_unlock_request参数req的值">寻找<code>nfs_unlock_request()</code>参数<code>req</code>的值</a></li>
+id="toc-寻找nfs_unlock_request参数req的值"><span
+class="toc-section-number">2.2</span>
+寻找<code>nfs_unlock_request()</code>参数<code>req</code>的值</a></li>
 </ul></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
-<li><a href="#补丁" id="toc-补丁">补丁</a></li>
-<li><a href="#debug" id="toc-debug">调试</a></li>
-<li><a href="#构造复现" id="toc-构造复现">构造复现</a>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">3</span> 代码分析</a></li>
+<li><a href="#补丁" id="toc-补丁"><span
+class="toc-section-number">4</span> 补丁</a></li>
+<li><a href="#debug" id="toc-debug"><span
+class="toc-section-number">5</span> 调试</a></li>
+<li><a href="#构造复现" id="toc-构造复现"><span
+class="toc-section-number">6</span> 构造复现</a>
 <ul>
 <li><a href="#让内核执行到nfs_redirty_request所做的修改"
-id="toc-让内核执行到nfs_redirty_request所做的修改">让内核执行到<code>nfs_redirty_request()</code>所做的修改</a></li>
+id="toc-让内核执行到nfs_redirty_request所做的修改"><span
+class="toc-section-number">6.1</span>
+让内核执行到<code>nfs_redirty_request()</code>所做的修改</a></li>
 <li><a href="#在nfs_redirty_request中delay"
-id="toc-在nfs_redirty_request中delay">在<code>nfs_redirty_request()</code>中delay</a></li>
-<li><a href="#触发invalidatepage"
-id="toc-触发invalidatepage">触发invalidatepage</a></li>
+id="toc-在nfs_redirty_request中delay"><span
+class="toc-section-number">6.2</span>
+在<code>nfs_redirty_request()</code>中delay</a></li>
+<li><a href="#触发invalidatepage" id="toc-触发invalidatepage"><span
+class="toc-section-number">6.3</span> 触发invalidatepage</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -169,7 +182,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p><a
 href="https://access.redhat.com/solutions/1455633">redhat遇到的类似问题</a>。</p>
 <p>重点强调一下一个可能有用的线索: nfs client系统日志写到nfs
@@ -220,10 +234,12 @@ server，client定期进行日志切割，先锁定原日志文件（如<code>me
 <span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="ex">[2305678.518714]</span>  worker_thread+0x30/0x390</span>
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="ex">[2305678.525743]</span>  kthread+0x113/0x130</span>
 <span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="ex">[2305678.532686]</span>  ret_from_fork+0x35/0x40</span></code></pre></div>
-<h1 id="解析vmcore">解析vmcore</h1>
+<h1 data-number="2" id="解析vmcore"><span
+class="header-section-number">2</span> 解析vmcore</h1>
 <p><a
 href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/nfs/4.19-bug-in-nfs_unlock_request-vmcore.md">详细的crash命令输出信息请点击这里查看</a>。</p>
-<h2 id="准备">准备</h2>
+<h2 data-number="2.1" id="准备"><span
+class="header-section-number">2.1</span> 准备</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">md5sum</span> vmcore</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 4d708113fe3f28fa0fd3ef88c5b3f0e3  vmcore # 其中一个vmcore</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -237,8 +253,9 @@ href="https://gitee.com/chenxiaosonggitee/tmp/blob/master/gnu-linux/nfs/4.19-bug
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfs</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfsv3</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> mod <span class="at">-s</span> nfsv4</span></code></pre></div>
-<h2
-id="寻找nfs_unlock_request参数req的值">寻找<code>nfs_unlock_request()</code>参数<code>req</code>的值</h2>
+<h2 data-number="2.2" id="寻找nfs_unlock_request参数req的值"><span
+class="header-section-number">2.2</span>
+寻找<code>nfs_unlock_request()</code>参数<code>req</code>的值</h2>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> bt</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">PID:</span> 3930345  TASK: ffff9c13db3bdf00  CPU: 30  COMMAND: <span class="st">&quot;java&quot;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a> <span class="co">#0 [ffffb2f160b236a0] machine_kexec at ffffffff8e45adde</span></span>
@@ -348,7 +365,8 @@ RDI，RSI，RDX，RCX，R8，R9，可以看出<code>nfs_unlock_request()</code>�
 <span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a><span class="ex">ffffb2f160b23a98:</span> fffffb9dd6f34dc0 <span class="co"># 不是slab</span></span></code></pre></div>
 <p><code>struct nfs_page</code>结构体中的引用计数为<code>1</code>，<code>wb_flags</code>值为<code>0x12</code>（二进制<code>0b10010</code>，设置了<code>PG_MAPPED</code>和<code>PG_INODE_REF</code>）。</p>
 <p>从下面的代码分析可知，这里正常情况下<code>wb_flags</code>值为<code>0x13</code>，引用计数为<code>2</code>。</p>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="3" id="代码分析"><span
+class="header-section-number">3</span> 代码分析</h1>
 <p>在nfs中只有在<code>nfs_unlock_request()</code>一个地方清除<code>PG_BUSY</code>位，发生panic肯定是两次执行到了<code>nfs_unlock_request()</code>函数。
 正常情况下执行<code>nfs_redirty_request()</code>前会先执行<code>nfs_lock_and_join_requests()</code>，<code>nfs_lock_and_join_requests()</code>中引用计数变为<code>2</code>，<code>wb_flags</code>变为<code>0x13</code>。</p>
 <p>从前面的vmcore解释中可知崩溃时<code>struct nfs_page</code>结构体中的引用计数为<code>1</code>，<code>wb_flags</code>值为<code>0x12</code>（二进制<code>0b10010</code>，设置了<code>PG_MAPPED</code>和<code>PG_INODE_REF</code>）。初步怀疑是在另一个并行执行的进程中同时操作了减引用计数和清除<code>wb_flags</code>的<code>PG_BUSY</code>位，同时执行这两个操作的函数是<code>nfs_unlock_and_release_request()</code>。</p>
@@ -509,7 +527,8 @@ RDI，RSI，RDX，RCX，R8，R9，可以看出<code>nfs_unlock_request()</code>�
 <span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a>  nfs_setup_write_request</span>
 <span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a>    nfs_try_to_update_request</span>
 <span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a>      nfs_unlock_and_release_request</span></code></pre></div>
-<h1 id="补丁">补丁</h1>
+<h1 data-number="4" id="补丁"><span
+class="header-section-number">4</span> 补丁</h1>
 <p>查找含有函数关键字的相关补丁:</p>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log origin/master <span class="at">--oneline</span> <span class="at">--date</span><span class="op">=</span>short <span class="at">--format</span><span class="op">=</span><span class="st">&quot;%cd %h %s %an &lt;%ae&gt;&quot;</span> <span class="at">--grep</span><span class="op">=</span>nfs_end_page_writeback</span>
@@ -532,7 +551,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-L:nfs_unlock_request:fs</span>/nfs/pagelist.c</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># v5.16-rc1 43d20e80e288 NFS: Fix a few more clear_bit() instances that need release semantics</span></span></code></pre></div>
-<h1 id="debug">调试</h1>
+<h1 data-number="5" id="debug"><span
+class="header-section-number">5</span> 调试</h1>
 <p>补丁<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/nfs/src/0001-debug-nfs_unlock_request.patch"><code>0001-debug-nfs_unlock_request.patch</code></a>。</p>
 <p>编译并安装rpm包:</p>
@@ -543,10 +563,13 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="ex">grub2-set-default</span> <span class="st">&quot;Kylin Linux Advanced Server (4.19.90-25.44.v2101.fortest.ky10.x86_64) V10 (Halberd)&quot;</span></span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /boot/grub2/grubenv <span class="co"># 查看是否更改成功</span></span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sync</span> <span class="co"># 确保落盘</span></span></code></pre></div>
-<h1 id="构造复现">构造复现</h1>
+<h1 data-number="6" id="构造复现"><span
+class="header-section-number">6</span> 构造复现</h1>
 <p>还在尝试中，暂未构造出来。</p>
-<h2
-id="让内核执行到nfs_redirty_request所做的修改">让内核执行到<code>nfs_redirty_request()</code>所做的修改</h2>
+<h2 data-number="6.1"
+id="让内核执行到nfs_redirty_request所做的修改"><span
+class="header-section-number">6.1</span>
+让内核执行到<code>nfs_redirty_request()</code>所做的修改</h2>
 <p>内核做以下修改，写文件就能执行到<code>nfs_redirty_request()</code>:</p>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">---</span> a/fs/nfs/pagelist.c</span>
@@ -565,8 +588,9 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#
 <span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="ex">+</span></span>
 <span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">(</span><span class="ex">pgio-</span><span class="op">&gt;</span>pg_ops-<span class="op">&gt;</span>pg_get_mirror_count<span class="kw">)</span></span>
 <span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>                <span class="ex">mirror_count</span> = pgio-<span class="op">&gt;</span>pg_ops-<span class="op">&gt;</span>pg_get_mirror_count<span class="er">(</span><span class="ex">pgio,</span> req<span class="kw">);</span></span></code></pre></div>
-<h2
-id="在nfs_redirty_request中delay">在<code>nfs_redirty_request()</code>中delay</h2>
+<h2 data-number="6.2" id="在nfs_redirty_request中delay"><span
+class="header-section-number">6.2</span>
+在<code>nfs_redirty_request()</code>中delay</h2>
 <div class="sourceCode" id="cb14"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">---</span> a/fs/nfs/write.c</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">+++</span> b/fs/nfs/write.c</span>
@@ -580,7 +604,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>        <span class="ex">nfs_mark_request_dirty</span><span class="er">(</span><span class="ex">req</span><span class="kw">);</span></span>
 <span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>        <span class="ex">set_bit</span><span class="er">(</span><span class="ex">NFS_CONTEXT_RESEND_WRITES,</span> <span class="kw">&amp;</span><span class="ex">req-</span><span class="op">&gt;</span>wb_context-<span class="op">&gt;</span>flags<span class="kw">);</span></span>
 <span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>        <span class="ex">nfs_end_page_writeback</span><span class="er">(</span><span class="ex">req</span><span class="kw">);</span></span></code></pre></div>
-<h2 id="触发invalidatepage">触发invalidatepage</h2>
+<h2 data-number="6.3" id="触发invalidatepage"><span
+class="header-section-number">6.3</span> 触发invalidatepage</h2>
 <p><code>write.c</code>:</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdlib.h&gt;</span></span>

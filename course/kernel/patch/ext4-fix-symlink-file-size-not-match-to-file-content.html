@@ -130,13 +130,18 @@ file content</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#内核构造补丁" id="toc-内核构造补丁">内核构造补丁</a></li>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#内核构造补丁" id="toc-内核构造补丁"><span
+class="toc-section-number">2</span> 内核构造补丁</a></li>
 <li><a href="#修复补丁合入之前的现象"
-id="toc-修复补丁合入之前的现象">修复补丁合入之前的现象</a></li>
+id="toc-修复补丁合入之前的现象"><span
+class="toc-section-number">3</span> 修复补丁合入之前的现象</a></li>
 <li><a href="#修复补丁合入之后的现象"
-id="toc-修复补丁合入之后的现象">修复补丁合入之后的现象</a></li>
-<li><a href="#代码流程" id="toc-代码流程">代码流程</a></li>
+id="toc-修复补丁合入之后的现象"><span
+class="toc-section-number">4</span> 修复补丁合入之后的现象</a></li>
+<li><a href="#代码流程" id="toc-代码流程"><span
+class="toc-section-number">5</span> 代码流程</a></li>
 </ul>
 </nav>
 <p><a
@@ -158,7 +163,8 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[home]#</span> fsck.ext4  <span class="at">-fn</span>  ram0yb</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">e2fsck</span> 1.45.6 <span class="er">(</span><span class="ex">20-Mar-2020</span><span class="kw">)</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Pass</span> 1: Checking inodes, blocks, and sizes</span>
@@ -167,7 +173,8 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">Clear?</span> no</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">Entry</span> <span class="st">&#39;l3d&#39;</span> in /p3/d14/d1a <span class="er">(</span><span class="ex">3383</span><span class="kw">)</span> <span class="ex">has</span> an incorrect filetype <span class="er">(</span><span class="ex">was</span> 7, should be 0<span class="kw">)</span><span class="bu">.</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">Fix?</span> no</span></code></pre></div>
-<h1 id="内核构造补丁">内核构造补丁</h1>
+<h1 data-number="2" id="内核构造补丁"><span
+class="header-section-number">2</span> 内核构造补丁</h1>
 <div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>From edd845db91cb201343ce26bf4827a08dec213dac Mon Sep <span class="dv">17</span> <span class="bn">00</span><span class="op">:</span><span class="bn">00</span><span class="op">:</span><span class="bn">00</span> <span class="dv">2001</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>From<span class="op">:</span> ChenXiaoSong <span class="op">&lt;</span>chenxiaosongemail@foxmail<span class="op">.</span>com<span class="op">&gt;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>Date<span class="op">:</span> Sun<span class="op">,</span> <span class="dv">1</span> May <span class="dv">2022</span> <span class="dv">18</span><span class="op">:</span><span class="dv">54</span><span class="op">:</span><span class="dv">12</span> <span class="op">+</span><span class="dv">0</span><span class="er">800</span></span>
@@ -377,7 +384,8 @@ href="https://chenxiaosong.com/course/kernel/video.html">点击这里查看配�
 <span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a> <span class="kw">extern</span> <span class="dt">void</span> blk_queue_split<span class="op">(</span><span class="kw">struct</span> bio <span class="op">**);</span></span>
 <span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a><span class="op">--</span> </span>
 <span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a><span class="fl">2.25</span><span class="er">.1</span></span></code></pre></div>
-<h1 id="修复补丁合入之前的现象">修复补丁合入之前的现象</h1>
+<h1 data-number="3" id="修复补丁合入之前的现象"><span
+class="header-section-number">3</span> 修复补丁合入之前的现象</h1>
 <p>修复补丁: <a
 href="https://lore.kernel.org/all/20220321144438.201685-1-yebin10@huawei.com/"><code>a2b0b205d125 ext4: fix symlink file size not match to file content</code></a></p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">umount</span> /mnt</span>
@@ -441,7 +449,8 @@ href="https://lore.kernel.org/all/20220321144438.201685-1-yebin10@huawei.com/"><
 <span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
 <span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="co"># 1: ***** FILE SYSTEM WAS MODIFIED *****</span></span>
 <span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="co"># 1: 11/25600 files (9.1% non-contiguous), 1846/25600 blocks</span></span></code></pre></div>
-<h1 id="修复补丁合入之后的现象">修复补丁合入之后的现象</h1>
+<h1 data-number="4" id="修复补丁合入之后的现象"><span
+class="header-section-number">4</span> 修复补丁合入之后的现象</h1>
 <p>修复补丁: <a
 href="https://lore.kernel.org/all/20220321144438.201685-1-yebin10@huawei.com/">a2b0b205d125
 ext4: fix symlink file size not match to file content</a></p>
@@ -470,7 +479,8 @@ ext4: fix symlink file size not match to file content</a></p>
 <span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Found expected sequence 2, type 1 (descriptor block) at block 1</span></span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Found expected sequence 2, type 2 (commit block) at block 10</span></span>
 <span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co"># No magic number at block 11: end of journal.</span></span></code></pre></div>
-<h1 id="代码流程">代码流程</h1>
+<h1 data-number="5" id="代码流程"><span
+class="header-section-number">5</span> 代码流程</h1>
 <p>修复补丁: <a
 href="https://lore.kernel.org/all/20220321144438.201685-1-yebin10@huawei.com/">a2b0b205d125
 ext4: fix symlink file size not match to file content</a></p>

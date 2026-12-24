@@ -129,17 +129,26 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#补丁分析" id="toc-补丁分析">补丁分析</a></li>
-<li><a href="#调试" id="toc-调试">调试</a>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#补丁分析" id="toc-补丁分析"><span
+class="toc-section-number">2</span> 补丁分析</a></li>
+<li><a href="#调试" id="toc-调试"><span
+class="toc-section-number">3</span> 调试</a>
 <ul>
-<li><a href="#测试步骤" id="toc-测试步骤">测试步骤</a></li>
-<li><a href="#日志收集" id="toc-日志收集">日志收集</a></li>
-<li><a href="#kprobe" id="toc-kprobe">kprobe</a></li>
+<li><a href="#测试步骤" id="toc-测试步骤"><span
+class="toc-section-number">3.1</span> 测试步骤</a></li>
+<li><a href="#日志收集" id="toc-日志收集"><span
+class="toc-section-number">3.2</span> 日志收集</a></li>
+<li><a href="#kprobe" id="toc-kprobe"><span
+class="toc-section-number">3.3</span> kprobe</a></li>
 </ul></li>
-<li><a href="#抓包数据分析" id="toc-抓包数据分析">抓包数据分析</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
-<li><a href="#结论" id="toc-结论">结论</a></li>
+<li><a href="#抓包数据分析" id="toc-抓包数据分析"><span
+class="toc-section-number">4</span> 抓包数据分析</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">5</span> 代码分析</a></li>
+<li><a href="#结论" id="toc-结论"><span
+class="toc-section-number">6</span> 结论</a></li>
 </ul>
 </nav>
 <p><a
@@ -161,7 +170,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>NFS客户端采用NFSv4.2(vers=4.2)挂载时，tcpdump抓包发现，NFS服务端经常SEQUENCE
 返回 NFS4ERR_BADSESSION错误导致
 客户端主动DESTROY_SESSION和CREATE_SESSION，
@@ -172,24 +182,29 @@ client日志中打印了<code>NFS: nfs4_reclaim_open_state: Lock reclaim failed!
 <p>挂载参数:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="ex">ro,noexec,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,soft,proto=tcp,timeo=10,retrans=2,sec=sys,clientaddr=xx.xx.xx.xx,local_lock=none,addr=xx.xx.xx.xx</span><span class="kw">)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="ex">ro,noexec,relatime,vers=4.2,rsize=1048576,wsize=1048576,namlen=255,soft,proto=tcp,timeo=10,retrans=2,sec=sys,clientaddr=xx.xx.xx.xx,local_lock=none,addr=xx.xx.xx.xx</span><span class="kw">)</span></span></code></pre></div>
-<h1 id="补丁分析">补丁分析</h1>
+<h1 data-number="2" id="补丁分析"><span
+class="header-section-number">2</span> 补丁分析</h1>
 <p>关于打印日志<code>NFS: nfs4_reclaim_open_state: Lock reclaim failed!</code>，请查看<a
 href="https://chenxiaosong.com/course/nfs/patch/NFS-Improve-warning-message-when-locks-are-lost.html"><code>3e2910c7e23b NFS: Improve warning message when locks are lost.</code></a>，注意nfs4.0、4.1和4.2都会有这个打印。</p>
 <p>关于打印<code>NFSD: client xx.xx.xx.xx testing state ID with incorrect client ID</code>已经被补丁<code>663e36f07666 nfsd4: kill warnings on testing stateids with mismatched clientids</code>移除。</p>
-<h1 id="调试">调试</h1>
-<h2 id="测试步骤">测试步骤</h2>
+<h1 data-number="3" id="调试"><span
+class="header-section-number">3</span> 调试</h1>
+<h2 data-number="3.1" id="测试步骤"><span
+class="header-section-number">3.1</span> 测试步骤</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> something <span class="op">&gt;</span> /tmp/s_test/file <span class="co"># server</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 3 <span class="op">&gt;</span> /proc/sys/vm/drop_caches <span class="co"># server</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">tcpdump</span> <span class="at">--interface</span><span class="op">=</span>ens2 <span class="at">--buffer-size</span><span class="op">=</span>20480 <span class="at">-w</span> client1.cap <span class="kw">&amp;</span> <span class="co"># client1</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">tcpdump</span> <span class="at">--interface</span><span class="op">=</span>ens2 <span class="at">--buffer-size</span><span class="op">=</span>20480 <span class="at">-w</span> client2.cap <span class="kw">&amp;</span> <span class="co"># client2</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> ro,noexec,relatime,vers=4.2,rsize=1048576,wsize=1048576,namlen=255,soft,proto=tcp,timeo=10,retrans=2,sec=sys,local_lock=none 192.168.53.209:s_test /mnt <span class="co"># client1, client2</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /mnt/file <span class="co"># client1, client2</span></span></code></pre></div>
-<h2 id="日志收集">日志收集</h2>
+<h2 data-number="3.2" id="日志收集"><span
+class="header-section-number">3.2</span> 日志收集</h2>
 <p>打开server端的打印开关:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0x7FFF <span class="op">&gt;</span> /proc/sys/sunrpc/nfsd_debug <span class="co"># NFSDDBG_ALL</span></span></code></pre></div>
 <p>有以下打印:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">__find_in_sessionid_hashtbl:</span> session not found</span></code></pre></div>
-<h2 id="kprobe">kprobe</h2>
+<h2 data-number="3.3" id="kprobe"><span
+class="header-section-number">3.3</span> kprobe</h2>
 <p>kprobe跟踪函数:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /sys/kernel/debug/tracing/</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> available_filter_functions <span class="kw">|</span> <span class="fu">grep</span> __find_in_sessionid_hashtbl <span class="co"># 找不到</span></span>
@@ -230,7 +245,8 @@ href="https://chenxiaosong.com/course/nfs/patch/NFS-Improve-warning-message-when
 <span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="op">&gt;</span> trace <span class="co"># 清除trace信息</span></span>
 <span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> trace_pipe</span></code></pre></div>
-<h1 id="抓包数据分析">抓包数据分析</h1>
+<h1 data-number="4" id="抓包数据分析"><span
+class="header-section-number">4</span> 抓包数据分析</h1>
 <p>第一个执行<code>cat</code>命令的client端的抓包数据显示一切顺利:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">No.</span>     Time            Source          Destination   Protocol  Length  Info</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">44</span>      8.519424        192.168.53.211  192.168.53.209  NFS     242     V4 Call <span class="er">(</span><span class="ex">Reply</span> In 45<span class="kw">)</span> <span class="ex">ACCESS</span> FH: 0xda686b37, [Check: RD LU MD XT DL XAR XAW XAL]</span>
@@ -262,7 +278,8 @@ href="https://chenxiaosong.com/course/nfs/patch/NFS-Improve-warning-message-when
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="ex">77</span>      40.257721       192.168.53.210  192.168.53.209  NFS     258     V4 Call <span class="er">(</span><span class="ex">Reply</span> In 78<span class="kw">)</span> <span class="ex">READ_PLUS</span> StateID: 0x9bc8 Offset: 0 Len: 4096</span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="ex">78</span>      40.258192       192.168.53.209  192.168.53.210  NFS     202     V4 Reply <span class="er">(</span><span class="ex">Call</span> In 77<span class="kw">)</span> <span class="ex">READ_PLUS</span></span></code></pre></div>
 <p>后执行<code>cat</code>命令的client端，OPEN前先执行ACCESS，但却返回NFS4ERR_BADSESSION错误，接着重新建立连接，然后再执行和第一个client端一样的过程。</p>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="5" id="代码分析"><span
+class="header-section-number">5</span> 代码分析</h1>
 <p>client端的clientid里含有hostname，如果加载nfs模块时没有指定模块参数<code>nfs4_unique_id</code>，也没有设置<code>/sys/fs/nfs/net/nfs_client/identifier</code>的值，那么clientid的值就只取决于hostname，如果多个client的hostname一样，那么这些client的clientid也都一样。</p>
 <p>如果多个client的clientid一样，那么在第二个client执行挂载时，server端代码执行到<code>nfsd4_create_session()</code>时，就会因为与前一个client的clientid一样，而执行<code>unhash_client_locked()</code>销毁所有的sessionid，然后再生成新的sessionid。</p>
 <p>接着，第一个client再执行任何请求时，server端代码<code>find_in_sessionid_hashtbl()</code>找不到sessionid，就会重新建立连接。</p>
@@ -324,7 +341,8 @@ href="https://chenxiaosong.com/course/nfs/patch/NFS-Improve-warning-message-when
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    unhash_client</span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>      unhash_client_locked</span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>        list_del_init<span class="op">(&amp;</span>ses<span class="op">-&gt;</span>se_hash<span class="op">)</span></span></code></pre></div>
-<h1 id="结论">结论</h1>
+<h1 data-number="6" id="结论"><span
+class="header-section-number">6</span> 结论</h1>
 <p>当多个 NFS
 客户端使用相同的主机名时，默认的统一客户端字符串可能不够唯一，导致 NFS
 服务器无法区分不同的客户端。NFS

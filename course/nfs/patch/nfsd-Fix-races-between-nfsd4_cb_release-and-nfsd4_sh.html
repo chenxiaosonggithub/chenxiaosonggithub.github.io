@@ -130,9 +130,12 @@ nfsd4_cb_release() and nfsd4_shutdown_callback()</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#邮件内容" id="toc-邮件内容">邮件内容</a></li>
-<li><a href="#依赖补丁" id="toc-依赖补丁">依赖补丁</a></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a></li>
+<li><a href="#邮件内容" id="toc-邮件内容"><span
+class="toc-section-number">1</span> 邮件内容</a></li>
+<li><a href="#依赖补丁" id="toc-依赖补丁"><span
+class="toc-section-number">2</span> 依赖补丁</a></li>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">3</span> 代码分析</a></li>
 </ul>
 </nav>
 <p><a
@@ -154,7 +157,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="邮件内容">邮件内容</h1>
+<h1 data-number="1" id="邮件内容"><span
+class="header-section-number">1</span> 邮件内容</h1>
 <p><a
 href="https://lore.kernel.org/all/20191023214318.9350-1-trond.myklebust@hammerspace.com/"><code>2bbfed98a4d8 nfsd: Fix races between nfsd4_cb_release() and nfsd4_shutdown_callback()</code></a>
 邮件:</p>
@@ -192,12 +196,14 @@ href="https://lore.kernel.org/all/20191108175559.GD758@fieldses.org/">意外的�
 <p>讨论此补丁的相关邮件: <a
 href="https://lore.kernel.org/all/76C32636621C40EC87811F625761F2AF@alyakaslap/">nfsd:
 radix tree warning in nfs4_put_stid and kernel panic</a></p>
-<h1 id="依赖补丁">依赖补丁</h1>
+<h1 data-number="2" id="依赖补丁"><span
+class="header-section-number">2</span> 依赖补丁</h1>
 <p>4.19等低版本合入此补丁可能还要合入前置补丁<a
 href="https://chenxiaosong.com/course/nfs/patch/nfsd-minor-4.1-callback-cleanup.html"><code>12357f1b2c8e nfsd: minor 4.1 callback cleanup</code></a>。</p>
 <p>已被回退的后续修复补丁<a
 href="https://chenxiaosong.com/course/nfs/patch/NFSD-Reschedule-CB-operations-when-backchannel-rpc_c.html"><code>c1ccfcf1a9bf NFSD: Reschedule CB operations when backchannel rpc_clnt is shut down</code></a>。</p>
-<h1 id="代码分析">代码分析</h1>
+<h1 data-number="3" id="代码分析"><span
+class="header-section-number">3</span> 代码分析</h1>
 <p><code>struct nfs4_client</code>中增加一个字段<code>cl_cb_inflight</code>表示未完成的回调的个数，注意这个补丁的标题是说竞争发生在两个函数之间。我们先来看一下补丁合入前的竞争，<code>nfsd4_cb_release()</code>和<code>__destroy_client()</code>同时调用到<code>radix_tree_node_free()</code>，导致<code>rcu_head</code>在被释放之后又被释放了一次。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>nfsd4_cb_release</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// nfsd4_run_cb // 这里补丁合入前后没有变化</span></span>

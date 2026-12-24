@@ -129,13 +129,17 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#ntfs" id="toc-ntfs">ntfs</a></li>
-<li><a href="#vfat" id="toc-vfat">vfat</a></li>
-<li><a href="#ntfs3" id="toc-ntfs3">ntfs3</a></li>
+<li><a href="#ntfs" id="toc-ntfs"><span
+class="toc-section-number">1</span> ntfs</a></li>
+<li><a href="#vfat" id="toc-vfat"><span
+class="toc-section-number">2</span> vfat</a></li>
+<li><a href="#ntfs3" id="toc-ntfs3"><span
+class="toc-section-number">3</span> ntfs3</a></li>
 </ul>
 </nav>
 <p>这里记录一下微软的几个文件系统的一些笔记，稍微用了一下，也顺便发过两个ntfs相关的补丁。</p>
-<h1 id="ntfs">ntfs</h1>
+<h1 data-number="1" id="ntfs"><span
+class="header-section-number">1</span> ntfs</h1>
 <p>ntfs是只读文件系统，挂载步骤:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install ntfs-3g <span class="at">-y</span> <span class="co"># mkfs.ntfs</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">fdisk</span> /dev/sda <span class="co"># 新建分区 /dev/sda1</span></span>
@@ -153,7 +157,8 @@ href="https://syzkaller.appspot.com/bug?id=80913ff3e4962a46fcce7ffd4125fdd1b8e11
 <a
 href="https://lore.kernel.org/all/20220709064511.3304299-1-chenxiaosong2@huawei.com/"><code>ntfs: fix use-after-free in ntfs_ucsncmp()</code></a>。</li>
 </ul>
-<h1 id="vfat">vfat</h1>
+<h1 data-number="2" id="vfat"><span
+class="header-section-number">2</span> vfat</h1>
 <p>除了要打开<code>CONFIG_VFAT_FS</code>配置外，还要打开<code>CONFIG_NLS_ISO8859_1</code>等相关的配置。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install dosfstools <span class="at">-y</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">fdisk</span> /dev/sda <span class="co"># 新建分区 /dev/sda1</span></span>
@@ -163,7 +168,8 @@ href="https://lore.kernel.org/all/20220709064511.3304299-1-chenxiaosong2@huawei.
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> vfat <span class="at">-o</span> umask=124,uid=1000,gid=1000 /dev/sda1 /mnt <span class="co"># 1000是用户test的uid</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">chown</span> root file <span class="co"># 报错Operation not permitted，vfat无法修改文件权限</span></span></code></pre></div>
-<h1 id="ntfs3">ntfs3</h1>
+<h1 data-number="3" id="ntfs3"><span
+class="header-section-number">3</span> ntfs3</h1>
 <p>ntfs3是可读可写文件系统。挂载时指定<code>ntfs3</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> ntfs3 <span class="at">-o</span> umask=124,uid=1000,gid=1000 /dev/sda1 /mnt</span></code></pre></div>
 <script type="module">

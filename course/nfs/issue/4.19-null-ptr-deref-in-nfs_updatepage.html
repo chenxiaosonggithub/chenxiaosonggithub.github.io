@@ -129,28 +129,40 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#代码流程分析" id="toc-代码流程分析">代码流程分析</a></li>
-<li><a href="#修复方案" id="toc-修复方案">修复方案</a></li>
-<li><a href="#补丁分析" id="toc-补丁分析">补丁分析</a>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#代码流程分析" id="toc-代码流程分析"><span
+class="toc-section-number">2</span> 代码流程分析</a></li>
+<li><a href="#修复方案" id="toc-修复方案"><span
+class="toc-section-number">3</span> 修复方案</a></li>
+<li><a href="#补丁分析" id="toc-补丁分析"><span
+class="toc-section-number">4</span> 补丁分析</a>
 <ul>
-<li><a href="#最新的代码分析"
-id="toc-最新的代码分析">最新的代码分析</a></li>
-<li><a href="#回退的补丁" id="toc-回退的补丁">回退的补丁</a></li>
+<li><a href="#最新的代码分析" id="toc-最新的代码分析"><span
+class="toc-section-number">4.1</span> 最新的代码分析</a></li>
+<li><a href="#回退的补丁" id="toc-回退的补丁"><span
+class="toc-section-number">4.2</span> 回退的补丁</a></li>
 </ul></li>
-<li><a href="#构造复现" id="toc-构造复现">构造复现</a></li>
-<li><a href="#与maintainer的交流"
-id="toc-与maintainer的交流">与maintainer的交流</a></li>
-<li><a href="#vmcore解析" id="toc-vmcore解析">vmcore解析</a>
+<li><a href="#构造复现" id="toc-构造复现"><span
+class="toc-section-number">5</span> 构造复现</a></li>
+<li><a href="#与maintainer的交流" id="toc-与maintainer的交流"><span
+class="toc-section-number">6</span> 与maintainer的交流</a></li>
+<li><a href="#vmcore解析" id="toc-vmcore解析"><span
+class="toc-section-number">7</span> vmcore解析</a>
 <ul>
-<li><a href="#查看崩溃在哪一行"
-id="toc-查看崩溃在哪一行">查看崩溃在哪一行</a></li>
-<li><a href="#分析栈帧数据" id="toc-分析栈帧数据">分析栈帧数据</a>
+<li><a href="#查看崩溃在哪一行" id="toc-查看崩溃在哪一行"><span
+class="toc-section-number">7.1</span> 查看崩溃在哪一行</a></li>
+<li><a href="#分析栈帧数据" id="toc-分析栈帧数据"><span
+class="toc-section-number">7.2</span> 分析栈帧数据</a>
 <ul>
 <li><a href="#确认page-mapping为null"
-id="toc-确认page-mapping为null">确认<code>page-&gt;mapping</code>为<code>NULL</code></a></li>
+id="toc-确认page-mapping为null"><span
+class="toc-section-number">7.2.1</span>
+确认<code>page-&gt;mapping</code>为<code>NULL</code></a></li>
 <li><a href="#nfs_inode_add_request的第一个参数struct-inode-inode"
-id="toc-nfs_inode_add_request的第一个参数struct-inode-inode"><code>nfs_inode_add_request</code>的第一个参数<code>struct inode *inode</code></a></li>
+id="toc-nfs_inode_add_request的第一个参数struct-inode-inode"><span
+class="toc-section-number">7.2.2</span>
+<code>nfs_inode_add_request</code>的第一个参数<code>struct inode *inode</code></a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -174,7 +186,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>4.19内核在<code>nfs_updatepage</code>函数中发生空指针解引用。</p>
 <p>社区类似问题的邮件: <a
 href="https://lore.kernel.org/linux-nfs/6cbd9cf8-49e9-868e-6452-1da2498c1358@oracle.com/">nfs_page_async_flush
@@ -205,7 +218,8 @@ href="https://gitee.com/openeuler/kernel/issues/IAJ2ZJ">openEuler的issue</a>。
 <p>修复补丁: <a
 href="https://lore.kernel.org/all/20241209085410.601489-1-chenxiaosong@chenxiaosong.com/">[PATCH
 4.19] NFS: fix null-ptr-deref in nfs_inode_add_request()</a>。</p>
-<h1 id="代码流程分析">代码流程分析</h1>
+<h1 data-number="2" id="代码流程分析"><span
+class="header-section-number">2</span> 代码流程分析</h1>
 <p>因为合入了<a
 href="https://lore.kernel.org/all/20190407175912.23528-20-trond.myklebust@hammerspace.com/"><code>14bebe3c90b3 NFS: Don't interrupt file writeout due to fatal errors</code></a>补丁，<code>nfs_page_async_flush</code>函数中在发生致命错误时<code>page-&gt;mapping</code>被设置为空，而<code>nfs_page_async_flush</code>函数这时不返回错误码，导致<code>nfs_setup_write_request</code>函数中执行到<code>nfs_inode_add_request</code>函数，发生了空指针解引用。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>write</span>
@@ -256,18 +270,21 @@ href="https://lore.kernel.org/all/20190407175912.23528-20-trond.myklebust@hammer
 <span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>        mapping <span class="op">=</span> page_file_mapping<span class="op">(</span>req<span class="op">-&gt;</span>wb_page<span class="op">)</span></span>
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>          <span class="cf">return</span> page<span class="op">-&gt;</span>mapping</span>
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>        spin_lock<span class="op">(&amp;</span>mapping<span class="op">-&gt;</span>private_lock<span class="op">)</span> <span class="co">// mapping 为 NULL，发生空指针解引用</span></span></code></pre></div>
-<h1 id="修复方案">修复方案</h1>
+<h1 data-number="3" id="修复方案"><span
+class="header-section-number">3</span> 修复方案</h1>
 <p>回退补丁<a
 href="https://lore.kernel.org/all/20190407175912.23528-20-trond.myklebust@hammerspace.com/"><code>14bebe3c90b3 NFS: Don't interrupt file writeout due to fatal errors</code></a>。</p>
 <p>回退补丁后，<code>nfs_page_async_flush</code>函数中在发生致命错误时返回错误码，<code>nfs_setup_write_request</code>函数中不会执行到<code>nfs_inode_add_request</code>函数，从而解决空指针解引用问题。</p>
-<h1 id="补丁分析">补丁分析</h1>
+<h1 data-number="4" id="补丁分析"><span
+class="header-section-number">4</span> 补丁分析</h1>
 <p>补丁<a
 href="https://lore.kernel.org/all/20190407175912.23528-20-trond.myklebust@hammerspace.com/"><code>14bebe3c90b3 NFS: Don't interrupt file writeout due to fatal errors</code></a>所属的补丁集中还有以下几个相关的补丁:</p>
 <p><a
 href="https://lore.kernel.org/all/20190407175912.23528-21-trond.myklebust@hammerspace.com/"><code>22876f540bdf NFS: Don't call generic_error_remove_page() while holding locks</code></a></p>
 <p><a
 href="https://lore.kernel.org/all/20190407175912.23528-23-trond.myklebust@hammerspace.com/"><code>6fbda89b257f NFS: Replace custom error reporting mechanism with generic one</code></a></p>
-<h2 id="最新的代码分析">最新的代码分析</h2>
+<h2 data-number="4.1" id="最新的代码分析"><span
+class="header-section-number">4.1</span> 最新的代码分析</h2>
 <p>补丁集合入后，在最新的代码中,
 当<code>nfs_page_async_flush</code>中产生致命错误时，因为<code>nfs_page_assign_folio</code>中赋值了新的<code>folio</code>，<code>nfs_inode_add_request</code>中的<code>mapping</code>不会为空，从而不会发生空指针解引用的问题，也不会发生内存泄露。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>nfs_setup_write_request</span>
@@ -286,7 +303,8 @@ href="https://lore.kernel.org/all/20190407175912.23528-23-trond.myklebust@hammer
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>      <span class="kw">struct</span> address_space <span class="op">*</span>mapping <span class="op">=</span> folio_file_mapping<span class="op">(</span>folio<span class="op">)</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>      <span class="co">// 这个地方的mapping一定不会是NULL</span></span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>      spin_lock<span class="op">(&amp;</span>mapping<span class="op">-&gt;</span>private_lock<span class="op">)</span></span></code></pre></div>
-<h2 id="回退的补丁">回退的补丁</h2>
+<h2 data-number="4.2" id="回退的补丁"><span
+class="header-section-number">4.2</span> 回退的补丁</h2>
 <p>补丁<a
 href="https://lore.kernel.org/all/20190407175912.23528-20-trond.myklebust@hammerspace.com/"><code>14bebe3c90b3 NFS: Don't interrupt file writeout due to fatal errors</code></a>里描述的:
 不立刻上报回写错误，而是让<code>fsync</code>上报。</p>
@@ -296,7 +314,8 @@ href="https://chenxiaosong.com/course/kernel/my-patch/nfs-handle-writeback-error
 <p>而且这是一个重构补丁集，根本就没必要在这里加一个“Fixes:”标签，补丁集是为了改变一个机制，并不是为了解决一个bug。这个补丁之所以会被Greg
 Kroah-Hartman错误的单独合入到4.19中，就是因为nfs
 maintainer喜欢乱加“Fixes:”标签，这已经不是他第一次这样做了。</p>
-<h1 id="构造复现">构造复现</h1>
+<h1 data-number="5" id="构造复现"><span
+class="header-section-number">5</span> 构造复现</h1>
 <p>4.19代码合入补丁<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/nfs/src/0001-reproduce-4.19-null-ptr-deref-in-nfs_updatepage.patch">0001-reproduce-4.19-null-ptr-deref-in-nfs_updatepage.patch</a>。</p>
 <p>挂载nfs:</p>
@@ -309,7 +328,8 @@ href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/nfs/src/0001-r
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> something <span class="op">&gt;</span> /mnt/file <span class="kw">&amp;</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> something_else <span class="op">&gt;</span> /mnt/file <span class="kw">&amp;</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> something_else_again <span class="op">&gt;</span> /mnt/file <span class="kw">&amp;</span></span></code></pre></div>
-<h1 id="与maintainer的交流">与maintainer的交流</h1>
+<h1 data-number="6" id="与maintainer的交流"><span
+class="header-section-number">6</span> 与maintainer的交流</h1>
 <p><a
 href="https://lore.kernel.org/all/tencent_BEDA418B8BD86995FBF3E92D4F9F5D342C0A@qq.com/">Question
 about LTS 4.19 patch “89047634f5ce NFS: Don’t interrupt file writeout
@@ -325,8 +345,10 @@ due to fatal errors”</a></p>
 <p>打上这个补丁后是有问题的，会进入死循环，具体请查看<a
 href="https://chenxiaosong.com/course/nfs/issue/4.19-nfs-soft-lockup-in-nfs_wb_page.html">《4.19
 nfs_wb_page() soft lockup的问题》</a>。</p>
-<h1 id="vmcore解析">vmcore解析</h1>
-<h2 id="查看崩溃在哪一行">查看崩溃在哪一行</h2>
+<h1 data-number="7" id="vmcore解析"><span
+class="header-section-number">7</span> vmcore解析</h1>
+<h2 data-number="7.1" id="查看崩溃在哪一行"><span
+class="header-section-number">7.1</span> 查看崩溃在哪一行</h2>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看内核日志</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> dmesg <span class="kw">|</span> <span class="fu">less</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span>
@@ -360,9 +382,11 @@ nfs_wb_page() soft lockup的问题》</a>。</p>
 <span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a><span class="ex">ffffffff81c0a939</span> <span class="er">(</span><span class="ex">t</span><span class="kw">)</span> <span class="ex">nfs_inode_add_request+460</span> /home/sonvhi/chenxiaosong/code/4.19-stable/build/../include/linux/nfs_fs.h: 248</span></code></pre></div>
 <p><code>faddr2line</code>脚本解析是的<code>nfs_inode_add_request</code>函数中的774行，也就是发生问题的<code>spin_lock(&amp;mapping-&gt;private_lock)</code>之后的一行，看来解析还是有一点点的不准，不过不要紧，我们再看<code>dmesg</code>命令中的日志<code>RIP: 0010:_raw_spin_lock+0x1d/0x35</code>，就能确定确实是崩溃在773行<code>spin_lock(&amp;mapping-&gt;private_lock)</code>。</p>
 <p>另外，由crash的<code>dis -l</code>和<code>sym</code>命令定位到<code>include/linux/nfs_fs.h: 248</code>的<code>NFS_I()</code>函数，这就不知道为什么了，麻烦知道的朋友联系我。</p>
-<h2 id="分析栈帧数据">分析栈帧数据</h2>
-<h3
-id="确认page-mapping为null">确认<code>page-&gt;mapping</code>为<code>NULL</code></h3>
+<h2 data-number="7.2" id="分析栈帧数据"><span
+class="header-section-number">7.2</span> 分析栈帧数据</h2>
+<h3 data-number="7.2.1" id="确认page-mapping为null"><span
+class="header-section-number">7.2.1</span>
+确认<code>page-&gt;mapping</code>为<code>NULL</code></h3>
 <p>查看<code>nfs_inode_add_request</code>函数中的堆栈:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># -F[F]: 类似于 -f，不同之处在于当适用时以符号方式显示堆栈数据；如果堆栈数据引用了 slab cache 对象，将在方括号内显示 slab cache 的名称；在 ia64 架构上，将以符号方式替代参数寄存器的内容。如果输入 -F 两次，并且堆栈数据引用了 slab cache 对象，将同时显示地址和 slab cache 的名称在方括号中。</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> bt <span class="at">-FF</span></span>
@@ -436,8 +460,10 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#
 <span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="ex">SIZE:</span> 0x4</span></code></pre></div>
 <p>x86_64下整数参数使用的寄存器依次为:
 RDI，RSI，RDX，RCX，R8，R9，<code>_raw_spin_lock</code>只有一个参数，从栈中可以看到<code>RDI: 0000000000000002</code>，这个值是怎么来的呢？估计要看<code>nfs_inode_add_request</code>和<code>_raw_spin_lock</code>的反汇编。</p>
-<h3
-id="nfs_inode_add_request的第一个参数struct-inode-inode"><code>nfs_inode_add_request</code>的第一个参数<code>struct inode *inode</code></h3>
+<h3 data-number="7.2.2"
+id="nfs_inode_add_request的第一个参数struct-inode-inode"><span
+class="header-section-number">7.2.2</span>
+<code>nfs_inode_add_request</code>的第一个参数<code>struct inode *inode</code></h3>
 <p>我们再看一次跟<code>inode</code>有关的栈帧数据:</p>
 <div class="sourceCode" id="cb14"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">crash</span><span class="op">&gt;</span> bt <span class="at">-FF</span></span>

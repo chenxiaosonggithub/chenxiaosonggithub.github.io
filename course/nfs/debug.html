@@ -129,27 +129,34 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#log" id="toc-log">日志</a>
+<li><a href="#log" id="toc-log"><span
+class="toc-section-number">1</span> 日志</a>
 <ul>
-<li><a href="#mydebug模块打印"
-id="toc-mydebug模块打印"><code>mydebug</code>模块打印</a></li>
+<li><a href="#mydebug模块打印" id="toc-mydebug模块打印"><span
+class="toc-section-number">1.0.1</span>
+<code>mydebug</code>模块打印</a></li>
 </ul></li>
-<li><a href="#tracepoint" id="toc-tracepoint">tracepoint</a></li>
-<li><a href="#tcpdump" id="toc-tcpdump">tcpdump抓包</a></li>
-<li><a href="#重新挂载" id="toc-重新挂载">重新挂载</a></li>
-<li><a href="#crash-vmcore"
-id="toc-crash-vmcore">crash分析vmcore</a></li>
-<li><a href="#非特权源端口挂载"
-id="toc-非特权源端口挂载">非特权源端口挂载</a></li>
-<li><a href="#step" id="toc-step">问题定位步骤</a></li>
-<li><a href="#script" id="toc-script">调试脚本</a>
+<li><a href="#tracepoint" id="toc-tracepoint"><span
+class="toc-section-number">2</span> tracepoint</a></li>
+<li><a href="#tcpdump" id="toc-tcpdump"><span
+class="toc-section-number">3</span> tcpdump抓包</a></li>
+<li><a href="#重新挂载" id="toc-重新挂载"><span
+class="toc-section-number">4</span> 重新挂载</a></li>
+<li><a href="#crash-vmcore" id="toc-crash-vmcore"><span
+class="toc-section-number">5</span> crash分析vmcore</a></li>
+<li><a href="#非特权源端口挂载" id="toc-非特权源端口挂载"><span
+class="toc-section-number">6</span> 非特权源端口挂载</a></li>
+<li><a href="#step" id="toc-step"><span
+class="toc-section-number">7</span> 问题定位步骤</a></li>
+<li><a href="#script" id="toc-script"><span
+class="toc-section-number">8</span> 调试脚本</a>
 <ul>
-<li><a href="#client-script" id="toc-client-script">nfs
-client调试脚本</a></li>
-<li><a href="#server-script" id="toc-server-script">nfs
-server调试脚本</a></li>
-<li><a href="#get-all_stack"
-id="toc-get-all_stack">获取所有线程的栈</a></li>
+<li><a href="#client-script" id="toc-client-script"><span
+class="toc-section-number">8.1</span> nfs client调试脚本</a></li>
+<li><a href="#server-script" id="toc-server-script"><span
+class="toc-section-number">8.2</span> nfs server调试脚本</a></li>
+<li><a href="#get-all_stack" id="toc-get-all_stack"><span
+class="toc-section-number">8.3</span> 获取所有线程的栈</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -173,7 +180,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
   });
 </script>
 <p>本文介绍一下我尝试过的nfs定位问题的常用方法，非权威，欢迎指正。</p>
-<h1 id="log">日志</h1>
+<h1 data-number="1" id="log"><span
+class="header-section-number">1</span> 日志</h1>
 <p>发生问题时，报错日志肯定是很有用的信息，大部分发行版都会把日志放在<code>/var/log/messages*</code>文件中，默认情况下，nfs只会打印错误信息。
 但有些时候，我们需要一些调试日志信息，这时就要打开nfs和rpc的调试开关。注意要使用调试开关的功能，编译时需要打开配置<code>CONFIG_SUNRPC_DEBUG</code>。</p>
 <p>几个打印相关的宏定义是<code>dprintk()</code>、<code>dprintk_cont()</code>、<code>dprintk_rcu()</code>、<code>dprintk_rcu_cont</code>，下面以<code>dprintk()</code>为例讲一下这个宏定义的展开:</p>
@@ -213,10 +221,13 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    list_for_each_entry<span class="op">(</span>task<span class="op">,</span> <span class="op">&amp;</span>clnt<span class="op">-&gt;</span>cl_tasks<span class="op">,</span> <span class="co">// 存在任务才会打印</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    rpc_show_header</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    rpc_show_task</span></code></pre></div>
-<h3 id="mydebug模块打印"><code>mydebug</code>模块打印</h3>
+<h3 data-number="1.0.1" id="mydebug模块打印"><span
+class="header-section-number">1.0.1</span>
+<code>mydebug</code>模块打印</h3>
 <p>请查看<a
 href="https://chenxiaosong.com/course/kernel/debug.html#mydebug">《内核调试方法》</a>。</p>
-<h1 id="tracepoint">tracepoint</h1>
+<h1 data-number="2" id="tracepoint"><span
+class="header-section-number">2</span> tracepoint</h1>
 <p>除了日志，还可以打开tracepoint，尤其是最新主线代码的sunrpc中的<code>dprintk()</code>很多都移除了，有些sunrpc相关信息也只能通过tracepoint查看了。tracepoint的使用请查看<a
 href="https://chenxiaosong.com/course/kernel/debug.html#tracepoint">《内核调试方法》</a>。</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /sys/kernel/debug/tracing/</span>
@@ -234,7 +245,8 @@ href="https://chenxiaosong.com/course/kernel/debug.html#tracepoint">《内核调
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co"># echo 1 &gt; events/rpcgss/enable # 打开所有的rpcgss跟踪点</span></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="op">&gt;</span> trace <span class="co"># 清除trace信息</span></span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> trace_pipe</span></code></pre></div>
-<h1 id="tcpdump">tcpdump抓包</h1>
+<h1 data-number="3" id="tcpdump"><span
+class="header-section-number">3</span> tcpdump抓包</h1>
 <p>既然nfs涉及到网络，定位问题肯定也少不了网络抓包，甚至在绝大多数情况下，网络抓包能够比日志提供更有用更直观的信息，使用<code>tcpdump</code>工具抓包:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># --interface: 指定要监听的网络接口，any表示所有的网络接口</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># --buffer-size: 默认4KB, 单位 KB, 20480 代表 20MB。buffer大一点可以防止抓包数据丢失</span></span>
@@ -245,7 +257,8 @@ href="https://chenxiaosong.com/course/kernel/debug.html#tracepoint">《内核调
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sysctl</span> net.core.rmem_max=xxx</span></code></pre></div>
 <p><code>tcpdump</code>抓包的文件，可以使用<a
 href="https://www.wireshark.org/"><code>wireshark</code></a>分析。如果要查看端口，需要在<code>preferences -&gt; appearance -&gt; columns</code>中添加<code>Src port (unresolved)</code>和<code>Dest port (unresolved)</code>。</p>
-<h1 id="重新挂载">重新挂载</h1>
+<h1 data-number="4" id="重新挂载"><span
+class="header-section-number">4</span> 重新挂载</h1>
 <p>在生产环境下，如果出现问题，很多时候可能没有很多时间可以保留现场，可能需要重新挂载快速恢复。</p>
 <p>请注意，在<code>umount</code>之前，务必收集好需要的调试信息，因为很多问题可能一年半载也只会出现那么一次。</p>
 <p><code>umount &lt;挂载点&gt;</code>命令如果报错<code>device is busy</code>之类的信息，说明挂载点正在使用，可以使用以下命令查看使用挂载点的进程:</p>
@@ -263,7 +276,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">kill</span> <span class="at">-SIGKILL</span> <span class="op">&lt;</span>进程号<span class="op">&gt;</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">umount</span> <span class="op">&lt;</span>挂载点<span class="op">&gt;</span></span></code></pre></div>
-<h1 id="crash-vmcore">crash分析vmcore</h1>
+<h1 data-number="5" id="crash-vmcore"><span
+class="header-section-number">5</span> crash分析vmcore</h1>
 <p>vmcore中的信息有时对分析问题很有帮助。</p>
 <p>如果能保留问题环境，先尝试在线调试vmcore:</p>
 <div class="sourceCode" id="cb12"><pre
@@ -283,7 +297,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 1 <span class="op">&gt;</span> /proc/sys/kernel/softlockup_panic <span class="co"># 和sysctl命令效果一样</span></span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 0 <span class="op">&gt;</span> /proc/sys/kernel/hung_task_panic</span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /proc/sys/kernel/softlockup_panic <span class="co"># 查看</span></span></code></pre></div>
-<h1 id="非特权源端口挂载">非特权源端口挂载</h1>
+<h1 data-number="6" id="非特权源端口挂载"><span
+class="header-section-number">6</span> 非特权源端口挂载</h1>
 <p>默认情况下，nfs
 client挂载使用的源端口是小于1024的特权端口（Privileged
 Ports），需要root权限。</p>
@@ -299,7 +314,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb16-1"><a href="#
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-t</span> nfs <span class="at">-o</span> noresvport <span class="va">${server_ip}</span>:/ /mnt</span></code></pre></div>
 <p>请注意，使用非特权源端口挂载在一些场景下是不安全的（从server端的配置选项的字面意思<code>insecure</code>就能看出），尽量只在调试场景下使用。</p>
 <p>在我曾经定位过的nfs问题中，有碰到过路由器或交换机出于产品的某些原因，把小于1024的端口的数据包都给过滤了，当时就是使用非特权源端口挂载的方法排除其他可能性，最终定位出问题。</p>
-<h1 id="step">问题定位步骤</h1>
+<h1 data-number="7" id="step"><span
+class="header-section-number">7</span> 问题定位步骤</h1>
 <ul>
 <li>查询挂载参数: <code>mount | grep nfs</code>，用于分析代码或复现</li>
 <li>tcpdump抓包:
@@ -323,8 +339,10 @@ href="https://chenxiaosong.com/course/nfs/debug.html#script">下面章节的“�
 <li>如果可以接受重启系统，就可以尝试手动导出vmcore，具体方法查看<a
 href="https://chenxiaosong.com/course/nfs/debug.html#crash-vmcore">上面的“crash分析vmcore“</a></li>
 </ul>
-<h1 id="script">调试脚本</h1>
-<h2 id="client-script">nfs client调试脚本</h2>
+<h1 data-number="8" id="script"><span
+class="header-section-number">8</span> 调试脚本</h1>
+<h2 data-number="8.1" id="client-script"><span
+class="header-section-number">8.1</span> nfs client调试脚本</h2>
 <p>client脚本要和server脚本同时执行（如果server也要调试的话）。</p>
 <div class="sourceCode" id="cb18"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="va">mnt_point</span><span class="op">=</span>/mnt/ <span class="co"># 修改为nfs挂载点</span></span>
@@ -365,7 +383,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#
 <span id="cb18-36"><a href="#cb18-36" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> <span class="va">${cap_file}</span> <span class="va">${log_dir}</span></span>
 <span id="cb18-37"><a href="#cb18-37" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> <span class="va">${strace_file}</span> <span class="va">${log_dir}</span></span>
 <span id="cb18-38"><a href="#cb18-38" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;日志已保存到 </span><span class="va">${log_dir}</span><span class="st">/ 目录下&quot;</span></span></code></pre></div>
-<h2 id="server-script">nfs server调试脚本</h2>
+<h2 data-number="8.2" id="server-script"><span
+class="header-section-number">8.2</span> nfs server调试脚本</h2>
 <p>server的脚本和client脚本同时执行。</p>
 <div class="sourceCode" id="cb19"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="va">log_time</span><span class="op">=</span>60s <span class="co"># 日志收集时长</span></span>
@@ -399,7 +418,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb19-1"><a href="#
 <span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> /var/log/dmesg<span class="pp">*</span> <span class="va">${log_dir}</span></span>
 <span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> <span class="va">${cap_file}</span> <span class="va">${log_dir}</span></span>
 <span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;日志已保存到 </span><span class="va">${log_dir}</span><span class="st">/ 目录下&quot;</span></span></code></pre></div>
-<h2 id="get-all_stack">获取所有线程的栈</h2>
+<h2 data-number="8.3" id="get-all_stack"><span
+class="header-section-number">8.3</span> 获取所有线程的栈</h2>
 <p>用以下脚本保存所有线程的栈:</p>
 <div class="sourceCode" id="cb20"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="va">output_file</span><span class="op">=</span>stacks.txt</span>

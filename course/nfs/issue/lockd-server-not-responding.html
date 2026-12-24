@@ -129,31 +129,45 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#问题描述" id="toc-问题描述">问题描述</a></li>
-<li><a href="#reproduce" id="toc-reproduce">构造</a>
+<li><a href="#问题描述" id="toc-问题描述"><span
+class="toc-section-number">1</span> 问题描述</a></li>
+<li><a href="#reproduce" id="toc-reproduce"><span
+class="toc-section-number">2</span> 构造</a>
 <ul>
 <li><a href="#reproduce-server-not-reply-lock"
-id="toc-reproduce-server-not-reply-lock">构造server不处理请求</a></li>
+id="toc-reproduce-server-not-reply-lock"><span
+class="toc-section-number">2.1</span> 构造server不处理请求</a></li>
 <li><a href="#reproduce-tcp-disconnect"
-id="toc-reproduce-tcp-disconnect">构造tcp连接断开</a></li>
+id="toc-reproduce-tcp-disconnect"><span
+class="toc-section-number">2.2</span> 构造tcp连接断开</a></li>
 </ul></li>
-<li><a href="#代码分析" id="toc-代码分析">代码分析</a>
+<li><a href="#代码分析" id="toc-代码分析"><span
+class="toc-section-number">3</span> 代码分析</a>
 <ul>
-<li><a href="#nlm操作" id="toc-nlm操作">NLM操作</a></li>
-<li><a href="#函数流程" id="toc-函数流程">函数流程</a></li>
+<li><a href="#nlm操作" id="toc-nlm操作"><span
+class="toc-section-number">3.1</span> NLM操作</a></li>
+<li><a href="#函数流程" id="toc-函数流程"><span
+class="toc-section-number">3.2</span> 函数流程</a></li>
 </ul></li>
-<li><a href="#tcpdump" id="toc-tcpdump">抓包数据分析</a>
+<li><a href="#tcpdump" id="toc-tcpdump"><span
+class="toc-section-number">4</span> 抓包数据分析</a>
 <ul>
-<li><a href="#tcpdump-0619" id="toc-tcpdump-0619">6月19日</a></li>
-<li><a href="#tcpdump-0622" id="toc-tcpdump-0622">6月22日</a></li>
-<li><a href="#tcpdump-0825" id="toc-tcpdump-0825">8月25日</a></li>
+<li><a href="#tcpdump-0619" id="toc-tcpdump-0619"><span
+class="toc-section-number">4.1</span> 6月19日</a></li>
+<li><a href="#tcpdump-0622" id="toc-tcpdump-0622"><span
+class="toc-section-number">4.2</span> 6月22日</a></li>
+<li><a href="#tcpdump-0825" id="toc-tcpdump-0825"><span
+class="toc-section-number">4.3</span> 8月25日</a></li>
 </ul></li>
-<li><a href="#reconnect-mechanism"
-id="toc-reconnect-mechanism">重连机制</a>
+<li><a href="#reconnect-mechanism" id="toc-reconnect-mechanism"><span
+class="toc-section-number">5</span> 重连机制</a>
 <ul>
-<li><a href="#不复用源端口" id="toc-不复用源端口">不复用源端口</a></li>
-<li><a href="#复用端口" id="toc-复用端口">复用端口</a></li>
-<li><a href="#结论" id="toc-结论">结论</a></li>
+<li><a href="#不复用源端口" id="toc-不复用源端口"><span
+class="toc-section-number">5.1</span> 不复用源端口</a></li>
+<li><a href="#复用端口" id="toc-复用端口"><span
+class="toc-section-number">5.2</span> 复用端口</a></li>
+<li><a href="#结论" id="toc-结论"><span
+class="toc-section-number">5.3</span> 结论</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -176,7 +190,8 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
     theme: 'default'
   });
 </script>
-<h1 id="问题描述">问题描述</h1>
+<h1 data-number="1" id="问题描述"><span
+class="header-section-number">1</span> 问题描述</h1>
 <p>4.19内核日志:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-r</span> <span class="st">&quot;not responding&quot;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 0619</span></span>
@@ -198,8 +213,10 @@ href="https://chenxiaosong.com/course/nfs/nfs.html">点击跳转到nfs课程所�
 <li>超时时间参数？</li>
 <li>重传机制？</li>
 </ul>
-<h1 id="reproduce">构造</h1>
-<h2 id="reproduce-server-not-reply-lock">构造server不处理请求</h2>
+<h1 data-number="2" id="reproduce"><span
+class="header-section-number">2</span> 构造</h1>
+<h2 data-number="2.1" id="reproduce-server-not-reply-lock"><span
+class="header-section-number">2.1</span> 构造server不处理请求</h2>
 <p>构造内核打印<code>lockd: server xx.xx.xx.xx not responding, still trying</code>。</p>
 <p>内核修改:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">---</span> a<span class="op">/</span>fs<span class="op">/</span>lockd<span class="op">/</span>svclock<span class="op">.</span>c</span>
@@ -250,7 +267,8 @@ href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/nfs/src/nfs-lo
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span>  140.403783] lockd: server <span class="er">localhost</span> <span class="ex">not</span> responding, still trying</span></code></pre></div>
 <p>大约90+秒超时打印<code>lockd: server localhost not responding, still trying</code>。</p>
 <p>nfs client会不断重发请求，直到用户态退出进程。</p>
-<h2 id="reproduce-tcp-disconnect">构造tcp连接断开</h2>
+<h2 data-number="2.2" id="reproduce-tcp-disconnect"><span
+class="header-section-number">2.2</span> 构造tcp连接断开</h2>
 <p><a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/nfs/src/nfs-lock.c"><code>nfs-lock.c</code></a>修改如下:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">---</span> a/course/nfs/src/nfs-lock.c</span>
@@ -312,8 +330,10 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#
 <span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="ex">168</span> 2025-06-27 19:43:41.779729  192.168.53.40   192.168.53.214  TCP 72  40115 → 740 <span class="pp">[</span><span class="ss">ACK</span><span class="pp">]</span> Seq=1 Ack=353 Win=64896 Len=0 TSval=3137898352 TSecr=3155023271   40115   740</span>
 <span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="ex">171</span> 2025-06-27 19:43:59.990884  192.168.53.40   192.168.53.214  NLM 112 V4 LOCK Reply <span class="er">(</span><span class="ex">Call</span> In 104<span class="kw">)</span> <span class="ex">NLM_DENIED_NOLOCKS</span>  40115   740</span>
 <span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="ex">172</span> 2025-06-27 19:43:59.990927  192.168.53.214  192.168.53.40   TCP 72  740 → 40115 <span class="pp">[</span><span class="ss">ACK</span><span class="pp">]</span> Seq=353 Ack=41 Win=64256 Len=0 TSval=3155041483 TSecr=3137916563  740 40115</span></code></pre></div>
-<h1 id="代码分析">代码分析</h1>
-<h2 id="nlm操作">NLM操作</h2>
+<h1 data-number="3" id="代码分析"><span
+class="header-section-number">3</span> 代码分析</h1>
+<h2 data-number="3.1" id="nlm操作"><span
+class="header-section-number">3.1</span> NLM操作</h2>
 <p>这里列出NLM (Network Lock Manager) 协议操作。</p>
 <p>nfs client请求:</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define NLMPROC_NULL            </span><span class="dv">0</span><span class="pp">   </span><span class="co">// 空操作。用于测试服务器是否存活和响应（Ping）</span></span>
@@ -340,7 +360,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="pp">#define NLMPROC_NSM_NOTIFY      </span><span class="dv">16</span><span class="pp">  </span><span class="co">/* statd callback */</span></span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>                                    <span class="co">// 状态变更通知。这是 statd 守护进程使用的回调。当 lockd 监测到一个NFS客户端主机崩溃或重启时，</span></span>
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>                                    <span class="co">// statd 会通过此RPC通知该主机上的 lockd，触发 lockd 释放该崩溃/重启客户端持有的所有锁 (NLMPROC_FREE_ALL)。</span></span></code></pre></div>
-<h2 id="函数流程">函数流程</h2>
+<h2 data-number="3.2" id="函数流程"><span
+class="header-section-number">3.2</span> 函数流程</h2>
 <div class="sourceCode" id="cb14"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fcntl</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  do_fcntl</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    fcntl_setlk</span>
@@ -353,7 +374,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>                  nlmclnt_lock</span>
 <span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>                    nlmclnt_call</span>
 <span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>                    nlmclnt_async_call <span class="co">// 用户态进程退出时执行到这里</span></span></code></pre></div>
-<h1 id="tcpdump">抓包数据分析</h1>
+<h1 data-number="4" id="tcpdump"><span
+class="header-section-number">4</span> 抓包数据分析</h1>
 <p><code>tcp.completeness</code>字段的每一位:</p>
 <ul>
 <li>0x01 (1): 看到 SYN (连接发起)</li>
@@ -362,7 +384,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#
 <li>0x08 (8): 看到正常的 FIN (连接开始关闭)</li>
 <li>0x10 (16): 看到 RST (连接被重置)</li>
 </ul>
-<h2 id="tcpdump-0619">6月19日</h2>
+<h2 data-number="4.1" id="tcpdump-0619"><span
+class="header-section-number">4.1</span> 6月19日</h2>
 <p>wireshark用以下条件过滤数据包:</p>
 <ul>
 <li><code>tcp.srcport == 111 || tcp.dstport == 111</code></li>
@@ -388,7 +411,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb16-1"><a href="#
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="ex">75214</span>   2025-06-19 02:22:38.754950  215.1.39.124    215.2.21.62 TCP 74  [TCP Retransmission] 33306 → 111 <span class="pp">[</span><span class="ss">SYN</span><span class="pp">]</span> Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=504712870 TSecr=0 WS=128</span>
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="ex">75216</span>   2025-06-19 02:22:38.755191  215.2.21.62 215.1.39.124    TCP 74  [TCP Retransmission] 111 → 33306 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=1196424531 TSecr=504648252 WS=128</span></code></pre></div>
-<h2 id="tcpdump-0622">6月22日</h2>
+<h2 data-number="4.2" id="tcpdump-0622"><span
+class="header-section-number">4.2</span> 6月22日</h2>
 <p>wireshark可用以下条件过滤数据包:</p>
 <ul>
 <li><code>tcp.srcport == 871 || tcp.dstport == 871</code></li>
@@ -427,7 +451,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb20-1"><a href="#
 <span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="ex">17564</span>   2025-06-22 22:56:17.960048  11.8.68.71  11.73.24.85 NLM 290 V4 LOCK Call <span class="er">(</span><span class="ex">Reply</span> In 17566<span class="kw">)</span> <span class="ex">FH:0xe7823382</span> svid:224744 pos:0-0</span>
 <span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="ex">17565</span>   2025-06-22 22:56:17.960290  11.73.24.85 11.8.68.71  TCP 66  2052 → 871 <span class="pp">[</span><span class="ss">ACK</span><span class="pp">]</span> Seq=1 Ack=225 Win=65024 Len=0 TSval=1454018688 TSecr=1221030851</span>
 <span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="ex">17566</span>   2025-06-22 22:56:18.001690  11.73.24.85 11.8.68.71  NLM 106 V4 LOCK Reply <span class="er">(</span><span class="ex">Call</span> In 17564<span class="kw">)</span></span></code></pre></div>
-<h2 id="tcpdump-0825">8月25日</h2>
+<h2 data-number="4.3" id="tcpdump-0825"><span
+class="header-section-number">4.3</span> 8月25日</h2>
 <p>wireshark可用以下条件过滤数据包:</p>
 <ul>
 <li><code>tcp.srcport == 871 || tcp.dstport == 871</code></li>
@@ -471,7 +496,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb24-1"><a href="#
 <span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a><span class="ex">9570</span>    2025-08-25 01:13:36.040042  11.8.68.71  11.73.24.85 NLM 290 V4 LOCK Call <span class="er">(</span><span class="ex">Reply</span> In 9572<span class="kw">)</span> <span class="ex">FH:0xe9cbe99b</span> svid:376683 pos:0-0</span>
 <span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="ex">9571</span>    2025-08-25 01:13:36.040292  11.73.24.85 11.8.68.71  TCP 66  2052 → 871 <span class="pp">[</span><span class="ss">ACK</span><span class="pp">]</span> Seq=1 Ack=225 Win=65024 Len=0 TSval=2610491592 TSecr=2377434721</span>
 <span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a><span class="ex">9572</span>    2025-08-25 01:13:36.043050  11.73.24.85 11.8.68.71  NLM 106 V4 LOCK Reply <span class="er">(</span><span class="ex">Call</span> In 9570<span class="kw">)</span></span></code></pre></div>
-<h1 id="reconnect-mechanism">重连机制</h1>
+<h1 data-number="5" id="reconnect-mechanism"><span
+class="header-section-number">5</span> 重连机制</h1>
 <ul>
 <li><a
 href="https://access.redhat.com/solutions/2979751">红帽知识库</a>（需要登录红帽账号）</li>
@@ -482,7 +508,8 @@ server</a></li>
 </ul>
 <p>在本地环境调试，挂载后在client端抓包，在server端使用<code>ifconfig xxx down</code>断开网络两分钟。</p>
 <p>tcpdump抓包调试，wireshark查看过滤<code>tcp.port == 2049</code>。</p>
-<h2 id="不复用源端口">不复用源端口</h2>
+<h2 data-number="5.1" id="不复用源端口"><span
+class="header-section-number">5.1</span> 不复用源端口</h2>
 <p>打上补丁<a
 href="https://gitee.com/chenxiaosonggitee/blog/blob/master/course/nfs/src/0001-debug-nfs-reuseport.patch"><code>0001-debug-nfs-reuseport.patch</code></a>，
 从抓包数据可以看出，网络重连后，使用了新的端口。</p>
@@ -500,7 +527,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb25-1"><a href="#
 <span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="ex">208</span> 2025-11-20 16:26:54.258863  192.168.53.209  857 192.168.53.210  2049    TCP 72  857 → 2049 <span class="pp">[</span><span class="ss">ACK</span><span class="pp">]</span> Seq=1 Ack=1 Win=64512 Len=0 TSval=571636946 TSecr=497380206</span>
 <span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="ex">209</span> 2025-11-20 16:26:54.258896  192.168.53.209  857 192.168.53.210  2049    NFS 172 V3 GETATTR Call <span class="er">(</span><span class="ex">Reply</span> In 211<span class="kw">)</span><span class="ex">,</span> FH: 0xda686b37</span>
 <span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span></code></pre></div>
-<h2 id="复用端口">复用端口</h2>
+<h2 data-number="5.2" id="复用端口"><span
+class="header-section-number">5.2</span> 复用端口</h2>
 <p>不修改代码时，nfsv3默认网络重连后，会用原来的端口。</p>
 <div class="sourceCode" id="cb26"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">No.</span> Time    Source  src port    Destination dst port    Protocol    Length  Info</span>
@@ -512,7 +540,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb26-1"><a href="#
 <span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="ex">220</span> 2025-11-20 16:17:31.846054  192.168.53.210  2049    192.168.53.209  826 TCP 80  2049 → 826 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=3397144596 TSecr=830609636 WS=512</span>
 <span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="ex">221</span> 2025-11-20 16:17:31.846079  192.168.53.209  826 192.168.53.210  2049    TCP 72  826 → 2049 <span class="pp">[</span><span class="ss">ACK</span><span class="pp">]</span> Seq=1 Ack=1 Win=64512 Len=0 TSval=830609637 TSecr=3397144596</span>
 <span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="ex">222</span> 2025-11-20 16:17:31.846120  192.168.53.209  826 192.168.53.210  2049    NFS 172 V3 GETATTR Call <span class="er">(</span><span class="ex">Reply</span> In 224<span class="kw">)</span><span class="ex">,</span> FH: 0xda686b37</span></code></pre></div>
-<h2 id="结论">结论</h2>
+<h2 data-number="5.3" id="结论"><span
+class="header-section-number">5.3</span> 结论</h2>
 <p>经过修改内核代码的在本地环境的调试，证明在最简单的使用场景下nfsv3也可以修改成在网络重连时不复用源端口，但是不能确定是否会影响一些复杂的使用场景。
 目前所有厂商的nfsv3也都和上游社区保持一致，在网络重连时复用源端口。</p>
 <script type="module">

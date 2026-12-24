@@ -65,20 +65,26 @@ class="email">chenxiaosong@chenxiaosong.com</a></li>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#概述" id="toc-概述">概述</a></li>
-<li><a href="#一些实现细节" id="toc-一些实现细节">一些实现细节</a></li>
-<li><a href="#红黑树" id="toc-红黑树">红黑树</a></li>
-<li><a href="#cfs-的一些特性" id="toc-cfs-的一些特性">CFS
-的一些特性</a></li>
-<li><a href="#调度策略" id="toc-调度策略">调度策略</a></li>
-<li><a href="#调度类" id="toc-调度类">调度类</a></li>
-<li><a href="#cfs-的组调度扩展" id="toc-cfs-的组调度扩展">CFS
-的组调度扩展</a></li>
+<li><a href="#概述" id="toc-概述"><span
+class="toc-section-number">1</span> 概述</a></li>
+<li><a href="#一些实现细节" id="toc-一些实现细节"><span
+class="toc-section-number">2</span> 一些实现细节</a></li>
+<li><a href="#红黑树" id="toc-红黑树"><span
+class="toc-section-number">3</span> 红黑树</a></li>
+<li><a href="#cfs-的一些特性" id="toc-cfs-的一些特性"><span
+class="toc-section-number">4</span> CFS 的一些特性</a></li>
+<li><a href="#调度策略" id="toc-调度策略"><span
+class="toc-section-number">5</span> 调度策略</a></li>
+<li><a href="#调度类" id="toc-调度类"><span
+class="toc-section-number">6</span> 调度类</a></li>
+<li><a href="#cfs-的组调度扩展" id="toc-cfs-的组调度扩展"><span
+class="toc-section-number">7</span> CFS 的组调度扩展</a></li>
 </ul>
 </nav>
 <p>本文档翻译自<a
 href="https://github.com/torvalds/linux/blob/master/Documentation/scheduler/sched-design-CFS.rst">sched-design-CFS.rst</a>，翻译时文件的最新提交是<code>0a0d5f32b01cbc184a0c3b07cbe291f03f7c8a35 docs/sp_SP: Add translation for scheduler/sched-design-CFS.rst</code>。大部分借助于ChatGPT翻译，仅作为我个人的参考，如果你想查阅，建议看英文文档，因为我不确定我记录的中文翻译是否完整和正确。</p>
-<h1 id="概述">概述</h1>
+<h1 data-number="1" id="概述"><span
+class="header-section-number">1</span> 概述</h1>
 <p>CFS 代表“完全公平调度器”，是由 Ingo Molnar
 实现的新“桌面”进程调度器，并在 Linux 2.6.23
 中合并。它是以前的普通调度器的 SCHED_OTHER 交互代码的替代品。</p>
@@ -91,7 +97,8 @@ href="https://github.com/torvalds/linux/blob/master/Documentation/scheduler/sche
 <p>在实际硬件上，我们一次只能运行一个任务，因此我们必须引入“虚拟运行时间”的概念。任务的虚拟运行时间指定了它的下一个时间片何时会在上述理想的多任务
 CPU
 上开始执行。实际上，任务的虚拟运行时间是其实际运行时间归一化到所有正在运行的任务的总数。</p>
-<h1 id="一些实现细节">一些实现细节</h1>
+<h1 data-number="2" id="一些实现细节"><span
+class="header-section-number">2</span> 一些实现细节</h1>
 <p>在 CFS 中，虚拟运行时间通过每个任务的
 p-&gt;se.vruntime（纳秒单位）值来表示和跟踪。通过这种方式，可以准确地对任务应获得的“预期
 CPU 时间”进行时间戳和测量。</p>
@@ -106,7 +113,8 @@ p-&gt;se.vruntime 值——即，任务会同时执行，没有任何任务会�
 时间尽可能接近“理想的多任务硬件”地在可运行的任务之间划分。</p>
 <p>CFS 的大部分设计都源于这个非常简单的概念，附加了一些如 nice
 级别、多处理以及各种算法变体来识别休眠者等附加修饰。</p>
-<h1 id="红黑树">红黑树</h1>
+<h1 data-number="3" id="红黑树"><span
+class="header-section-number">3</span> 红黑树</h1>
 <p>CFS 的设计相当激进:
 它不使用旧的运行队列数据结构，而是使用时间排序的红黑树来构建未来任务执行的“时间线”，因此没有“数组切换”伪影（以前的普通调度器和
 RSDL/SD 都受到这些伪影的影响）。</p>
@@ -125,7 +133,8 @@ CPU。</p>
 CPU 使用情况被“记录下来”: 它刚刚使用物理 CPU 的（小）时间被添加到
 p-&gt;se.vruntime。一旦 p-&gt;se.vruntime
 变得足够高，另一个任务成为它维护的时间排序红黑树的“最左边的任务”（相对于最左边的任务加上一小段“粒度”距离，以避免过度调度任务和缓存抖动），那么新的最左边的任务将被选中，并且当前任务会被抢占。</p>
-<h1 id="cfs-的一些特性">CFS 的一些特性</h1>
+<h1 data-number="4" id="cfs-的一些特性"><span
+class="header-section-number">4</span> CFS 的一些特性</h1>
 <p>CFS 使用纳秒粒度计费，并且不依赖于任何 jiffies 或其他 HZ
 细节。因此，CFS
 调度器没有以前调度器那样的“时间片”概念，并且没有任何启发式方法。只有一个中央可调参数（你必须开启
@@ -145,7 +154,8 @@ fiftyp.c、thud.c、chew.c、ring-test.c、massive_intr.c
 这两种类型的工作负载都得到了更积极的隔离。</p>
 <p>SMP 负载均衡已重新设计/规范化:
 负载均衡代码中的运行队列遍历假设现已消失，并且使用了调度模块的迭代器。结果，负载均衡代码变得更简单了。</p>
-<h1 id="调度策略">调度策略</h1>
+<h1 data-number="5" id="调度策略"><span
+class="header-section-number">5</span> 调度策略</h1>
 <p>CFS 实现了三种调度策略:</p>
 <blockquote>
 <ul>
@@ -160,7 +170,8 @@ fiftyp.c、thud.c、chew.c、ring-test.c、massive_intr.c
 <p>SCHED_FIFO/_RR 在 sched/rt.c 中实现，并且按照 POSIX 规范实现。</p>
 <p>util-linux-ng 2.13.1.1 中的 chrt 命令可以设置除 SCHED_IDLE
 以外的所有这些策略。</p>
-<h1 id="调度类">调度类</h1>
+<h1 data-number="6" id="调度类"><span
+class="header-section-number">6</span> 调度类</h1>
 <p>新的 CFS
 调度器的设计方式引入了“调度类”，即一个可扩展的调度器模块层次结构。这些模块封装了调度策略的细节，并由调度器核心处理，而核心代码不假设太多关于它们的内容。</p>
 <p>sched/fair.c 实现了上述的 CFS 调度器。</p>
@@ -191,7 +202,8 @@ nr_running 变量。</p></li>
 <p>此函数主要从时间滴答函数中调用；它可能导致进程切换。这驱动了运行中的抢占。</p></li>
 </ul>
 </blockquote>
-<h1 id="cfs-的组调度扩展">CFS 的组调度扩展</h1>
+<h1 data-number="7" id="cfs-的组调度扩展"><span
+class="header-section-number">7</span> CFS 的组调度扩展</h1>
 <p>通常，调度器对单个任务进行操作，并努力为每个任务提供公平的 CPU
 时间。有时，可能需要对任务进行分组并为每个任务组提供公平的 CPU
 时间。例如，可能需要首先为系统上的每个用户提供公平的 CPU
