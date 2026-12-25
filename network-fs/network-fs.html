@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>网络相关的文件系统</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="https://chenxiaosong.com/stylesheet.css" />
+</head>
+<body>
+<header id="title-block-header">
+<!-- sign begin -->
+<ul>
+<li>作者: 陈孝松</li>
+<li><a href="https://chenxiaosong.com/">中文主页:
+chenxiaosong.com</a></li>
+<li><a href="https://chenxiaosong.com/en">English Homepage:
+chenxiaosong.com/en</a></li>
+<li><a href="https://chenxiaosong.com/video.html">哔哩哔哩教学视频:
+陈孝松</a></li>
+<li><a href="https://chenxiaosong.com/course.html">课程:
+chenxiaosong.com/course</a></li>
+<li><a href="https://chenxiaosong.com/blog.html">博客:
+chenxiaosong.com/blog</a></li>
+<li><a href="https://chenxiaosong.com/contribution.html">贡献:
+chenxiaosong.com/contribution</a></li>
+<li>邮箱: <a href="mailto:chenxiaosong@chenxiaosong.com"
+class="email">chenxiaosong@chenxiaosong.com</a></li>
+<li><a href="https://chenxiaosong.com/q.html">QQ交流群: 544216206,
+点击查看群介绍</a></li>
+</ul>
+<!-- sign end -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  document.querySelectorAll('pre.mermaid').forEach((pre) => {
+    const code = pre.querySelector('code');
+    if (code) {
+      pre.textContent = code.textContent;
+    }
+  });
+
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default'
+  });
+</script>
+<h1 class="title">网络相关的文件系统</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#linux-内核中的网络文件系统"
+id="toc-linux-内核中的网络文件系统"><span
+class="toc-section-number">1</span> Linux 内核中的网络文件系统</a>
+<ul>
+<li><a href="#网络文件系统" id="toc-网络文件系统"><span
+class="toc-section-number">1.1</span> 网络文件系统</a></li>
+<li><a href="#其他分布式集群文件系统"
+id="toc-其他分布式集群文件系统"><span
+class="toc-section-number">1.2</span> 其他分布式、集群文件系统</a></li>
+<li><a href="#网络文件系统相关的公共模块"
+id="toc-网络文件系统相关的公共模块"><span
+class="toc-section-number">1.3</span>
+网络文件系统相关的公共模块</a></li>
+</ul></li>
+<li><a href="#内核文件系统及相关模块的用户态工具"
+id="toc-内核文件系统及相关模块的用户态工具"><span
+class="toc-section-number">2</span>
+内核文件系统及相关模块的用户态工具</a></li>
+<li><a href="#开源用户态网络文件系统与文件共享服务"
+id="toc-开源用户态网络文件系统与文件共享服务"><span
+class="toc-section-number">3</span>
+开源用户态网络文件系统与文件共享服务</a>
+<ul>
+<li><a href="#文件共享服务端" id="toc-文件共享服务端"><span
+class="toc-section-number">3.1</span> 文件共享服务端</a></li>
+<li><a href="#远程目录挂载" id="toc-远程目录挂载"><span
+class="toc-section-number">3.2</span> 远程目录挂载</a></li>
+<li><a href="#分布式文件系统及其用户态客户端"
+id="toc-分布式文件系统及其用户态客户端"><span
+class="toc-section-number">3.3</span>
+分布式文件系统及其用户态客户端</a></li>
+<li><a href="#对象存储挂载客户端" id="toc-对象存储挂载客户端"><span
+class="toc-section-number">3.4</span> 对象存储挂载客户端</a></li>
+<li><a href="#桌面与移动端文件访问" id="toc-桌面与移动端文件访问"><span
+class="toc-section-number">3.5</span> 桌面与移动端文件访问</a></li>
+<li><a href="#openharmony开源鸿蒙" id="toc-openharmony开源鸿蒙"><span
+class="toc-section-number">3.6</span> OpenHarmony（开源鸿蒙）</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 data-number="1" id="linux-内核中的网络文件系统"><span
+class="header-section-number">1</span> Linux 内核中的网络文件系统</h1>
+<h2 data-number="1.1" id="网络文件系统"><span
+class="header-section-number">1.1</span> 网络文件系统</h2>
+<p>对应 <a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/Kconfig#n339">fs/Kconfig:339</a>
+中的 <code>CONFIG_NETWORK_FILESYSTEMS</code> 配置项。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>文件系统</th>
+<th>源码目录</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NFS</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/nfs"><code>fs/nfs/</code></a></td>
+<td>Linux/Unix 常用的网络文件系统客户端</td>
+</tr>
+<tr class="even">
+<td><strong>NFSD</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/nfsd"><code>fs/nfsd/</code></a></td>
+<td>NFS 服务端</td>
+</tr>
+<tr class="odd">
+<td><strong>SMB/CIFS</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/smb/client"><code>fs/smb/client/</code></a></td>
+<td>SMB 客户端，支持访问 Windows、Samba 共享目录</td>
+</tr>
+<tr class="even">
+<td><strong>KSMBD</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/smb/server"><code>fs/smb/server/</code></a></td>
+<td>内核态 SMB 服务端</td>
+</tr>
+<tr class="odd">
+<td><strong>CephFS</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/ceph"><code>fs/ceph/</code></a></td>
+<td>Ceph 分布式文件系统</td>
+</tr>
+<tr class="even">
+<td><strong>AFS</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/afs"><code>fs/afs/</code></a></td>
+<td>Andrew 分布式文件系统</td>
+</tr>
+<tr class="odd">
+<td><strong>Coda</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/coda"><code>fs/coda/</code></a></td>
+<td>支持断网操作和客户端缓存的分布式文件系统</td>
+</tr>
+<tr class="even">
+<td><strong>9P</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/9p"><code>fs/9p/</code></a></td>
+<td>Plan 9 文件系统，常用于 QEMU 虚拟机与宿主机共享目录</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="1.2" id="其他分布式集群文件系统"><span
+class="header-section-number">1.2</span> 其他分布式、集群文件系统</h2>
+<p>这些没有归类到 <code>CONFIG_NETWORK_FILESYSTEMS</code>
+菜单下，但也涉及网络通信。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>文件系统</th>
+<th>源码目录</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>OrangeFS</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/orangefs"><code>fs/orangefs/</code></a></td>
+<td>面向高性能计算的并行分布式文件系统</td>
+</tr>
+<tr class="even">
+<td><strong>GFS2</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/gfs2"><code>fs/gfs2/</code></a></td>
+<td>共享块设备的集群文件系统</td>
+</tr>
+<tr class="odd">
+<td><strong>OCFS2</strong></td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/ocfs2"><code>fs/ocfs2/</code></a></td>
+<td>Oracle 开发的共享磁盘集群文件系统</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="1.3" id="网络文件系统相关的公共模块"><span
+class="header-section-number">1.3</span> 网络文件系统相关的公共模块</h2>
+<p>如果是为了研究内核源码，以下目录也值得关注。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>源码目录</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/netfs"><code>fs/netfs/</code></a></td>
+<td>网络文件系统通用 I/O 框架、FS-Cache</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/cachefiles"><code>fs/cachefiles/</code></a></td>
+<td>基于本地文件系统的持久化缓存</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/nfs_common"><code>fs/nfs_common/</code></a></td>
+<td>NFS 客户端和服务端公共代码</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/lockd"><code>fs/lockd/</code></a></td>
+<td>NFS 网络锁管理</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/exportfs"><code>fs/exportfs/</code></a></td>
+<td>文件系统导出支持</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/dlm"><code>fs/dlm/</code></a></td>
+<td>分布式锁管理器</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/net/sunrpc"><code>net/sunrpc/</code></a></td>
+<td>NFS 使用的 RPC 协议</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/net/ceph"><code>net/ceph/</code></a></td>
+<td>Ceph 网络通信协议</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/net/9p"><code>net/9p/</code></a></td>
+<td>9P 协议及传输层</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/net/rxrpc"><code>net/rxrpc/</code></a></td>
+<td>AFS 使用的 RPC 协议</td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="2" id="内核文件系统及相关模块的用户态工具"><span
+class="header-section-number">2</span>
+内核文件系统及相关模块的用户态工具</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>文件系统或模块</th>
+<th>官方源码仓库</th>
+<th>常用工具及用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NFS / NFSD</td>
+<td><a
+href="https://git.linux-nfs.org/cgit/steved/nfs-utils.git/">nfs-utils</a></td>
+<td><code>mount.nfs</code> 挂载共享，<code>exportfs</code>
+管理导出目录，<code>rpc.nfsd</code> 启动和配置内核 NFS 服务端</td>
+</tr>
+<tr class="even">
+<td>NFSv4</td>
+<td><a
+href="https://git.linux-nfs.org/cgit/steved/nfs4-acl-tools.git/">nfs4-acl-tools</a></td>
+<td><code>nfs4_getfacl</code> 和 <code>nfs4_setfacl</code> 读取和设置
+NFSv4 访问控制列表</td>
+</tr>
+<tr class="odd">
+<td>SMB/CIFS 客户端</td>
+<td><a
+href="https://git.samba.org/?p=cifs-utils.git">cifs-utils</a></td>
+<td><code>mount.cifs</code> 挂载 SMB 共享，<code>smbinfo</code>
+查询文件信息</td>
+</tr>
+<tr class="even">
+<td>KSMBD 服务端</td>
+<td><a
+href="https://github.com/cifsd-team/ksmbd-tools">ksmbd-tools</a></td>
+<td><code>ksmbd.mountd</code>
+处理认证和共享配置，<code>ksmbd.adduser</code> 和
+<code>ksmbd.addshare</code> 管理用户和共享</td>
+</tr>
+<tr class="odd">
+<td>CephFS</td>
+<td><a href="https://github.com/ceph/ceph">Ceph</a></td>
+<td><code>mount.ceph</code> 使用内核客户端挂载 CephFS</td>
+</tr>
+<tr class="even">
+<td>AFS</td>
+<td><a
+href="https://git.infradead.org/users/dhowells/kafs-client.git">kafs-client</a></td>
+<td>配置内核 AFS 客户端，使用 <code>aklog-kafs</code> 获取认证令牌</td>
+</tr>
+<tr class="odd">
+<td>Coda</td>
+<td><a href="https://github.com/cmusatyalab/coda">Coda</a></td>
+<td><code>venus</code> 管理客户端缓存并与服务端通信</td>
+</tr>
+<tr class="even">
+<td>9P</td>
+<td><a href="https://github.com/chaos/diod">diod</a></td>
+<td><code>diod</code> 提供 9P2000.L 服务，<code>mount.diod</code>
+帮助内核客户端挂载共享</td>
+</tr>
+<tr class="odd">
+<td>OrangeFS</td>
+<td><a href="https://github.com/waltligon/orangefs">OrangeFS</a></td>
+<td><code>pvfs2-client-core</code>
+处理内核客户端请求，<code>pvfs2-ping</code> 检查服务端连通性</td>
+</tr>
+<tr class="even">
+<td>GFS2</td>
+<td><a
+href="https://gitlab.com/linux-gfs2/gfs2-utils">gfs2-utils</a></td>
+<td><code>mkfs.gfs2</code> 创建文件系统，<code>fsck.gfs2</code>
+检查和修复文件系统</td>
+</tr>
+<tr class="odd">
+<td>OCFS2</td>
+<td><a
+href="https://github.com/markfasheh/ocfs2-tools">ocfs2-tools</a></td>
+<td><code>mkfs.ocfs2</code>、<code>mount.ocfs2</code> 和
+<code>fsck.ocfs2</code> 分别用于创建、挂载和检查文件系统</td>
+</tr>
+<tr class="even">
+<td>DLM</td>
+<td><a href="https://gitlab.com/linux-gfs2/dlm">dlm</a></td>
+<td><code>dlm_controld</code> 管理集群锁空间，<code>dlm_tool</code>
+查看锁空间和锁状态</td>
+</tr>
+<tr class="odd">
+<td>CacheFiles / FS-Cache</td>
+<td><a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/cachefilesd.git/">cachefilesd</a></td>
+<td><code>cachefilesd</code>
+管理本地磁盘缓存，在空间不足时清理缓存文件</td>
+</tr>
+<tr class="even">
+<td>FUSE</td>
+<td><a href="https://github.com/libfuse/libfuse">libfuse</a></td>
+<td>提供 FUSE 用户态库和挂载、卸载工具 <code>fusermount3</code></td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="3" id="开源用户态网络文件系统与文件共享服务"><span
+class="header-section-number">3</span>
+开源用户态网络文件系统与文件共享服务</h1>
+<p>项目名链接到官方源码仓库或组件目录。平台列举常见使用环境。许可证针对所列开源实现，<code>+</code>
+表示也可使用该许可证的后续版本。操作系统和额外安装的驱动有各自的许可条款。</p>
+<h2 data-number="3.1" id="文件共享服务端"><span
+class="header-section-number">3.1</span> 文件共享服务端</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>运行平台</th>
+<th>主要许可证</th>
+<th>协议与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/nfs-ganesha/nfs-ganesha">NFS-Ganesha</a></td>
+<td>Linux、Unix</td>
+<td>LGPLv3+</td>
+<td>用户态 NFSv3、NFSv4 服务端，通过文件系统抽象层（<a
+href="https://github.com/nfs-ganesha/nfs-ganesha/tree/next/src/FSAL">FSAL</a>）导出本地目录、CephFS
+或 GlusterFS</td>
+</tr>
+<tr class="even">
+<td><a href="https://git.samba.org/?p=samba.git">Samba</a></td>
+<td>Linux、Unix</td>
+<td>GPLv3+</td>
+<td><code>smbd</code> 提供 SMB 文件共享，<code>smbclient</code>
+从命令行访问共享</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/unfs3/unfs3">UNFS3</a></td>
+<td>Linux、macOS、Windows</td>
+<td>BSD-3-Clause</td>
+<td>用户态 NFSv3 服务端，主要在 Linux 上开发和测试</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/Netatalk/netatalk">Netatalk</a></td>
+<td>Linux、BSD 等</td>
+<td>GPLv2</td>
+<td>通过 Apple Filing Protocol（AFP）为 Mac 等客户端提供文件共享</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/chaos/diod">diod</a></td>
+<td>Linux</td>
+<td>GPLv2+</td>
+<td>通过 9P2000.L 导出目录，可配合 Linux 内核 9P 客户端使用</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="3.2" id="远程目录挂载"><span
+class="header-section-number">3.2</span> 远程目录挂载</h2>
+<p>Linux 上的用户态文件系统常通过 FUSE（<a
+href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/fuse"><code>fs/fuse/</code></a>）接收内核请求。Windows
+上的 SSHFS-Win 和 NFS-Win 通过 <a
+href="https://github.com/winfsp/winfsp">WinFsp</a>
+将远程目录映射为驱动器。macOS 上使用 FUSE
+挂载通常需要另装驱动，使用系统原生接口的项目见<a
+href="#桌面与移动端文件访问">桌面与移动端文件访问</a>。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>客户端平台</th>
+<th>主要许可证</th>
+<th>挂载方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/libfuse/sshfs">SSHFS</a></td>
+<td>Linux、BSD、macOS</td>
+<td>GPLv2</td>
+<td>通过 SSH 的 SFTP 子系统挂载远程目录</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/sahlberg/fuse-nfs">fuse-nfs</a></td>
+<td>Linux</td>
+<td>GPLv3</td>
+<td>通过 FUSE 和 libnfs 挂载 NFSv3 或 NFSv4 导出目录</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/winfsp/sshfs-win">SSHFS-Win</a></td>
+<td>Windows</td>
+<td>GPLv2+</td>
+<td>SSHFS 的 Windows 移植版，通过 SFTP 访问远程目录</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/winfsp/nfs-win">NFS-Win</a></td>
+<td>Windows</td>
+<td>GPLv3</td>
+<td>fuse-nfs 的 Windows 移植版，将 NFS 共享映射为网络驱动器</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/rclone/rclone">rclone mount</a></td>
+<td>Linux、macOS、Windows、FreeBSD</td>
+<td>MIT</td>
+<td>挂载 SFTP、WebDAV、S3 等后端，Windows 版使用 WinFsp</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="3.3" id="分布式文件系统及其用户态客户端"><span
+class="header-section-number">3.3</span>
+分布式文件系统及其用户态客户端</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>客户端平台</th>
+<th>主要许可证</th>
+<th>实现与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/gluster/glusterfs">GlusterFS</a></td>
+<td>Linux</td>
+<td>GPLv2 或 LGPLv3+</td>
+<td>将多台服务器上的存储组成卷，客户端通过 FUSE 挂载卷</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/ceph/ceph">Ceph-FUSE</a></td>
+<td>Linux</td>
+<td>LGPLv2.1</td>
+<td><code>ceph-fuse</code> 在用户态实现 CephFS 客户端。<a
+href="#内核文件系统及相关模块的用户态工具"><code>mount.ceph</code></a>
+则调用内核客户端</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/juicedata/juicefs">JuiceFS
+社区版</a></td>
+<td>Linux、macOS、Windows</td>
+<td>Apache-2.0</td>
+<td>文件数据存入对象存储，元数据单独管理，多台客户端可共享同一文件系统</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/moosefs/moosefs">MooseFS 社区版</a></td>
+<td>Linux、FreeBSD、macOS</td>
+<td>GPLv2</td>
+<td><code>mfsmount</code>
+挂载分布式文件系统，文件分块保存在多台存储服务器上</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/seaweedfs/seaweedfs">SeaweedFS</a></td>
+<td>Linux、macOS、Windows、FreeBSD</td>
+<td>Apache-2.0</td>
+<td><code>weed mount</code> 连接 Filer，将远程目录树挂载到本机</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/apache/hadoop/tree/trunk/hadoop-hdfs-project/hadoop-hdfs-native-client/src/main/native/fuse-dfs">Hadoop
+HDFS 的 fuse-dfs</a></td>
+<td>Linux</td>
+<td>Apache-2.0</td>
+<td>通过 FUSE 和 libhdfs 访问 HDFS 文件和目录</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="3.4" id="对象存储挂载客户端"><span
+class="header-section-number">3.4</span> 对象存储挂载客户端</h2>
+<p>下表的开源许可证适用于客户端代码。远端存储服务有各自的使用条款，挂载后的文件操作也可能受对象存储语义限制。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>客户端平台</th>
+<th>主要许可证</th>
+<th>存储后端与特点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/s3fs-fuse/s3fs-fuse">s3fs-fuse</a></td>
+<td>Linux、macOS、FreeBSD</td>
+<td>GPLv2+</td>
+<td>挂载 S3 及兼容服务的存储桶，保留原有对象格式</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/awslabs/mountpoint-s3">Mountpoint for
+Amazon S3</a></td>
+<td>Linux</td>
+<td>Apache-2.0</td>
+<td>面向高吞吐量读写的 S3 挂载客户端，支持部分 POSIX 操作</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/GoogleCloudPlatform/gcsfuse">Cloud
+Storage FUSE</a></td>
+<td>Linux</td>
+<td>Apache-2.0</td>
+<td>通过 <code>gcsfuse</code> 挂载 Google Cloud Storage 存储桶</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/Azure/azure-storage-fuse">BlobFuse</a></td>
+<td>Linux</td>
+<td>MIT</td>
+<td>通过 FUSE 访问 Azure Blob Storage 容器中的对象</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="3.5" id="桌面与移动端文件访问"><span
+class="header-section-number">3.5</span> 桌面与移动端文件访问</h2>
+<p>这些项目把远程文件接入桌面环境或系统文件选择器。Android
+的存储访问框架（SAF）和 Apple 的 File Provider
+允许应用按授权访问文件，无需将远程目录挂载到全局路径。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>平台</th>
+<th>主要许可证</th>
+<th>系统接口与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://gitlab.gnome.org/GNOME/gvfs">GVfs</a></td>
+<td>Linux / GNOME</td>
+<td>LGPLv2+</td>
+<td>为 GIO 应用提供 SMB、SFTP、WebDAV 等远程文件访问后端</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/nextcloud/desktop">Nextcloud
+Desktop</a></td>
+<td>macOS</td>
+<td>GPLv2+</td>
+<td>通过 <a
+href="https://github.com/nextcloud/documentation/blob/master/user_manual/desktop/macosfileprovider.rst">File
+Provider</a> 在 Finder 中按需下载 Nextcloud 文件</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/dokisekai/CloudDrive">CloudDrive</a></td>
+<td>macOS</td>
+<td>AGPLv3</td>
+<td>通过 File Provider 在 Finder 中访问 WebDAV 目录和 Cryptomator
+加密库</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/wa2c/cifs-documents-provider">CIFS
+Documents Provider</a></td>
+<td>Android</td>
+<td>MIT</td>
+<td>通过 SAF 向应用提供 SMB、FTP、FTPS 和 SFTP 访问</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/chenxiaolong/RSAF">RSAF</a></td>
+<td>Android</td>
+<td>GPLv3</td>
+<td>将 rclone 支持的远程存储接入 SAF</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/nextcloud/ios">Nextcloud iOS</a></td>
+<td>iOS、iPadOS</td>
+<td>GPLv3+，附 App Store 例外</td>
+<td>通过 File Provider 在系统“文件”应用中访问 Nextcloud</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/owncloud/ios-app">ownCloud iOS</a></td>
+<td>iOS、iPadOS</td>
+<td>GPLv3</td>
+<td>通过 File Provider 在系统“文件”应用中访问 ownCloud</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="3.6" id="openharmony开源鸿蒙"><span
+class="header-section-number">3.6</span> OpenHarmony（开源鸿蒙）</h2>
+<p>以下两个用户态组件来自 <a
+href="https://github.com/openharmony/filemanagement_dfs_service">OpenHarmony
+分布式文件服务</a>，采用 <a
+href="https://github.com/openharmony/filemanagement_dfs_service/blob/master/LICENSE">Apache-2.0</a>
+许可证。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>组件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/openharmony/filemanagement_dfs_service/tree/master/services/cloudfiledaemon">CloudFileDaemon</a></td>
+<td>基于 FUSE 处理云盘文件操作，按需<a
+href="https://github.com/openharmony/filemanagement_dfs_service/blob/master/services/cloudfiledaemon/src/cloud_disk/file_operations_cloud.cpp">读取云端文件数据</a></td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/openharmony/filemanagement_dfs_service/tree/master/services/distributedfiledaemon">DistributedFileDaemon</a></td>
+<td>通过分布式软总线接入其他设备，管理跨设备传输和挂载。<a
+href="https://github.com/openharmony/filemanagement_dfs_service/blob/master/README_zh.md">HMDFS
+文件系统本身在内核中实现</a></td>
+</tr>
+</tbody>
+</table>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  document.querySelectorAll('pre.mermaid').forEach((pre) => {
+    const code = pre.querySelector('code');
+    if (code) {
+      pre.textContent = code.textContent;
+    }
+  });
+
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default'
+  });
+</script>
+</body>
+</html>
